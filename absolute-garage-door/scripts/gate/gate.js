@@ -12,7 +12,9 @@ const fails = [];
 const fail = (m) => { fails.push(m); };
 
 (async () => {
-  const browser = await chromium.launch();
+  // behind a proxy (CI, a cloud sandbox) the browser and the link checker both need it; local runs bypass it
+  const proxy = process.env.HTTPS_PROXY && !/127\.0\.0\.1|localhost/.test(BASE) ? { server: process.env.HTTPS_PROXY } : undefined;
+  const browser = await chromium.launch({ proxy });
 
   // ── 1. responsive sweep: overflow, tap targets, nav presence, image sharpness ──
   const lowRes = new Map();
