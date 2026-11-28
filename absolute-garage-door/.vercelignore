@@ -1,0 +1,3 @@
+# Not needed to build: the image rungs in public/img are already cut from these.
+masters
+scripts/gate

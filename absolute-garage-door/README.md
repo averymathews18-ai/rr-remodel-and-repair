@@ -4,7 +4,7 @@ Marketing site for **Absolute Garage Door LLC** (Alex Grondin, Baxter MN, Braine
 Rebrand build from the green/silver logo package. Replaces the Squarespace site at
 absolutegaragedoormn.com.
 
-**Status: built, gated, NOT launched. Ships `noindex` until Alex signs off.**
+**Status: built, gated, Vercel-ready, NOT launched. Ships `noindex` until Alex signs off.**
 
 This folder is a self-contained Next.js app parked inside the R&R Remodel repo until it gets a
 repo of its own. Nothing here touches the R&R site.
@@ -63,18 +63,31 @@ Also worth asking for: a photo of a ceiling opener he installed, and one of him 
 
 ## The form
 
-Netlify Forms. Deploy `out/` to Netlify and submissions arrive in the Netlify dashboard; add an email
-notification there to reach Alex's phone. On any other host the POST is refused, and the form says so
-and shows the phone number. It never shows "sent" without a real 2xx.
+The site is a static export, so there is no server to post to. `contact.formMode` in `src/lib/site.ts` picks how a request reaches Alex:
+
+- **`compose`** (current). The form writes the request into the visitor's own text or email app and they press send there. Alex gets it on his phone like any other text. Nothing to configure. The page says plainly that nothing was sent from it.
+- **`endpoint`**. Set `formEndpoint` to a CRM webhook or a form service URL and it becomes a normal form with the TCPA consent line. "Sent" shows only after a real 2xx.
+- **`netlify`**. Netlify Forms, if the site ever moves there.
+
+## Deploy on Vercel
+
+Framework preset is Next.js (pinned in `vercel.json`). No environment variables are needed for a preview.
+
+**From its own repo (cleanest).** Put the contents of this folder at the root of a new private repo, import that repo at vercel.com/new, deploy.
+
+**From this repo.** Import `rr-remodel-and-repair`, set **Root Directory** to `absolute-garage-door`, and set **Settings → Git → Production Branch** to the branch this folder lives on. `main` does not contain it.
+
+**From the CLI.** `cd absolute-garage-door && npx vercel deploy --prod --yes`
+
+After any deploy, check the live URL, not the log: the page title is this site's, `noindex` is in the head, `/robots.txt` says `Disallow: /`.
+
+Decide who owns the Vercel project before the first deploy. A site on a personal scope is one Alex cannot be handed without a transfer.
 
 ## Going live
 
-```bash
-NEXT_PUBLIC_INDEXABLE=true npm run build
-```
-
-That removes `noindex`, opens `robots.txt` and points it at the sitemap. Then check the live URL, not
-the build log: `noindex` gone, `/robots.txt` open, `/sitemap.xml` listing 11 routes.
+1. In Vercel: Settings → Environment Variables → `NEXT_PUBLIC_INDEXABLE` = `true`, Production only. Redeploy.
+2. Point `absolutegaragedoormn.com` and `www` at the Vercel project (Settings → Domains). It is on Squarespace today.
+3. Check the live domain: `noindex` gone, `/robots.txt` open, `/sitemap.xml` listing 11 routes.
 
 Schema is `HomeAndConstructionBusiness` with town and state only. Add a street address only if Alex
 wants it public, copied from his Google Business Profile to the character. No Google Business
@@ -94,7 +107,7 @@ Last run, 2026-11-28:
 - Zero overflow on 11 routes at 7 widths (320 to 1440). Nav present at every width, menu closed and open.
 - 484 text styles measured on the glyph pixels, lowest 5.83:1.
 - Home: 326 words, reading grade 3.1, 7.9 phone screens.
-- Form: shows written errors, refuses to claim success on a failed post, succeeds on a 2xx.
+- Form: written errors, a text and an email link that carry what was typed, and a note that nothing was sent from the page.
 - LCP on a throttled phone (slow 4G, 4x CPU, DPR 3, gzip): home 1.4s, worst route 2.4s (about). CLS under 0.02.
 
 Measured in headless Chromium. Not on a physical iPhone and not in Safari.

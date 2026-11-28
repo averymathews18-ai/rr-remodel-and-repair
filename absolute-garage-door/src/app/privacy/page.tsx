@@ -14,8 +14,8 @@ export default function Privacy() {
       <LegalSection heading="The short version">
         <p>
           We do not run analytics, advertising pixels or tracking of any kind on this site. It sets no cookies. The only
-          information we receive from this website is what you choose to type into the quote form, and we use it only to
-          get back to you about your door. We do not sell it.
+          information we receive is what you choose to send us yourself, and we use it only to get back to you about
+          your door. We do not sell it.
         </p>
       </LegalSection>
 
@@ -26,17 +26,33 @@ export default function Privacy() {
         </p>
       </LegalSection>
 
-      <LegalSection heading="What the quote form collects">
-        <p>
-          If you send a request through the form, we receive your name, your phone number, your email address if you
-          give one, the service you picked and the message you wrote. We ask for these so we can understand the job and
-          call, text or email you back about it.
-        </p>
-        <p>
-          The form is handled by Netlify, the company that hosts this website. They receive your submission, store it
-          with our account and pass it on to us so we can reply. They process it on our behalf. We do not run the form
-          through any advertising or lead-selling service.
-        </p>
+      <LegalSection heading="What the quote form does">
+        {site.contact.formMode === "compose" ? (
+          <>
+            <p>
+              The quote form on this site does not send anything to us and does not store anything. It writes your
+              request into your own text message or email app. Nothing leaves your phone or computer until you press
+              send there.
+            </p>
+            <p>
+              When you do send it, we receive what any text or email carries: your number or email address, your name
+              and the message you wrote. We ask for these so we can understand the job and call, text or email you
+              back about it.
+            </p>
+          </>
+        ) : (
+          <>
+            <p>
+              If you send a request through the form, we receive your name, your phone number, your email address if
+              you give one, the service you picked and the message you wrote. We ask for these so we can understand
+              the job and call, text or email you back about it.
+            </p>
+            <p>
+              The form is delivered to us by a form-handling service that processes it on our behalf. We do not run
+              the form through any advertising or lead-selling service.
+            </p>
+          </>
+        )}
         <p>
           Tapping a Call or Text button opens your own phone or messaging app. Nothing is sent to us until you place
           the call or send the message yourself.
@@ -50,16 +66,17 @@ export default function Privacy() {
           needs in order to supply your door or honor a warranty.
         </p>
         <p>
-          If you tick the box that lets us text you, we use your number only to reach you about your own request. You
-          can take that permission back at any time by replying STOP to a text, or by calling or emailing us.
+          If you text us, or give us your number and ask us to text you, we use it only to reach you about your own
+          request. You can stop that at any time by replying STOP to a text, or by calling or emailing us.
         </p>
       </LegalSection>
 
       <LegalSection heading="Cookies and tracking">
         <p>
           This site sets no cookies and loads no analytics, advertising or social media scripts. The fonts are served
-          from this website itself, not from a third party. Like any website, our host keeps standard server logs, such
-          as the time of a visit and the address a request came from, for security and to keep the site running.
+          from this website itself, not from a third party. The site is hosted by Vercel. Like any host, they keep
+          standard server logs, such as the time of a visit and the address a request came from, for security and to
+          keep the site running.
         </p>
       </LegalSection>
 

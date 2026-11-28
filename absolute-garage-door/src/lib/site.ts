@@ -533,10 +533,17 @@ export const site = {
       "Request a free garage door quote in Baxter and the Brainerd Lakes Area. Call or text Alex at 218-851-1452 or send the form.",
     lede: "Tell us what you need. Alex will call or text you back.",
     areaNote: "We serve the Brainerd Lakes Area and surrounding communities. Not sure we cover your town? Ask.",
-    /* "netlify": the form posts to Netlify Forms on the deployed site.
-       Anywhere else the POST fails and the form says so and shows the phone
-       number. It never claims a request was sent when it was not. */
-    formMode: "netlify" as "netlify" | "off",
+    /* How the form delivers. The site is a static export on Vercel, so
+       there is no server to post to.
+         "compose"   writes the request into the visitor's own text or email
+                     app. Nothing to configure, nothing to rot. The default.
+         "endpoint"  POSTs JSON to formEndpoint: a CRM webhook or a form
+                     service. Set both and the form becomes a normal one,
+                     with the TCPA consent line.
+         "netlify"   Netlify Forms, if the site ever moves there.
+       In every mode it never claims a request was sent when it was not. */
+    formMode: "compose" as "compose" | "endpoint" | "netlify",
+    formEndpoint: "",
     formName: "quote",
     services: [
       "New residential door",

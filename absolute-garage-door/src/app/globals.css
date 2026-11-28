@@ -162,7 +162,7 @@
     width: 1em;
     height: 1em;
     color: var(--nut);
-    transition: transform 260ms cubic-bezier(0.3, 0, 0.1, 1), rotate 260ms cubic-bezier(0.3, 0, 0.1, 1);
+    transition: transform 260ms cubic-bezier(0.3, 0, 0.1, 1), rotate 260ms cubic-bezier(0.3, 0, 0.1, 1), color 180ms ease;
   }
   /* armed only once the head script has proved JS is running */
   .js [data-nut]:not([data-on]) { transform: rotate(-60deg); }
@@ -194,6 +194,8 @@
     color: var(--color-ink);
     --nut: var(--color-ink);
     white-space: nowrap;
+    /* label and fill change together, or the label is dark on a still-dark fill for a few frames */
+    transition: color 180ms ease;
   }
   .btn-quote::before {
     content: "";
