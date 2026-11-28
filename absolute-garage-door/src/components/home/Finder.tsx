@@ -43,10 +43,9 @@ function Media({ item }: { item: Item }) {
         <Img
           base={item.photo.base}
           variant="c43"
-          sizes="(min-width: 72rem) 340px, (min-width: 40rem) 46vw, 100vw"
+          sizes="(min-width: 72rem) 340px, (min-width: 40rem) 42vw, calc(100vw - 5rem)"
           alt={item.photo.alt}
           className="aspect-[4/3] w-full object-cover"
-          eager
         />
         <figcaption className="mt-2 text-sm text-graphite">{item.caption}</figcaption>
       </figure>
@@ -120,7 +119,7 @@ export function Finder({ headingLevel = "h2" }: { headingLevel?: "h2" | "h3" }) 
                   <Phone aria-hidden size={18} strokeWidth={2.4} />
                   {site.cta.call}
                 </a>
-                <Link href={`/contact/?need=${item.id}`} className="link-go self-start text-ink">
+                <Link prefetch={false} href={`/contact/?need=${item.id}`} className="link-go self-start text-ink">
                   Send the details instead
                   <Nut go />
                 </Link>

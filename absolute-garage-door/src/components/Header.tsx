@@ -18,7 +18,7 @@ export function Header() {
         Skip to content
       </a>
       <div className="wrap relative flex h-[var(--header-h)] items-center justify-between gap-3">
-        <Link href="/" aria-label={`${site.name}, home`} className="-ml-1 flex shrink-0 items-center">
+        <Link prefetch={false} href="/" aria-label={`${site.name}, home`} className="-ml-1 flex shrink-0 items-center">
           <Img
             base="logo-horizontal"
             variant="l"

@@ -19,10 +19,10 @@ export default function About() {
             <Img
               base={p.photo.base}
               variant="sq"
-              sizes="(min-width: 72rem) 480px, 100vw"
+              sizes="(min-width: 72rem) 480px, (min-width: 40rem) 480px, calc(100vw - 2.5rem)"
               alt={p.photo.alt}
               className="aspect-square w-full max-w-[30rem] object-cover"
-              eager
+              priority
             />
             <figcaption className="mt-3 text-[0.9375rem] text-graphite">{p.photoCaption}</figcaption>
           </figure>

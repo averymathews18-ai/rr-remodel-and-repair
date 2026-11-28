@@ -14,11 +14,11 @@ export function Services() {
       <div className="wrap">
         <SectionHead id="services-h" title="What we do" />
         <div className="mt-8 grid gap-x-8 gap-y-2 sm:mt-10 nav:grid-cols-12">
-          <Link href={lead.href} className="group block bg-ink nav:col-span-7">
+          <Link prefetch={false} href={lead.href} className="group block bg-ink nav:col-span-7">
             <Img
               base={lead.photo.base}
               variant="c43"
-              sizes="(min-width: 72rem) 680px, 100vw"
+              sizes="(min-width: 72rem) 680px, calc(100vw - 2.5rem)"
               alt={lead.photo.alt}
               className="aspect-[16/10] w-full object-cover"
             />
@@ -34,7 +34,7 @@ export function Services() {
           <ul className="nav:col-span-5">
             {rest.map((s) => (
               <li key={s.href} className="border-b border-bone first:border-t nav:first:border-t-0">
-                <Link href={s.href} className="group grid grid-cols-[6.5rem_1fr_auto] items-center gap-4 py-4 sm:grid-cols-[9rem_1fr_auto] sm:gap-5 sm:py-5">
+                <Link prefetch={false} href={s.href} className="group grid grid-cols-[6.5rem_1fr_auto] items-center gap-4 py-4 sm:grid-cols-[9rem_1fr_auto] sm:gap-5 sm:py-5">
                   <Img
                     base={s.photo.base}
                     variant="c43"

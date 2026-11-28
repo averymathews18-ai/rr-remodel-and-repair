@@ -17,26 +17,26 @@ const OUT = path.join(__dirname, '..', 'public', 'img');
 const P = (name, variant, aspect, widths, quality, focus) =>
   ({ src: `photos/${name}.jpg`, base: name, variant, aspect, widths, quality, focus: focus || [0.5, 0.5] });
 
-const PLATE = [240, 360, 540, 720, 1080];      // 3:4 leaning plates
+const PLATE = [240, 360, 540, 720, 1080];      // 3:4 leaning plates. The hero's first plate is the phone LCP: keep it light
 const C43 = [480, 768, 1080, 1440];            // 4:3 figures
-const C43X = [480, 768, 1080, 1440, 1920];     // 4:3 page-hero plates: full width on a tablet at DPR 2
+const C43X = [480, 768, 1080, 1200, 1440, 1920]; // 4:3 page-hero plates. 1200 is the phone-at-DPR-3 rung, and the LCP on inner pages
 const TILE = [400, 640, 900, 1280];            // gallery, natural aspect
 
 const JOBS = [
   // ── hero triptych + inner-page plates (3:4) ─────────────────────────────
-  P('woodgrain-door-steel-building', 'p', 3 / 4, PLATE, 78, [0.5, 0.5]),
-  P('rolling-steel-door-brick', 'p', 3 / 4, PLATE, 78, [0.5, 0.56]),
-  P('spring-after', 'p', 3 / 4, PLATE, 80, [0.44, 0.6]),
+  P('woodgrain-door-steel-building', 'p', 3 / 4, PLATE, 68, [0.5, 0.5]),
+  P('rolling-steel-door-brick', 'p', 3 / 4, PLATE, 70, [0.5, 0.56]),
+  P('spring-after', 'p', 3 / 4, PLATE, 70, [0.44, 0.6]),
   P('garage-two-white-doors-tall', 'p', 3 / 4, PLATE, 78, [0.5, 0.55]),
   P('garage-interior-door-and-opener', 'p', 3 / 4, PLATE, 78, [0.52, 0.5]),
   P('commercial-white-door-snow', 'p', 3 / 4, PLATE, 78, [0.36, 0.5]),
 
   // ── 4:3 figures: services, finder, page heroes ───────────────────────────
-  P('garage-two-white-doors', 'c43', 4 / 3, C43X, 78, [0.42, 0.5]),
-  P('spring-after', 'c43', 4 / 3, C43X, 80, [0.45, 0.62]),
-  P('commercial-white-door-snow', 'c43', 4 / 3, C43X, 78),
-  P('garage-interior-door-and-opener', 'c43', 4 / 3, C43X, 78),
-  P('door-off-track', 'c43', 4 / 3, C43, 78),
+  P('garage-two-white-doors', 'c43', 4 / 3, C43X, 72, [0.42, 0.5]),
+  P('spring-after', 'c43', 4 / 3, C43, 72, [0.45, 0.62]),
+  P('commercial-white-door-snow', 'c43', 4 / 3, C43X, 72),
+  P('garage-interior-door-and-opener', 'c43', 4 / 3, C43X, 72),
+  P('door-off-track', 'c43', 4 / 3, C43X, 70),
   P('weather-seal-corner', 'c43', 4 / 3, C43, 78, [0.5, 0.36]),
   P('shop-carriage-doors', 'c43', 4 / 3, C43, 82),
   P('pole-barn-three-doors', 'c43', 4 / 3, C43, 82),
@@ -56,7 +56,7 @@ const JOBS = [
   P('view-out-open-shop-door', 'w', 16 / 9, [768, 1280, 1920, 2500], 70),
 
   // ── owner ────────────────────────────────────────────────────────────────
-  P('alex-grondin-family', 'sq', 1, [320, 480, 720, 953], 82, [0.5, 0.45]),
+  P('alex-grondin-family', 'sq', 1, [320, 480, 720, 953], 60, [0.5, 0.45]),
 
   // ── gallery tiles, natural aspect ────────────────────────────────────────
   ...[

@@ -21,7 +21,7 @@ export function CallBar() {
             Text
           </a>
         ) : null}
-        <Link href={site.cta.quoteHref} className="flex items-center justify-center bg-green text-[0.9375rem] font-extrabold text-ink">
+        <Link prefetch={false} href={site.cta.quoteHref} className="flex items-center justify-center bg-green text-[0.9375rem] font-extrabold text-ink">
           Free quote
         </Link>
       </div>

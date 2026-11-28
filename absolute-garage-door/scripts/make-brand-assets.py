@@ -16,7 +16,8 @@ def icon(size, pad):
     bg.alpha_composite(k, ((size - k.width) // 2, (size - k.height) // 2))
     return bg.convert("RGB")
 
-icon(512, 34).save(os.path.join(root, "src/app/icon.png"))
+# the tab icon is fetched on every first visit: 96px and a 64-colour palette, not a 196KB poster
+icon(96, 6).quantize(colors=64, method=Image.Quantize.MEDIANCUT).save(os.path.join(root, "src/app/icon.png"), optimize=True)
 icon(180, 12).save(os.path.join(root, "src/app/apple-icon.png"))
 icon(192, 13).save(os.path.join(root, "public/icon-192.png"))
 icon(512, 34).save(os.path.join(root, "public/icon-512.png"))

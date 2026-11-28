@@ -386,7 +386,7 @@ export const site = {
     metaDescription:
       "Broken spring, door off the track, loud door or dead opener? Alex Grondin repairs garage doors across the Brainerd Lakes Area. Honest pricing, free quotes.",
     lede: "Most door problems come down to a few parts. Tell Alex what it's doing and he'll tell you straight what it needs.",
-    plate: { base: "spring-after", alt: "A new garage door spring installed above a door" },
+    plate: { base: "door-off-track", alt: "A garage door hanging off its track, before Alex repaired it" },
     included: {
       heading: "What we fix and maintain",
       items: [

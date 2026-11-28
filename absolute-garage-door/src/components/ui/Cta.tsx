@@ -8,7 +8,7 @@ import { Nut } from "./Nut";
 
 export function QuoteButton({ label = site.cta.quote, href = site.cta.quoteHref, className = "" }: { label?: string; href?: string; className?: string }) {
   return (
-    <Link href={href} className={`btn-quote ${className}`}>
+    <Link prefetch={false} href={href} className={`btn-quote ${className}`}>
       {label}
       <Nut go />
     </Link>
@@ -47,7 +47,7 @@ export function TextPrimary({ body, label = site.cta.text }: { body: string; lab
 
 export function GoLink({ href, children, className = "" }: { href: string; children: React.ReactNode; className?: string }) {
   return (
-    <Link href={href} className={`link-go ${className}`}>
+    <Link prefetch={false} href={href} className={`link-go ${className}`}>
       {children}
       <Nut go />
     </Link>

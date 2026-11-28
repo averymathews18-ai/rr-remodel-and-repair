@@ -20,7 +20,7 @@ export function RecentWork() {
               <Img
                 base={t.base}
                 variant="c43"
-                sizes={i === 0 ? "(min-width: 72rem) 590px, 100vw" : "(min-width: 72rem) 290px, 50vw"}
+                sizes={i === 0 ? "(min-width: 72rem) 590px, calc(100vw - 2.5rem)" : "(min-width: 72rem) 290px, 46vw"}
                 alt={t.alt}
                 className="absolute inset-0 h-full w-full object-cover"
               />

@@ -15,7 +15,7 @@ export function NavLinks({ variant }: { variant: "bar" | "list" }) {
         const active = pathname === item.href || pathname.startsWith(item.href);
         return (
           <li key={item.href} className={variant === "list" ? "border-b border-steel" : ""}>
-            <Link
+            <Link prefetch={false}
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={

@@ -195,7 +195,7 @@ export function QuoteForm() {
           </button>
           <p className="text-sm text-graphite">
             Free quote. See our{" "}
-            <Link href="/privacy/" className="font-semibold text-ink underline underline-offset-4">privacy policy</Link>.
+            <Link prefetch={false} href="/privacy/" className="font-semibold text-ink underline underline-offset-4">privacy policy</Link>.
           </p>
         </div>
 

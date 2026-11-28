@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Saira, Hanken_Grotesk } from "next/font/google";
+import { Hanken_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { INDEXABLE } from "@/lib/meta";
@@ -9,15 +10,28 @@ import { CallBar } from "@/components/CallBar";
 import { Torque } from "@/components/ui/Torque";
 import { StructuredData } from "@/components/StructuredData";
 
-/* Display: Saira at its widest. Squared bowls and flat terminals, the same
+/* NOTE on <Link prefetch={false}> across the site: left on, Next fetches
+   every linked route's payload as soon as its link is on screen, and each
+   payload carries a preload for THAT page's hero photograph. On a phone the
+   home page was downloading four other pages' heroes before its own had
+   painted (859KB of images, LCP 2.9s on slow 4G). Off, a page loads only
+   what it shows, and a tap still navigates client-side.
+
+   Display: Saira at its widest. Squared bowls and flat terminals, the same
    build as the wordmark's lettering, but set upright and in mixed case so
-   the logo stays the one loud thing on the page. The width axis is loaded
-   because the headings run at 118 to 125 percent. */
-const saira = Saira({
-  subsets: ["latin"],
-  axes: ["wdth"],
+   the logo stays the one loud thing on the page.
+
+   Served from a local file cut to exactly what the site sets: width pinned
+   at 125, weights 700 to 800. The full variable font is 96KB and was
+   racing the lead photograph on a phone; this slice is 22KB.
+   Rebuild it with scripts/make-display-font.py. */
+const saira = localFont({
+  src: "../fonts/saira-wide.woff2",
+  weight: "700 800",
+  style: "normal",
   variable: "--font-saira",
   display: "swap",
+  adjustFontFallback: "Arial",
 });
 
 const hanken = Hanken_Grotesk({

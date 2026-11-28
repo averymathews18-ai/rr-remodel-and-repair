@@ -57,6 +57,7 @@ export const IMG_RUNGS: Record<string, ImgEntry> = {
       480,
       768,
       1080,
+      1200,
       1440,
       1920
     ],
@@ -89,10 +90,12 @@ export const IMG_RUNGS: Record<string, ImgEntry> = {
       480,
       768,
       1080,
-      1440
+      1200,
+      1440,
+      1920
     ],
-    "w": 1440,
-    "h": 1080
+    "w": 1920,
+    "h": 1440
   },
   "door-off-track--t": {
     "rungs": [
@@ -109,6 +112,7 @@ export const IMG_RUNGS: Record<string, ImgEntry> = {
       480,
       768,
       1080,
+      1200,
       1440,
       1920
     ],
@@ -141,6 +145,7 @@ export const IMG_RUNGS: Record<string, ImgEntry> = {
       480,
       768,
       1080,
+      1200,
       1440,
       1920
     ],
@@ -373,11 +378,10 @@ export const IMG_RUNGS: Record<string, ImgEntry> = {
       480,
       768,
       1080,
-      1440,
-      1625
+      1440
     ],
-    "w": 1625,
-    "h": 1219
+    "w": 1440,
+    "h": 1080
   },
   "spring-after--p": {
     "rungs": [

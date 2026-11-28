@@ -35,11 +35,11 @@ export function Hero() {
         <div className="tri-box min-w-0 nav:col-span-6">
           <div className="tri">
             {hero.plates.map((p, i) => (
-              <Link key={p.href} href={p.href} className="plate group">
+              <Link prefetch={false} key={p.href} href={p.href} className="plate group">
                 <Img
                   base={p.base}
                   variant="p"
-                  sizes="(min-width: 72rem) 30vw, (min-width: 40rem) 46vw, 52vw"
+                  sizes="(min-width: 72rem) 30vw, (min-width: 40rem) 44vw, 46vw"
                   alt={p.alt}
                   className="absolute inset-0 h-full w-full object-cover"
                   priority={i === 0}

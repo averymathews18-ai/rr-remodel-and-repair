@@ -30,6 +30,7 @@ Next.js 16 (static export) · React 19 · Tailwind v4 · no runtime dependencies
 | Logo masters (cut from the supplied package art) | `masters/brand` |
 | Crops and sizes | `scripts/gen-responsive.js`, then `npm run images` |
 | Favicons and share card | `scripts/make-brand-assets.py` |
+| Display font (Saira, cut to one width and two weights, 22KB) | `scripts/make-display-font.py` → `src/fonts` |
 
 ## Before launch: confirm with Alex
 
@@ -88,9 +89,15 @@ node scripts/gate/contrast.js /tmp/cx && python3 scripts/gate/contrast.py /tmp/c
 node scripts/gate/plain.js           # words, sentences, reading grade, phone screens
 ```
 
-Last run, 2026-11-28: zero overflow on 11 routes at 7 widths · 485 text styles measured, lowest
-5.83:1 · home 326 words, grade 3.1, 7.9 phone screens · form refuses to claim success on a failed
-post. Measured in headless Chromium, not on a physical iPhone and not in Safari.
+Last run, 2026-11-28:
+
+- Zero overflow on 11 routes at 7 widths (320 to 1440). Nav present at every width, menu closed and open.
+- 484 text styles measured on the glyph pixels, lowest 5.83:1.
+- Home: 326 words, reading grade 3.1, 7.9 phone screens.
+- Form: shows written errors, refuses to claim success on a failed post, succeeds on a 2xx.
+- LCP on a throttled phone (slow 4G, 4x CPU, DPR 3, gzip): home 1.4s, worst route 2.4s (about). CLS under 0.02.
+
+Measured in headless Chromium. Not on a physical iPhone and not in Safari.
 
 ## Design record
 

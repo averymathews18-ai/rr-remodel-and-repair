@@ -31,7 +31,7 @@ export function PageHero({
           <nav aria-label="Breadcrumb" className="text-sm text-fog">
             <ol className="flex flex-wrap items-center gap-x-2">
               <li>
-                <Link href="/" className="inline-flex min-h-10 items-center underline-offset-4 hover:text-white hover:underline">Home</Link>
+                <Link prefetch={false} href="/" className="inline-flex min-h-10 items-center underline-offset-4 hover:text-white hover:underline">Home</Link>
               </li>
               <li aria-hidden>/</li>
               <li aria-current="page" className="text-mist">{crumb}</li>
@@ -51,7 +51,7 @@ export function PageHero({
               <Img
                 base={plate.base}
                 variant="c43"
-                sizes="(min-width: 72rem) 52vw, 100vw"
+                sizes="(min-width: 72rem) 52vw, calc(100vw - 1.25rem)"
                 alt={plate.alt}
                 className="absolute inset-0 h-full w-full object-cover"
                 priority
@@ -103,7 +103,7 @@ export function Steps({ heading, items, id }: { heading: string; items: readonly
       <ol className="mt-7 grid gap-x-10 gap-y-6 sm:grid-cols-3">
         {items.map((it, i) => (
           <li key={it} className="border-t-2 border-[color:var(--nut)] pt-4">
-            <span className="font-display text-3xl font-extrabold text-[color:var(--head)] [font-variation-settings:'wdth'_125]">{i + 1}</span>
+            <span className="font-display text-3xl font-extrabold text-[color:var(--head)]">{i + 1}</span>
             <p className="mt-2 text-[1.0625rem] leading-relaxed">{it}</p>
           </li>
         ))}
@@ -120,7 +120,7 @@ export function PhotoRow({ photos }: { photos: readonly Photo[] }) {
           <Img
             base={p.base}
             variant="c43"
-            sizes="(min-width: 80rem) 395px, (min-width: 40rem) 33vw, 100vw"
+            sizes="(min-width: 80rem) 395px, (min-width: 40rem) 33vw, calc(100vw - 2.5rem)"
             alt={p.alt}
             className="aspect-[4/3] w-full object-cover"
           />
@@ -170,7 +170,7 @@ export function Related({ exclude }: { exclude: string }) {
       <ul className="wrap grid sm:grid-cols-3">
         {others.map((s, i) => (
           <li key={s.href} className={`border-bone ${i > 0 ? "border-t sm:border-l sm:border-t-0" : ""}`}>
-            <Link href={s.href} className={`group flex min-h-[4.5rem] items-center justify-between gap-4 py-4 text-lg font-bold text-ink ${i > 0 ? "sm:pl-6" : ""} sm:pr-6`}>
+            <Link prefetch={false} href={s.href} className={`group flex min-h-[4.5rem] items-center justify-between gap-4 py-4 text-lg font-bold text-ink ${i > 0 ? "sm:pl-6" : ""} sm:pr-6`}>
               {s.title}
               <Nut go className="text-lg" />
             </Link>
@@ -201,7 +201,7 @@ export function BeforeAfter({
             <Img
               base={p.base}
               variant="s"
-              sizes="(min-width: 80rem) 1184px, 100vw"
+              sizes="(min-width: 80rem) 1184px, calc(100vw - 2.5rem)"
               alt={p.alt}
               className="aspect-[10/3] w-full object-cover"
             />
