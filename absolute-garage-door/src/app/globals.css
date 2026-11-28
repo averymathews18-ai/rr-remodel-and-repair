@@ -1,0 +1,351 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────────────────
+   ABSOLUTE GARAGE DOOR · design tokens. Recolor the whole site here.
+
+   Every value cites the Only-Them sheet at the top of src/lib/site.ts.
+   - green      #5ef903  measured off the supplied knight (plume), not picked
+   - ink/coal   the package's charcoal pair, the black of the original badge
+   - mist       the package's metallic silver, flat. No gradients, no glow.
+   - --lean     18deg, the wordmark's own forward lean (measured 17.75°)
+
+   THE ACCENT HAS THREE TOKENS, because a mark colour is not a type colour:
+     green      rules, fills, the nut, type on dark (13:1 on ink)
+     green-ink  type and marks on the light ground (5.4:1 on paper)
+   Neon is kept as a hex and denied its glow: no bloom, no gradient, never
+   a ground. It appears as a fill on one button and as the nut.
+   ───────────────────────────────────────────────────────────────────── */
+@theme {
+  --color-ink: #101316;
+  --color-coal: #1b2024;
+  --color-steel: #2c343a;
+  --color-fog: #9aa3ab;
+  --color-mist: #c7ccd1;
+  --color-paper: #f3f4f2;
+  --color-bone: #dcdfda;
+  --color-slate: #2a3036;
+  --color-graphite: #55606a;
+  --color-green: #5ef903;
+  --color-green-ink: #1a7300;
+
+  --font-display: var(--font-saira), "Arial Black", "Helvetica Neue", system-ui, sans-serif;
+  --font-sans: var(--font-hanken), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* the full top nav needs 1152px; below it the routes sit behind one control */
+  --breakpoint-nav: 72rem;
+}
+
+:root {
+  --lean: 18deg;
+  --tan: 0.3249; /* tan(18deg): how far a leaning edge runs per unit of height */
+  --pad: 1.25rem;
+  --header-h: 64px;
+  --bar-h: 60px; /* phone call bar */
+  --nut: var(--color-green);
+  --focus: var(--color-green);
+  /* from the wrap's content edge out to the edge of the screen */
+  --edge: calc((100vw - min(100vw, 80rem)) / 2 + var(--pad));
+}
+@media (min-width: 40rem) {
+  :root { --pad: 2rem; }
+}
+@media (min-width: 72rem) {
+  :root { --pad: 3rem; --header-h: 76px; --bar-h: 0px; }
+}
+
+/* Element defaults sit in the base layer and every class below sits in the
+   components layer, so a Tailwind utility on an element always wins. Left
+   unlayered, .btn-quote's display beat `hidden` and put the desktop quote
+   button on phones, 120px wider than the screen. */
+@layer base {
+  html {
+    background: var(--color-ink); /* first paint is brand ink, never white */
+    scroll-padding-top: calc(var(--header-h) + 16px);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-slate);
+    background: var(--color-ink);
+    overflow-x: clip; /* clip, not hidden: hidden would break the sticky header */
+    padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px));
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  @media (min-width: 72rem) {
+    body { padding-bottom: 0; }
+  }
+
+  /* ── focus: always visible, tuned per ground ────────────────────────────── */
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+  a, button, summary, label[for], select { cursor: pointer; }
+}
+
+@layer components {
+  /* ── one left edge: every header, hero and section sits on this ─────────── */
+  .wrap {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: var(--pad);
+  }
+
+  /* ── grounds. Lightness steps only; the green is never a ground ─────────── */
+  .band-ink { background: var(--color-ink); color: var(--color-mist); --head: #fff; --nut-hole: var(--color-ink); }
+  .band-coal { background: var(--color-coal); color: var(--color-mist); --head: #fff; --nut-hole: var(--color-coal); }
+  .on-photo { color: var(--color-mist); --head: #fff; --nut: var(--color-green); --focus: var(--color-green); }
+  .band-paper {
+    background: var(--color-paper);
+    color: var(--color-slate);
+    --nut: var(--color-green-ink);
+    --focus: var(--color-ink);
+    --head: var(--color-ink);
+    --nut-hole: var(--color-paper);
+  }
+  .band-white {
+    background: #fff;
+    color: var(--color-slate);
+    --nut: var(--color-green-ink);
+    --focus: var(--color-ink);
+    --head: var(--color-ink);
+    --nut-hole: #fff;
+  }
+  .sect { padding-block: clamp(2.75rem, 1.6rem + 5vw, 6.5rem); }
+
+  /* ── type. Named t-*, never h-*: h-1/h-2 are Tailwind height utilities ──── */
+  .t-hero,
+  .t-h2,
+  .t-h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  .t-hero {
+    font-weight: 800;
+    font-variation-settings: "wdth" 125;
+    font-size: clamp(2.125rem, 1.3rem + 3.5vw, 3.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.005em;
+  }
+  .t-h2 {
+    font-weight: 800;
+    font-variation-settings: "wdth" 125;
+    font-size: clamp(1.625rem, 1.25rem + 1.6vw, 2.375rem);
+    line-height: 1.1;
+  }
+  .t-h3 {
+    font-weight: 700;
+    font-variation-settings: "wdth" 118;
+    font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+    line-height: 1.2;
+  }
+  .t-lede {
+    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem);
+    line-height: 1.55;
+  }
+  .t-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+  .measure { max-width: 36rem; }
+
+  /* ── THE TORQUE ─────────────────────────────────────────────────────────
+     The site's whole motion law. Nothing slides and nothing fades. The only
+     thing that moves is a hex nut: it takes one sixth of a turn, clockwise,
+     and stops dead with its witness mark at twelve. No overshoot.
+     Content is never hidden waiting for it, so a page with no JavaScript, a
+     screenshot, and a reduced-motion visitor all see the finished state.   */
+  .nut {
+    display: inline-block;
+    flex: none;
+    width: 1em;
+    height: 1em;
+    color: var(--nut);
+    transition: transform 260ms cubic-bezier(0.3, 0, 0.1, 1), rotate 260ms cubic-bezier(0.3, 0, 0.1, 1);
+  }
+  /* armed only once the head script has proved JS is running */
+  .js [data-nut]:not([data-on]) { transform: rotate(-60deg); }
+  a:hover > .nut--go,
+  button:hover > .nut--go,
+  a:focus-visible > .nut--go,
+  button:focus-visible > .nut--go { transform: rotate(60deg); }
+  @media (prefers-reduced-motion: reduce) {
+    .nut { transition: none; }
+    .js [data-nut]:not([data-on]) { transform: none; }
+    a:hover > .nut--go, button:hover > .nut--go { transform: none; }
+  }
+
+  /* ── the one angle ──────────────────────────────────────────────────────── */
+  /* primary action: a leaning green block. The lean lives on a pseudo-element
+     so the label itself stays upright and crisp. */
+  .btn-quote {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3.25rem;
+    padding: 0.5rem 1.75rem;
+    font-weight: 800;
+    font-size: 1rem;
+    line-height: 1.1;
+    color: var(--color-ink);
+    --nut: var(--color-ink);
+    white-space: nowrap;
+  }
+  .btn-quote::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-green);
+    transform: skewX(calc(var(--lean) * -1));
+    transition: background-color 180ms ease;
+  }
+  .btn-quote:hover::before,
+  .btn-quote:focus-visible::before { background: #fff; }
+  /* on a light ground the block gets an ink edge so it never dissolves */
+  .band-paper .btn-quote::before,
+  .band-white .btn-quote::before { box-shadow: inset 0 0 0 2px var(--color-ink); }
+  .band-paper .btn-quote:hover::before,
+  .band-white .btn-quote:hover::before { background: var(--color-ink); }
+  .band-paper .btn-quote:hover,
+  .band-white .btn-quote:hover { color: #fff; --nut: var(--color-green); }
+  .btn-quote[disabled] { opacity: 0.7; cursor: not-allowed; }
+
+  /* secondary action: square and upright. Only the primary leans. */
+  .btn-line {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3.25rem;
+    padding: 0.5rem 1.375rem;
+    border: 2px solid currentColor;
+    font-weight: 700;
+    line-height: 1.1;
+    white-space: nowrap;
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  }
+  .band-ink .btn-line, .band-coal .btn-line, .on-photo .btn-line { color: #fff; }
+  .band-ink .btn-line:hover, .band-coal .btn-line:hover, .on-photo .btn-line:hover {
+    background: #fff; color: var(--color-ink); border-color: #fff;
+  }
+  .band-paper .btn-line, .band-white .btn-line { color: var(--color-ink); }
+  .band-paper .btn-line:hover, .band-white .btn-line:hover { background: var(--color-ink); color: #fff; }
+
+  .link-go {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+    text-decoration-color: var(--nut);
+  }
+  .link-go:hover { text-decoration-color: currentColor; }
+
+  /* ── leaning plates ─────────────────────────────────────────────────────
+     A plate is a photograph cut on the wordmark's lean. --h is set per
+     breakpoint so the run (how far the edge travels) is real geometry:
+     run = height × tan(18°). */
+  /* The box is a size container, so the plates can be exactly as tall as the
+     headline column beside them and still know their own run. */
+  .tri-box { height: 190px; container-type: size; }
+  @media (min-width: 40rem) { .tri-box { height: 320px; } }
+  @media (min-width: 72rem) { .tri-box { height: auto; min-height: 33rem; align-self: stretch; } }
+  .tri {
+    --h: 100cqh;
+    --gap: 6px;
+    --run: calc(var(--h) * var(--tan));
+    display: flex;
+    height: 100%;
+    /* the last plate runs off the right edge of the screen */
+    margin-right: calc((var(--edge) + var(--run)) * -1);
+  }
+  .tri > .plate {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
+    margin-left: calc(var(--gap) - var(--run));
+    clip-path: polygon(var(--run) 0, 100% 0, calc(100% - var(--run)) 100%, 0 100%);
+    background: var(--color-coal);
+  }
+  .tri > .plate:first-child { margin-left: 0; }
+  @media (min-width: 40rem) { .tri { --gap: 8px; } }
+  @media (min-width: 72rem) { .tri { --gap: 10px; } }
+
+  /* a single plate with one leaning edge (inner-page heroes) */
+  .lean-l {
+    --h: 240px;
+    --run: calc(var(--h) * var(--tan));
+    height: var(--h);
+    clip-path: polygon(var(--run) 0, 100% 0, 100% 100%, 0 100%);
+    background: var(--color-coal);
+  }
+  @media (min-width: 40rem) { .lean-l { --h: 320px; } }
+  @media (min-width: 72rem) { .lean-l { --h: 440px; } }
+
+  /* the one green edge in a dark band: a rule on the lean */
+  .slash {
+    width: 3px;
+    background: var(--color-green);
+    transform: skewX(calc(var(--lean) * -1));
+    transform-origin: center;
+  }
+
+  /* ── forms ──────────────────────────────────────────────────────────────── */
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.625rem 0.875rem;
+    background: #fff;
+    border: 2px solid var(--color-bone);
+    color: var(--color-ink);
+    font: inherit;
+    border-radius: 0;
+    transition: border-color 160ms ease;
+  }
+  .field:hover { border-color: var(--color-fog); }
+  .field:focus-visible { border-color: var(--color-ink); outline-offset: 2px; }
+  .field[aria-invalid="true"] { border-color: #b3261e; }
+  /* WebKit draws <select> at its own metrics and ignores padding */
+  select.field {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23101316' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.875rem center;
+  }
+
+  /* long legal copy */
+  .legal a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .legal ul { list-style: disc; padding-left: 1.25rem; }
+  .legal li { margin-top: 0.375rem; }
+
+  /* masonry for the work page: natural aspect, no JS */
+  .masonry { column-gap: 0.5rem; columns: 2; }
+  .masonry > * { break-inside: avoid; margin-bottom: 0.5rem; }
+  @media (min-width: 40rem) { .masonry { column-gap: 0.75rem; } .masonry > * { margin-bottom: 0.75rem; } }
+  @media (min-width: 64rem) { .masonry { columns: 3; column-gap: 1rem; } .masonry > * { margin-bottom: 1rem; } }
+
+  /* the menu control is the nut: a sixth of a turn while the menu is open */
+  details.menu[open] > summary .menu-nut { transform: rotate(60deg); }
+  details.menu > summary { -webkit-tap-highlight-color: transparent; }
+
+  /* the finder's choices: loose until picked */
+  .pick .nut { transform: rotate(-60deg); }
+  .pick[aria-pressed="true"] .nut { transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    details.menu[open] > summary .menu-nut { transform: none; }
+  }
+}

@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // a separate client site, with its own config, parked in this repo for now
+    "absolute-garage-door/**",
   ]),
 ]);
 

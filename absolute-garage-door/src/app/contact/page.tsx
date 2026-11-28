@@ -1,0 +1,66 @@
+import { Phone, MessageSquareText, Mail, MapPin } from "lucide-react";
+import { site, sms } from "@/lib/site";
+import { pageMeta } from "@/lib/meta";
+import { PageHero, Steps } from "@/components/blocks";
+import { QuoteForm } from "@/components/QuoteForm";
+import { CrumbData } from "@/components/StructuredData";
+
+const p = site.contact;
+export const metadata = pageMeta({ title: p.metaTitle, description: p.metaDescription, path: "/contact/" });
+
+const row = "flex min-h-[3.25rem] items-center gap-4 border-b border-bone py-3 text-[1.0625rem] font-semibold text-ink";
+
+export default function Contact() {
+  return (
+    <>
+      <PageHero title={p.title} lede={p.lede} crumb="Contact" direct />
+      <section className="band-paper sect">
+        <div className="wrap grid gap-x-12 gap-y-10 nav:grid-cols-12">
+          <div className="nav:col-span-7">
+            <h2 className="sr-only">Quote request form</h2>
+            <QuoteForm />
+          </div>
+          <div className="nav:col-span-5">
+            <h2 className="t-h3 text-ink">Or reach {site.ownerFirst} directly</h2>
+            <ul className="mt-4 border-t border-bone">
+              <li>
+                <a href={site.phoneHref} className={`${row} hover:text-green-ink`}>
+                  <Phone aria-hidden size={20} className="text-green-ink" />
+                  Call {site.phoneDisplay}
+                </a>
+              </li>
+              {site.textEnabled ? (
+                <li>
+                  <a href={sms(site.cta.textBody)} className={`${row} hover:text-green-ink`}>
+                    <MessageSquareText aria-hidden size={20} className="text-green-ink" />
+                    Text {site.phoneDisplay}
+                  </a>
+                </li>
+              ) : null}
+              <li>
+                <a href={`mailto:${site.email}`} className={`${row} [overflow-wrap:anywhere] hover:text-green-ink`}>
+                  <Mail aria-hidden size={20} className="shrink-0 text-green-ink" />
+                  {site.email}
+                </a>
+              </li>
+              <li className={`${row} items-start font-normal`}>
+                <MapPin aria-hidden size={20} className="mt-1 shrink-0 text-green-ink" />
+                <span>
+                  <span className="font-semibold">{site.town}</span>
+                  <br />
+                  <span className="text-slate">{p.areaNote}</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section className="band-ink sect">
+        <div className="wrap">
+          <Steps id="contact-next" heading={p.next.heading} items={p.next.items} />
+        </div>
+      </section>
+      <CrumbData name="Contact" path="/contact/" />
+    </>
+  );
+}
