@@ -71,17 +71,25 @@ The site is a static export, so there is no server to post to. `contact.formMode
 
 ## Deploy on Vercel
 
-Framework preset is Next.js (pinned in `vercel.json`). No environment variables are needed for a preview.
+Live project: **absolute-garage-door** in the Vercel team "averymathews18-ai's projects".
 
-**From its own repo (cleanest).** Put the contents of this folder at the root of a new private repo, import that repo at vercel.com/new, deploy.
+| Setting | Value |
+|---|---|
+| Git repository | `averymathews18-ai/rr-remodel-and-repair` |
+| Root Directory | `absolute-garage-door` |
+| Production Branch | `agd-site` |
+| Ignore Command | `[ "$VERCEL_GIT_COMMIT_REF" != "agd-site" ]` (builds only that branch) |
+| Node | 24.x · Framework preset Next.js (also pinned in `vercel.json`) |
 
-**From this repo.** Import `rr-remodel-and-repair`, set **Root Directory** to `absolute-garage-door`, and set **Settings → Git → Production Branch** to the branch this folder lives on. `main` does not contain it.
+**To ship a change:** push it to the `agd-site` branch. Vercel builds and publishes it. Nothing else is needed.
 
-**From the CLI.** `cd absolute-garage-door && npx vercel deploy --prod --yes`
+Why the odd settings: this folder shares a repo with the R&R site, which has its own Vercel project on `main`. The Root Directory keeps this project on this folder, the Production Branch keeps it off R&R's `main`, and the Ignore Command stops every R&R push from starting a build here. Commit statuses and PR comments from this project are off so it stays quiet in R&R's history.
+
+**When this site gets its own repo:** `vercel git disconnect`, connect the new repo, then set Root Directory to `.`, Production Branch to `main`, and clear the Ignore Command.
 
 After any deploy, check the live URL, not the log: the page title is this site's, `noindex` is in the head, `/robots.txt` says `Disallow: /`.
 
-Decide who owns the Vercel project before the first deploy. A site on a personal scope is one Alex cannot be handed without a transfer.
+The project sits on a Hobby team. Vercel's Hobby plan is for personal, non-commercial use, so a paying client's live site belongs on Pro or on the client's own account before launch.
 
 ## Going live
 
