@@ -33,7 +33,8 @@ const fail = (m) => { fails.push(m); };
         const clipped = (e) => {
           for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) {
             const o = getComputedStyle(a).overflowX;
-            if ((o === 'clip' || o === 'hidden') && a.getBoundingClientRect().right <= vw + 1) return true;
+            // a row that scrolls sideways on purpose (.snap-row) clips its own cards the same way
+            if ((o === 'clip' || o === 'hidden' || o === 'auto' || o === 'scroll') && a.getBoundingClientRect().right <= vw + 1) return true;
           }
           return false;
         };

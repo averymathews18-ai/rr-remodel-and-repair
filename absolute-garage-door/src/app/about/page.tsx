@@ -12,25 +12,25 @@ export const metadata = pageMeta({ title: p.metaTitle, description: p.metaDescri
 export default function About() {
   return (
     <>
-      <PageHero title={p.title} lede={p.lede} crumb="About" />
-      <section className="band-paper sect">
-        <div className="wrap grid items-start gap-x-12 gap-y-10 nav:grid-cols-12">
-          <figure className="nav:col-span-5">
+      <PageHero title={p.title} lede={p.lede} plate={p.plate} crumb="About" />
+      <section className="band-white sect">
+        <div className="wrap grid items-center gap-x-16 gap-y-10 nav:grid-cols-12">
+          <figure data-rise className="nav:col-span-5">
             <Img
               base={p.photo.base}
               variant="sq"
               sizes="(min-width: 72rem) 480px, (min-width: 40rem) 480px, calc(100vw - 2.5rem)"
               alt={p.photo.alt}
               className="aspect-square w-full max-w-[30rem] object-cover"
-              priority
             />
             <figcaption className="mt-3 text-[0.9375rem] text-graphite">{p.photoCaption}</figcaption>
           </figure>
-          <div className="nav:col-span-7">
-            <h2 className="t-h2 text-ink">{site.tagline}</h2>
+          <div data-rise style={{ "--d": "90ms" } as React.CSSProperties} className="nav:col-span-7">
+            <p className="t-label text-green-ink">Our line</p>
+            <h2 className="t-h2 mt-4">{site.tagline}</h2>
             <div className="mt-6 space-y-4">
               {p.body.map((para) => (
-                <p key={para} className="t-lede measure">{para}</p>
+                <p key={para} className="t-lede measure text-graphite">{para}</p>
               ))}
             </div>
           </div>

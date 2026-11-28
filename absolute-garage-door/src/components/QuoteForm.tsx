@@ -88,15 +88,16 @@ export function QuoteForm() {
     if (!fd) return;
     const name = String(fd.get("name") || "").trim();
     const phone = String(fd.get("phone") || "").trim();
+    const email = String(fd.get("email") || "").trim();
     const service = String(fd.get("service") || "").trim();
     const message = String(fd.get("message") || "").trim();
     let url: string;
     if (kind === "text") {
-      const parts = [`Hi ${site.ownerFirst}, this is ${name}.`, service ? `I need: ${service}.` : "", message, phone ? `Best number: ${phone}.` : ""];
+      const parts = [`Hi ${site.ownerFirst}, this is ${name}.`, service ? `I need: ${service}.` : "", message, phone ? `Best number: ${phone}.` : "", email ? `Email: ${email}.` : ""];
       url = sms(parts.filter(Boolean).join(" "));
     } else {
-      const lines = [`Name: ${name}`, phone ? `Phone: ${phone}` : "", service ? `Service: ${service}` : "", "", message];
-      url = `mailto:${site.email}?subject=${encodeURIComponent(`Quote request${service ? `: ${service}` : ""}`)}&body=${encodeURIComponent(lines.filter((l, i) => l || i === 3).join("\n"))}`;
+      const lines = [`Name: ${name}`, phone ? `Phone: ${phone}` : "", email ? `Email: ${email}` : "", service ? `Service: ${service}` : ""].filter(Boolean);
+      url = `mailto:${site.email}?subject=${encodeURIComponent(`Quote request${service ? `: ${service}` : ""}`)}&body=${encodeURIComponent([...lines, "", message].join("\n"))}`;
     }
     setComposed({ kind, url });
     window.location.href = url;
@@ -165,7 +166,7 @@ export function QuoteForm() {
       {...(contact.formMode === "netlify" ? { "data-netlify": "true", "netlify-honeypot": "bot-field" } : {})}
       onSubmit={onSubmit}
       noValidate
-      className="band-white p-5 sm:p-8"
+      className="card band-white p-5 sm:p-9"
     >
       {contact.formMode === "netlify" ? (
         <>
@@ -190,7 +191,7 @@ export function QuoteForm() {
           {errors.name ? <p id="q-name-err" role="alert" className={errText}>{errors.name}</p> : null}
         </div>
 
-        <div className={compose ? "" : "grid gap-5 sm:grid-cols-2"}>
+        <div className="grid gap-5 sm:grid-cols-2">
           <div>
             <label htmlFor="q-phone" className={label}>
               Phone number {compose ? <span className="font-normal text-graphite">(optional)</span> : null}
@@ -203,20 +204,18 @@ export function QuoteForm() {
             />
             {errors.phone ? <p id="q-phone-err" role="alert" className={errText}>{errors.phone}</p> : null}
           </div>
-          {compose ? null : (
-            <div>
-              <label htmlFor="q-email" className={label}>
-                Email <span className="font-normal text-graphite">(optional)</span>
-              </label>
-              <input
-                id="q-email" name="email" type="email" autoComplete="email"
-                aria-invalid={errors.email ? true : undefined}
-                aria-describedby={errors.email ? "q-email-err" : undefined}
-                className="field"
-              />
-              {errors.email ? <p id="q-email-err" role="alert" className={errText}>{errors.email}</p> : null}
-            </div>
-          )}
+          <div>
+            <label htmlFor="q-email" className={label}>
+              Email <span className="font-normal text-graphite">(optional)</span>
+            </label>
+            <input
+              id="q-email" name="email" type="email" autoComplete="email"
+              aria-invalid={errors.email ? true : undefined}
+              aria-describedby={errors.email ? "q-email-err" : undefined}
+              className="field"
+            />
+            {errors.email ? <p id="q-email-err" role="alert" className={errText}>{errors.email}</p> : null}
+          </div>
         </div>
 
         <div>

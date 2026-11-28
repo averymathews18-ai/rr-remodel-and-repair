@@ -19,11 +19,11 @@ export function SectionHead({
 }) {
   return (
     <div className={className}>
-      <Tag id={id} className="t-h2 flex items-start gap-3 text-[color:var(--head,inherit)]">
-        <Nut watch className="mt-[0.22em] text-[0.62em]" />
+      <Tag id={id} className="t-h2 flex items-start gap-3">
+        <Nut watch className="mt-[0.24em] text-[0.56em]" />
         <span>{title}</span>
       </Tag>
-      {lede ? <p className="t-lede measure mt-4">{lede}</p> : null}
+      {lede ? <p className="t-lede measure mt-4 text-[color:var(--soft)]">{lede}</p> : null}
       {children}
     </div>
   );

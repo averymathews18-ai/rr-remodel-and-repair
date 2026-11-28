@@ -4,7 +4,7 @@
    stripe lines up, it is tight. Here the mark starts at ten o'clock and the
    nut takes a sixth of a turn clockwise to bring it to twelve.
 
-   `watch` nuts turn once, when their section comes on screen (Torque.tsx).
+   `watch` nuts turn once, when their section comes on screen (Motion.tsx).
    `go` nuts turn on hover and focus of the link or button that holds them.
    A plain nut is simply tight. Decorative everywhere: aria-hidden. */
 export function Nut({

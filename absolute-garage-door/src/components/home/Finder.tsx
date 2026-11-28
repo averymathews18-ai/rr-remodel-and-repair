@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Phone } from "lucide-react";
 import { site, sms } from "@/lib/site";
@@ -17,6 +17,17 @@ import { SectionHead } from "../ui/Heading";
    It is a guide, not a diagnosis, and the visible note says so. */
 
 type Item = (typeof site.finder.items)[number];
+
+/* On a phone the six choices come first and the answer opens when one is
+   tapped, so nobody scrolls past an answer to a question they did not ask.
+   The stylesheet does the hiding (no flash before the script runs); this
+   only keeps aria-pressed honest. */
+const PHONE = "(max-width: 39.99rem)";
+const watchPhone = (cb: () => void) => {
+  const m = window.matchMedia(PHONE);
+  m.addEventListener("change", cb);
+  return () => m.removeEventListener("change", cb);
+};
 
 function SensorsDrawing() {
   /* A code drawing, because there is no photograph of this one. Heavy line
@@ -74,10 +85,22 @@ function Media({ item }: { item: Item }) {
 export function Finder({ headingLevel = "h2" }: { headingLevel?: "h2" | "h3" }) {
   const { finder } = site;
   const [id, setId] = useState<string>(finder.items[0].id);
+  const [touched, setTouched] = useState(false);
+  const phone = useSyncExternalStore(watchPhone, () => window.matchMedia(PHONE).matches, () => false);
   const item = finder.items.find((i) => i.id === id) ?? finder.items[0];
+  const shut = phone && !touched;
+
+  function pick(next: string) {
+    setId(next);
+    setTouched(true);
+    if (phone) {
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      requestAnimationFrame(() => document.getElementById("finder-result")?.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" }));
+    }
+  }
 
   return (
-    <section className="band-paper sect" aria-labelledby="finder-h">
+    <section id="finder" data-touched={touched ? "" : undefined} className="band-white sect" aria-labelledby="finder-h">
       <div className="wrap grid gap-x-10 gap-y-8 nav:grid-cols-12">
         <div className="nav:col-span-5">
           <SectionHead id="finder-h" as={headingLevel} title={finder.headline} lede={finder.lede} />
@@ -86,12 +109,10 @@ export function Finder({ headingLevel = "h2" }: { headingLevel?: "h2" | "h3" }) 
               <li key={opt.id} className="border-b border-bone sm:odd:border-r nav:odd:border-r-0">
                 <button
                   type="button"
-                  aria-pressed={opt.id === id}
+                  aria-pressed={opt.id === id && !shut}
                   aria-controls="finder-result"
-                  onClick={() => setId(opt.id)}
-                  className={`pick flex min-h-[3.25rem] w-full items-center gap-3 px-3 text-left text-[1.0625rem] font-semibold transition-colors duration-150 ${
-                    opt.id === id ? "bg-ink text-white [--nut:var(--color-green)]" : "text-ink hover:bg-white"
-                  }`}
+                  onClick={() => pick(opt.id)}
+                  className={`pick flex min-h-[3.25rem] w-full items-center gap-3 px-3 text-left text-[1.0625rem] font-semibold transition-colors duration-150 ${opt.id === id ? "is-on" : ""}`}
                 >
                   <Nut className="text-[1.05em]" />
                   {opt.label}
@@ -101,8 +122,8 @@ export function Finder({ headingLevel = "h2" }: { headingLevel?: "h2" | "h3" }) 
           </ul>
         </div>
 
-        <div className="nav:col-span-7">
-          <div id="finder-result" aria-live="polite" className="band-white grid gap-x-7 gap-y-5 p-5 sm:grid-cols-[46%_1fr] sm:p-7">
+        <div className="finder-out nav:col-span-7">
+          <div id="finder-result" aria-live="polite" className="card band-white grid gap-x-7 gap-y-5 p-5 sm:grid-cols-[46%_1fr] sm:p-7">
             <Media key={item.id} item={item} />
             <div>
               <p className="t-label text-green-ink">{item.fix}</p>

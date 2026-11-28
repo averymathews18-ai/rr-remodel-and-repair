@@ -1,34 +1,25 @@
 import { site } from "@/lib/site";
 import { SectionHead } from "../ui/Heading";
 
-/* TEMPLATE BREAK 3: no star cards and no carousel. Real words from named
-   customers, set as a ledger with the place each one was posted. No star
-   rating appears because none of these reviews carries one. */
+/* REVIEWS as cards, whole and unedited, each with the customer's name and
+   where it was posted. No star rating is drawn, because none of these
+   reviews carries one. On a phone the cards are one row you swipe; above
+   that they pack into columns, so a long review and a short one both sit
+   naturally. */
 export function Reviews() {
   const { reviews } = site;
   return (
     <section className="band-paper sect" aria-labelledby="reviews-h">
-      <div className="wrap grid gap-x-12 gap-y-8 nav:grid-cols-12">
-        <div className="nav:col-span-5">
-          <SectionHead id="reviews-h" title={reviews.headline} />
-          <figure className="mt-7">
-            <blockquote className="text-[1.375rem] font-semibold leading-snug text-ink sm:text-[1.625rem]">
-              “{reviews.featured.text}”
-            </blockquote>
-            <figcaption className="mt-4">
-              <span className="font-bold text-ink">{reviews.featured.by}</span>
-              <span className="text-graphite"> · {reviews.featured.source}</span>
-            </figcaption>
-          </figure>
-        </div>
-        <ul className="border-t border-bone nav:col-span-7">
-          {reviews.list.map((r, i) => (
-            <li key={r.by} className={`border-b border-bone py-5 sm:py-6 ${i >= 2 ? "hidden sm:block" : ""}`}>
-              <figure>
-                <blockquote className="text-[1.0625rem] leading-relaxed text-slate">“{r.text}”</blockquote>
-                <figcaption className="mt-2 text-[0.9375rem]">
-                  <span className="font-bold text-ink">{r.by}</span>
-                  <span className="text-graphite"> · {r.source}</span>
+      <div className="wrap">
+        <SectionHead id="reviews-h" title={reviews.headline} lede={reviews.lede} />
+        <ul data-rise className="snap-row mt-9 sm:mx-0 sm:block sm:columns-2 sm:gap-5 sm:overflow-visible sm:px-0 nav:mt-12 nav:columns-3">
+          {reviews.list.map((r) => (
+            <li key={r.by} className="card flex flex-col justify-between p-6 sm:mb-5 sm:break-inside-avoid nav:p-7">
+              <figure className="flex h-full flex-col justify-between gap-6">
+                <blockquote className="text-[1.0625rem] leading-relaxed text-ink">“{r.text}”</blockquote>
+                <figcaption className="border-t-2 border-green-ink pt-3">
+                  <span className="block font-bold text-ink">{r.by}</span>
+                  <span className="text-[0.9375rem] text-graphite">{r.source}</span>
                 </figcaption>
               </figure>
             </li>

@@ -7,7 +7,7 @@ import { INDEXABLE } from "@/lib/meta";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CallBar } from "@/components/CallBar";
-import { Torque } from "@/components/ui/Torque";
+import { Motion } from "@/components/ui/Motion";
 import { StructuredData } from "@/components/StructuredData";
 
 /* NOTE on <Link prefetch={false}> across the site: left on, Next fetches
@@ -17,19 +17,19 @@ import { StructuredData } from "@/components/StructuredData";
    painted (859KB of images, LCP 2.9s on slow 4G). Off, a page loads only
    what it shows, and a tap still navigates client-side.
 
-   Display: Saira at its widest. Squared bowls and flat terminals, the same
-   build as the wordmark's lettering, but set upright and in mixed case so
-   the logo stays the one loud thing on the page.
+   Display: Mona Sans, set wide. A calm, confident grotesk with the same
+   broad stance as the wordmark, so the headlines sit beside the logo
+   without competing with it. Mixed case, never italic: the logo stays the
+   one loud thing on the page.
 
    Served from a local file cut to exactly what the site sets: width pinned
-   at 125, weights 700 to 800. The full variable font is 96KB and was
-   racing the lead photograph on a phone; this slice is 22KB.
-   Rebuild it with scripts/make-display-font.py. */
-const saira = localFont({
-  src: "../fonts/saira-wide.woff2",
-  weight: "700 800",
+   at 118, weights 600 to 800. The full variable font is 96KB; this slice
+   is 35KB. Rebuild it with scripts/make-display-font.py. */
+const display = localFont({
+  src: "../fonts/mona-wide.woff2",
+  weight: "600 800",
   style: "normal",
-  variable: "--font-saira",
+  variable: "--font-display-face",
   display: "swap",
   adjustFontFallback: "Arial",
 });
@@ -72,10 +72,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${saira.variable} ${hanken.variable}`}>
+    /* data-scroll-behavior: the page scrolls smoothly to an anchor, but a
+       route change still lands at the top at once (Next 16 needs to be told) */
+    <html lang="en" data-scroll-behavior="smooth" className={`${display.variable} ${hanken.variable}`}>
       <head>
         {/* Runs before first paint: proves JS is alive, which is the only
-            thing that arms the nuts. With no JS every nut is simply tight. */}
+            thing that arms the arrival motion. With no JS nothing waits. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body>
@@ -83,7 +85,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main">{children}</main>
         <Footer />
         <CallBar />
-        <Torque />
+        <Motion />
         <StructuredData />
       </body>
     </html>

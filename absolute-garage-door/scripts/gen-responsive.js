@@ -23,30 +23,32 @@ const C43X = [480, 768, 1080, 1200, 1440, 1920]; // 4:3 page-hero plates. 1200 i
 const TILE = [400, 640, 900, 1280];            // gallery, natural aspect
 
 const JOBS = [
-  // ── hero triptych + inner-page plates (3:4) ─────────────────────────────
-  P('woodgrain-door-steel-building', 'p', 3 / 4, PLATE, 68, [0.5, 0.5]),
-  P('rolling-steel-door-brick', 'p', 3 / 4, PLATE, 70, [0.5, 0.56]),
-  P('spring-after', 'p', 3 / 4, PLATE, 70, [0.44, 0.6]),
-  P('garage-two-white-doors-tall', 'p', 3 / 4, PLATE, 78, [0.5, 0.55]),
-  P('garage-interior-door-and-opener', 'p', 3 / 4, PLATE, 78, [0.52, 0.5]),
-  P('commercial-white-door-snow', 'p', 3 / 4, PLATE, 78, [0.36, 0.5]),
+  // ── the home hero: the lead photograph, and the phone LCP ────────────────
+  // (2x super-resolved master, see scripts/upscale-photo.py)
+  P('shop-carriage-doors-2x', 'h', 4 / 3, [640, 960, 1280, 1600, 2010], 66, [0.5, 0.5]),
 
-  // ── 4:3 figures: services, finder, page heroes ───────────────────────────
+  // ── portrait plates (3:4) ─────────────────────────────────────────────────
+  P('woodgrain-door-steel-building', 'p', 3 / 4, PLATE, 76, [0.5, 0.5]),
+  P('rolling-steel-door-brick', 'p', 3 / 4, PLATE, 76, [0.5, 0.56]),
+
+  // ── 4:3 figures: page heroes (C43X), service tiles, work tiles, rows ─────
   P('garage-two-white-doors', 'c43', 4 / 3, C43X, 72, [0.42, 0.5]),
-  P('spring-after', 'c43', 4 / 3, C43, 72, [0.45, 0.62]),
   P('commercial-white-door-snow', 'c43', 4 / 3, C43X, 72),
   P('garage-interior-door-and-opener', 'c43', 4 / 3, C43X, 72),
   P('door-off-track', 'c43', 4 / 3, C43X, 70),
-  P('weather-seal-corner', 'c43', 4 / 3, C43, 78, [0.5, 0.36]),
-  P('shop-carriage-doors', 'c43', 4 / 3, C43, 82),
-  P('pole-barn-three-doors', 'c43', 4 / 3, C43, 82),
-  P('walnut-door-brick', 'c43', 4 / 3, C43, 82),
-  P('woodgrain-door-steel-building', 'c43', 4 / 3, C43, 78, [0.5, 0.52]),
-  P('rolling-steel-door-brick', 'c43', 4 / 3, C43, 78, [0.5, 0.5]),
+  P('spring-after', 'c43', 4 / 3, C43, 72, [0.45, 0.62]),
+  P('weather-seal-corner', 'c43', 4 / 3, C43X, 66, [0.5, 0.36]),
+  P('shop-carriage-doors-2x', 'c43', 4 / 3, C43, 76),
+  P('pole-barn-three-doors-2x', 'c43', 4 / 3, C43X, 76),
+  P('walnut-door-brick-2x', 'c43', 4 / 3, C43, 78),
+  P('almond-raised-panel-door', 'c43', 4 / 3, C43, 80),
+  P('brown-raised-panel-door', 'c43', 4 / 3, C43, 78),
+  P('rolling-steel-door-brick', 'c43', 4 / 3, C43X, 74, [0.5, 0.5]),
   P('shop-wide-white-door', 'c43', 4 / 3, C43, 78),
-  P('gate-operator', 'c43', 4 / 3, C43, 78, [0.5, 0.5]),
-  P('tall-industrial-door', 'c43', 4 / 3, C43, 78, [0.5, 0.62]),
-  P('shop-two-dark-doors', 'c43', 4 / 3, C43, 80),
+  P('shop-two-dark-doors', 'c43', 4 / 3, C43X, 60),
+  P('gate-operator', 'c43', 4 / 3, C43X, 64, [0.5, 0.5]),
+  P('gate-operator-post', 'c43', 4 / 3, C43X, 60, [0.5, 0.5]),
+  P('tall-industrial-door', 'c43', 4 / 3, C43X, 74, [0.5, 0.62]),
 
   // ── before / after strips (10:3) ─────────────────────────────────────────
   P('spring-before', 's', 10 / 3, [640, 960, 1440, 2400], 80, [0.5, 0.5]),
@@ -67,7 +69,6 @@ const JOBS = [
     'commercial-door-four-windows', 'commercial-dock-door', 'tall-industrial-door',
     'rolling-steel-door-brick', 'rolling-steel-door-bollards', 'rolling-steel-door-plant',
     'rolling-shutter', 'gate-operator', 'door-off-track', 'garage-interior-door-and-opener',
-    'weather-seal-door',
   ].map(n => P(n, 't', null, TILE, 78)),
 
   // ── brand (alpha) ────────────────────────────────────────────────────────
@@ -136,6 +137,6 @@ function cropBox(W, H, aspect, [fx, fy]) {
   const files = fs.readdirSync(OUT);
   const total = files.reduce((a, f) => a + fs.statSync(path.join(OUT, f)).size, 0);
   console.log('rungs:', files.length, 'files,', Math.round(total / 1024) + 'K total;', Object.keys(manifest).length, 'entries');
-  const low = Object.entries(native).filter(([k, w]) => /--(p|c43)$/.test(k) && w < 1000).map(([k, w]) => `${k}=${w}px`);
+  const low = Object.entries(native).filter(([k, w]) => /--(p|c43|h)$/.test(k) && w < 1000).map(([k, w]) => `${k}=${w}px`);
   console.log('native-limited crops:', low.join(', ') || 'none');
 })();

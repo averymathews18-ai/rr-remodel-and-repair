@@ -29,7 +29,7 @@ const ROUTES = ['/', '/residential/', '/commercial/', '/repair/', '/openers/', '
       await page.waitForTimeout(500);   // longer than THE TORQUE's 260ms
       // the Call button fades its colour over 180ms: without this the second shot is taken
       // mid-fade and white on ink reads 1.18:1. Freeze every transition before measuring.
-      await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' });
+      await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; } html { scroll-behavior: auto !important; }' });
       const targets = await page.evaluate(() => {
         const seen = new Set(); const out = [];
         const ownText = (e) => [...e.childNodes].some(c => c.nodeType === 3 && c.textContent.trim().length > 1);
@@ -51,11 +51,11 @@ const ROUTES = ['/', '/residential/', '/commercial/', '/repair/', '/openers/', '
       });
       for (const t of targets) {
         const el = page.locator(`[data-cx="${t.id}"]`);
-        await el.evaluate(e => e.scrollIntoView({ block: 'center', inline: 'nearest' }));
+        await el.evaluate(e => e.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }));
         await page.waitForTimeout(30);
         const box = await el.boundingBox(); if (!box) continue;
         const clip = { x: Math.max(0, box.x), y: Math.max(0, box.y), width: Math.min(box.width, w - Math.max(0, box.x)), height: Math.min(box.height, 300) };
-        if (clip.width < 4 || clip.height < 4) continue;
+        if (clip.width < 4 || clip.height < 4 || box.y >= 900 || box.y + clip.height <= 0) continue;   // off-screen in a sideways row
         const a = path.join(OUT, `${n}-a.png`), b = path.join(OUT, `${n}-b.png`);
         await page.screenshot({ path: a, clip });
         await el.evaluate(e => { e.style.setProperty('color', 'transparent', 'important'); e.style.setProperty('-webkit-text-fill-color', 'transparent', 'important'); e.style.setProperty('text-decoration-color', 'transparent', 'important'); });

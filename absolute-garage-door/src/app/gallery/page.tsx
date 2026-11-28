@@ -18,16 +18,18 @@ export default function Gallery() {
         <h2 className="sr-only">Photos of finished jobs</h2>
         <ul className="wrap masonry">
           {p.photos.map((ph, i) => (
-            <li key={ph.base}>
+            <li key={ph.base} className="group">
               <figure>
-                <Img
-                  base={ph.base}
-                  variant="t"
-                  sizes="(min-width: 80rem) 395px, (min-width: 64rem) 31vw, 48vw"
-                  alt={ph.alt}
-                  className="h-auto w-full"
-                  eager={i < 3}
-                />
+                <div className="zoom">
+                  <Img
+                    base={ph.base}
+                    variant="t"
+                    sizes="(min-width: 82rem) 400px, (min-width: 64rem) 31vw, 48vw"
+                    alt={ph.alt}
+                    className="h-auto w-full"
+                    eager={i < 3}
+                  />
+                </div>
                 <figcaption className="pt-1.5 text-sm text-mist sm:pt-2 sm:text-[0.9375rem]">{ph.caption}</figcaption>
               </figure>
             </li>

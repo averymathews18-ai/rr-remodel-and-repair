@@ -23,7 +23,7 @@ export function StructuredData() {
     email: site.email,
     description: site.description,
     slogan: site.tagline,
-    image: `${site.url}${imgUrl("shop-carriage-doors", "c43")}`,
+    image: `${site.url}${imgUrl("shop-carriage-doors-2x", "h")}`,
     logo: `${site.url}${imgUrl("logo-horizontal", "l")}`,
     founder: { "@type": "Person", name: site.owner },
     address: { "@type": "PostalAddress", addressLocality: "Baxter", addressRegion: "MN", addressCountry: "US" },
@@ -35,7 +35,7 @@ export function StructuredData() {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Garage door services",
-      itemListElement: site.services.map((s) => ({
+      itemListElement: site.services.items.map((s) => ({
         "@type": "Offer",
         itemOffered: { "@type": "Service", name: s.title, description: s.line, url: `${site.url}${s.href}` },
       })),
@@ -61,6 +61,21 @@ export function CrumbData({ name, path }: { name: string; path: string }) {
       { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
       { "@type": "ListItem", position: 2, name, item: `${site.url}${path}` },
     ],
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+}
+
+/* one service, tied back to the business by @id, on that service's own page */
+export function ServiceData({ name, description, path }: { name: string; description: string; path: string }) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name,
+    description,
+    url: `${site.url}${path}`,
+    serviceType: name,
+    provider: { "@id": `${site.url}/#business` },
+    areaServed: { "@type": "AdministrativeArea", name: "Brainerd Lakes Area, Minnesota" },
   };
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }

@@ -30,7 +30,8 @@ Next.js 16 (static export) · React 19 · Tailwind v4 · no runtime dependencies
 | Logo masters (cut from the supplied package art) | `masters/brand` |
 | Crops and sizes | `scripts/gen-responsive.js`, then `npm run images` |
 | Favicons and share card | `scripts/make-brand-assets.py` |
-| Display font (Saira, cut to one width and two weights, 22KB) | `scripts/make-display-font.py` → `src/fonts` |
+| Display font (Mona Sans, cut to one width and weights 600 to 800, 35KB) | `scripts/make-display-font.py` → `src/fonts` |
+| 2x enlargement of a small photo (same frame, more pixels) | `scripts/upscale-photo.py` |
 
 ## Before launch: confirm with Alex
 
@@ -48,18 +49,18 @@ Each of these is marked `⟨verify⟩` in `src/lib/site.ts`.
 
 ## Photos to request (originals)
 
-These masters are Facebook-size and ship at native resolution. The originals off his phone would sharpen them.
+These masters are Facebook-size. Three of them (navy shop, red pole barn, walnut door) are enlarged 2x with `scripts/upscale-photo.py` so they can run large; the `-2x` files sit beside the untouched originals. Nothing in the frame is changed. The originals off his phone would still be sharper.
 
 | Photo | Have | Used at |
 |---|---|---|
-| Navy shop, two carriage doors | 1170 px | recent work, residential, gallery |
+| Navy shop, two carriage doors | 1170 px | home hero, residential, gallery |
 | Red pole barn, three doors | 1170 px | recent work, commercial, gallery |
 | Walnut door with glass, brick | 1170 px | recent work, residential, gallery |
 | Almond double door · grey shop door · four-window commercial door | 1170 px | gallery |
 | Alex and family | 953 px | about |
 | View out the open shop door | 2500 px (original is 4032) | closing band on every page |
 
-Also worth asking for: a photo of a ceiling opener he installed, and one of him at work.
+Also worth asking for: a photo of a ceiling opener he installed, and one of him at work. The site has no picture of Alex on a job, and none was made up.
 
 ## The form
 
@@ -113,10 +114,10 @@ node scripts/gate/plain.js           # words, sentences, reading grade, phone sc
 Last run, 2026-11-28:
 
 - Zero overflow on 11 routes at 7 widths (320 to 1440). Nav present at every width, menu closed and open.
-- 484 text styles measured on the glyph pixels, lowest 5.83:1.
-- Home: 326 words, reading grade 3.1, 7.9 phone screens.
+- 576 text styles measured on the glyph pixels, lowest 5.83:1.
+- Home: 473 words, reading grade 3.2, 8.0 phone screens.
 - Form: written errors, a text and an email link that carry what was typed, and a note that nothing was sent from the page.
-- LCP on a throttled phone (slow 4G, 4x CPU, DPR 3, gzip): home 1.4s, worst route 2.4s (about). CLS under 0.02.
+- LCP on a throttled phone (slow 4G, 4x CPU, DPR 3, gzip): home 1.2s, worst route 2.3s (about). CLS 0 on every route.
 
 Measured in headless Chromium. Not on a physical iPhone and not in Safari.
 
@@ -125,10 +126,11 @@ Measured in headless Chromium. Not on a physical iPhone and not in Safari.
 - **Evidence:** his live site (services, six reviews, owner, 35 job photos), the supplied package.
 - **Palette:** logo green measured at `#5ef903`, package charcoal and silver. Green is a fill and a mark, never a glow or a ground.
 - **The one angle:** 18°, the wordmark's own lean (measured 17.75°), on photo plates and the primary button only.
-- **Motion:** THE TORQUE. Nothing slides or fades. A hex nut takes a sixth of a turn and stops, from the knight's wrench.
-- **Type:** Saira (wide) and Hanken Grotesk.
+- **Motion:** THE TORQUE: a hex nut takes a sixth of a turn and stops, from the knight's wrench. Since the second pass, sections also rise 18px into place once, photographs ease in 3% on hover, and the header tightens after the first scroll. All of it is off under reduced motion.
+- **Type:** Mona Sans (wide cut) and Hanken Grotesk.
+- **Second pass (same day):** one large lead photograph behind the lean instead of three plates, a written trust statement instead of a strip, four photo tiles in a 7/5 then 5/7 rhythm, a why-choose split carried by named customers, a seven-frame work block, review cards, FAQs and Service schema on every service page, an email field on the form. On a phone the finder's answer stays shut until a choice is tapped.
 - **Media spend:** 0 credits. Every image is Alex's photograph or the supplied logo.
 
 ### Ledger row (paste into the kit's `DIVERGENCE_LEDGER.md`)
 
-| 2026-11-28 | Absolute Garage Door LLC (Baxter MN, REAL CLIENT, rebrand, local + noindex) | client-mockup adoption: the mockup's section order on alternating ink and paper, 7/5 splits, with ONE angle, the wordmark's own 18° lean, on photo plates and the primary button | three leaning plates of real jobs running the full height of the band, each a link, type on solid ink beside them and never on picture | THE TORQUE: nothing slides or fades; one hex nut per section takes a sixth of a turn clockwise and stops with its witness mark at twelve; hover and the open menu turn the same nut | Saira wdth 125 mixed case + Hanken Grotesk, no mono | classic top (client's ask), active route marked by a solid nut; phones one 64px row with the nut as the menu control + Call / Text / Quote bar | matte charcoal, flat silver, logo green #5ef903 as fill and mark only, no glow | "What's your door doing?": six symptoms, each answered with his own repair photo and a prefilled text to Alex | Brainerd Lakes MN: client photos only, steel shops, pole barns, snow; zero generated media |
+| 2026-11-28 | Absolute Garage Door LLC (Baxter MN, REAL CLIENT, rebrand, local + noindex) | client-mockup adoption: the mockup's section order on alternating ink and paper, 7/5 splits, with ONE angle, the wordmark's own 18° lean, on photo plates and the primary button | one large photograph of a real job behind the wordmark's lean, type on solid ink beside it and never on picture; a phone gets the photograph whole on top | THE TORQUE: one hex nut per section takes a sixth of a turn clockwise and stops with its witness mark at twelve; hover and the open menu turn the same nut; sections rise 18px once, the header tightens on scroll | Mona Sans wdth 118 mixed case + Hanken Grotesk, no mono | classic top (client's ask), active route marked by a solid nut; phones one 64px row with the nut as the menu control + Call / Text / Quote bar | matte charcoal, flat silver, logo green #5ef903 as fill and mark only, no glow | "What's your door doing?": six symptoms, each answered with his own repair photo and a prefilled text to Alex | Brainerd Lakes MN: client photos only, steel shops, pole barns, snow; zero generated media |

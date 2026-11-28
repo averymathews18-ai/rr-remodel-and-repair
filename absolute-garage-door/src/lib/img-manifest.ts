@@ -12,6 +12,15 @@ export const IMG_RUNGS: Record<string, ImgEntry> = {
     "w": 953,
     "h": 953
   },
+  "almond-raised-panel-door--c43": {
+    "rungs": [
+      480,
+      768,
+      1010
+    ],
+    "w": 1010,
+    "h": 758
+  },
   "almond-raised-panel-door--t": {
     "rungs": [
       400,
@@ -21,6 +30,16 @@ export const IMG_RUNGS: Record<string, ImgEntry> = {
     ],
     "w": 1170,
     "h": 758
+  },
+  "brown-raised-panel-door--c43": {
+    "rungs": [
+      480,
+      768,
+      1080,
+      1440
+    ],
+    "w": 1440,
+    "h": 1080
   },
   "brown-raised-panel-door--t": {
     "rungs": [
@@ -62,17 +81,6 @@ export const IMG_RUNGS: Record<string, ImgEntry> = {
       1920
     ],
     "w": 1920,
-    "h": 1440
-  },
-  "commercial-white-door-snow--p": {
-    "rungs": [
-      240,
-      360,
-      540,
-      720,
-      1080
-    ],
-    "w": 1080,
     "h": 1440
   },
   "commercial-white-door-snow--t": {
@@ -119,17 +127,6 @@ export const IMG_RUNGS: Record<string, ImgEntry> = {
     "w": 1920,
     "h": 1440
   },
-  "garage-interior-door-and-opener--p": {
-    "rungs": [
-      240,
-      360,
-      540,
-      720,
-      1080
-    ],
-    "w": 1080,
-    "h": 1440
-  },
   "garage-interior-door-and-opener--t": {
     "rungs": [
       400,
@@ -162,17 +159,6 @@ export const IMG_RUNGS: Record<string, ImgEntry> = {
     "w": 1280,
     "h": 854
   },
-  "garage-two-white-doors-tall--p": {
-    "rungs": [
-      240,
-      360,
-      540,
-      720,
-      1080
-    ],
-    "w": 1080,
-    "h": 1440
-  },
   "garage-two-white-doors-tall--t": {
     "rungs": [
       400,
@@ -188,10 +174,12 @@ export const IMG_RUNGS: Record<string, ImgEntry> = {
       480,
       768,
       1080,
-      1440
+      1200,
+      1440,
+      1920
     ],
-    "w": 1440,
-    "h": 1080
+    "w": 1920,
+    "h": 1440
   },
   "gate-operator--t": {
     "rungs": [
@@ -202,6 +190,18 @@ export const IMG_RUNGS: Record<string, ImgEntry> = {
     ],
     "w": 1280,
     "h": 1706
+  },
+  "gate-operator-post--c43": {
+    "rungs": [
+      480,
+      768,
+      1080,
+      1200,
+      1440,
+      1920
+    ],
+    "w": 1920,
+    "h": 1440
   },
   "knight--l": {
     "rungs": [
@@ -224,15 +224,6 @@ export const IMG_RUNGS: Record<string, ImgEntry> = {
     "w": 960,
     "h": 305
   },
-  "pole-barn-three-doors--c43": {
-    "rungs": [
-      480,
-      768,
-      1049
-    ],
-    "w": 1049,
-    "h": 787
-  },
   "pole-barn-three-doors--t": {
     "rungs": [
       400,
@@ -242,6 +233,18 @@ export const IMG_RUNGS: Record<string, ImgEntry> = {
     ],
     "w": 1170,
     "h": 787
+  },
+  "pole-barn-three-doors-2x--c43": {
+    "rungs": [
+      480,
+      768,
+      1080,
+      1200,
+      1440,
+      1920
+    ],
+    "w": 1920,
+    "h": 1440
   },
   "rolling-shutter--t": {
     "rungs": [
@@ -268,10 +271,12 @@ export const IMG_RUNGS: Record<string, ImgEntry> = {
       480,
       768,
       1080,
-      1440
+      1200,
+      1440,
+      1920
     ],
-    "w": 1440,
-    "h": 1080
+    "w": 1920,
+    "h": 1440
   },
   "rolling-steel-door-brick--p": {
     "rungs": [
@@ -304,15 +309,6 @@ export const IMG_RUNGS: Record<string, ImgEntry> = {
     "w": 1280,
     "h": 1706
   },
-  "shop-carriage-doors--c43": {
-    "rungs": [
-      480,
-      768,
-      1005
-    ],
-    "w": 1005,
-    "h": 754
-  },
   "shop-carriage-doors--t": {
     "rungs": [
       400,
@@ -322,6 +318,27 @@ export const IMG_RUNGS: Record<string, ImgEntry> = {
     ],
     "w": 1170,
     "h": 754
+  },
+  "shop-carriage-doors-2x--c43": {
+    "rungs": [
+      480,
+      768,
+      1080,
+      1440
+    ],
+    "w": 1440,
+    "h": 1080
+  },
+  "shop-carriage-doors-2x--h": {
+    "rungs": [
+      640,
+      960,
+      1280,
+      1600,
+      2010
+    ],
+    "w": 2010,
+    "h": 1508
   },
   "shop-grey-door--t": {
     "rungs": [
@@ -338,10 +355,12 @@ export const IMG_RUNGS: Record<string, ImgEntry> = {
       480,
       768,
       1080,
-      1440
+      1200,
+      1440,
+      1553
     ],
-    "w": 1440,
-    "h": 1079
+    "w": 1553,
+    "h": 1164
   },
   "shop-two-dark-doors--t": {
     "rungs": [
@@ -383,17 +402,6 @@ export const IMG_RUNGS: Record<string, ImgEntry> = {
     "w": 1440,
     "h": 1080
   },
-  "spring-after--p": {
-    "rungs": [
-      240,
-      360,
-      540,
-      720,
-      914
-    ],
-    "w": 914,
-    "h": 1219
-  },
   "spring-after--s": {
     "rungs": [
       640,
@@ -419,10 +427,12 @@ export const IMG_RUNGS: Record<string, ImgEntry> = {
       480,
       768,
       1080,
-      1440
+      1200,
+      1440,
+      1920
     ],
-    "w": 1440,
-    "h": 1080
+    "w": 1920,
+    "h": 1440
   },
   "tall-industrial-door--t": {
     "rungs": [
@@ -444,16 +454,6 @@ export const IMG_RUNGS: Record<string, ImgEntry> = {
     "w": 2500,
     "h": 1406
   },
-  "walnut-door-brick--c43": {
-    "rungs": [
-      480,
-      768,
-      1080,
-      1156
-    ],
-    "w": 1156,
-    "h": 867
-  },
   "walnut-door-brick--t": {
     "rungs": [
       400,
@@ -464,35 +464,27 @@ export const IMG_RUNGS: Record<string, ImgEntry> = {
     "w": 1170,
     "h": 867
   },
+  "walnut-door-brick-2x--c43": {
+    "rungs": [
+      480,
+      768,
+      1080,
+      1440
+    ],
+    "w": 1440,
+    "h": 1080
+  },
   "weather-seal-corner--c43": {
     "rungs": [
       480,
       768,
       1080,
-      1440
+      1200,
+      1440,
+      1920
     ],
-    "w": 1440,
-    "h": 1080
-  },
-  "weather-seal-door--t": {
-    "rungs": [
-      400,
-      640,
-      900,
-      1280
-    ],
-    "w": 1280,
-    "h": 1587
-  },
-  "woodgrain-door-steel-building--c43": {
-    "rungs": [
-      480,
-      768,
-      1080,
-      1440
-    ],
-    "w": 1440,
-    "h": 1080
+    "w": 1920,
+    "h": 1440
   },
   "woodgrain-door-steel-building--p": {
     "rungs": [
