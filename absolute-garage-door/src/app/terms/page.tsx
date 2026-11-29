@@ -4,7 +4,7 @@ import { LegalPage, LegalSection } from "@/components/LegalPage";
 
 export const metadata = pageMeta({
   title: `Terms of Use | ${site.shortName}`,
-  description: `The terms for using the ${site.shortName} website: what the site is for, how quotes work and the limits of the information on it.`,
+  description: `The terms for using the ${site.shortName} website: what the site is for, how estimates work and the limits of the information on it.`,
   path: "/terms/",
 });
 
@@ -14,13 +14,13 @@ export default function Terms() {
       <LegalSection heading="What this site is for">
         <p>
           This website tells you what {site.legalEntity} does and gives you ways to reach us. Using it does not make you
-          a customer and does not create a contract. Work begins only when you and we agree on a quote.
+          a customer and does not create a contract. Work begins only when you and we agree on an estimate.
         </p>
       </LegalSection>
 
-      <LegalSection heading="Quotes">
+      <LegalSection heading="Estimates">
         <p>
-          Quotes are free. A quote is based on what we can see and what you tell us. If the job turns out to be
+          Estimates are free. An estimate is based on what we can see and what you tell us. If the job turns out to be
           different once we are on site, we will tell you before doing more work.
         </p>
       </LegalSection>
@@ -51,7 +51,7 @@ export default function Terms() {
       <LegalSection heading="Limits">
         <p>
           This site is provided as it is. To the extent the law allows, {site.legalEntity} is not liable for loss that
-          comes from relying on the general information on this website rather than on an inspection and a quote.
+          comes from relying on the general information on this website rather than on an inspection and an estimate.
           Nothing here limits any warranty or right you have under a signed agreement with us or under the law.
         </p>
       </LegalSection>

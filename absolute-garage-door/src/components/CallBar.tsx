@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Phone, MessageSquareText } from "lucide-react";
 import { site, sms } from "@/lib/site";
 
-/* Phones only: the three ways to reach Alex, always under the thumb.
+/* Phones only: the three ways to reach the company, always under the thumb.
    The body reserves --bar-h so the bar never covers the last line. */
 export function CallBar() {
   return (
@@ -22,7 +22,7 @@ export function CallBar() {
           </a>
         ) : null}
         <Link prefetch={false} href={site.cta.quoteHref} className="flex items-center justify-center bg-green text-[0.9375rem] font-extrabold text-ink">
-          Free quote
+          {site.cta.quoteShort}
         </Link>
       </div>
     </div>

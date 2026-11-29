@@ -8,12 +8,12 @@ import { CrumbData, FaqData, ServiceData } from "@/components/StructuredData";
 const p = site.residential;
 export const metadata = pageMeta({ title: p.metaTitle, description: p.metaDescription, path: "/residential/" });
 
-/* RESIDENTIAL leads with looks: three doors he has actually installed, then
-   what to weigh before choosing, then how it goes. */
+/* RESIDENTIAL leads with looks: three installed doors, then the options
+   worth weighing before choosing, then the process. */
 export default function Residential() {
   return (
     <>
-      <PageHero title={p.title} lede={p.lede} plate={p.plate} crumb="Residential" />
+      <PageHero title={p.title} lede={p.lede} plate={p.plate} crumb={p.crumb} />
 
       <section className="band-white sect">
         <div className="wrap">
@@ -45,14 +45,14 @@ export default function Residential() {
 
       <section className="band-white sect">
         <div className="wrap">
-          <Faq id="res-faq" items={p.faq} />
+          <Faq id="res-faq" heading={p.faqHeading} items={p.faq} />
         </div>
       </section>
 
       <Related exclude="residential" />
-      <ClosingBand />
-      <CrumbData name={p.title} path="/residential/" />
-      <ServiceData name="Residential garage door installation" description={p.metaDescription} path="/residential/" />
+      <ClosingBand headline={p.closing.headline} body={p.closing.body} />
+      <CrumbData name={p.crumb} path="/residential/" />
+      <ServiceData name={p.serviceName} description={p.metaDescription} path="/residential/" />
       <FaqData items={p.faq} />
     </>
   );

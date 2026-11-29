@@ -8,13 +8,17 @@ export function Trust() {
   const names = [...brands.doors, ...brands.openers];
   return (
     <section className="band-white" aria-labelledby="trust-h">
-      <div className="wrap grid gap-x-14 gap-y-8 py-11 sm:gap-y-9 sm:py-14 nav:grid-cols-12 nav:py-24">
-        <div data-rise className="nav:col-span-5">
+      <div className="wrap grid gap-x-14 gap-y-7 py-10 sm:gap-y-9 sm:py-14 nav:grid-cols-12 nav:py-24">
+        <div data-rise className="nav:col-span-6">
           <p className="t-label text-green-ink">{trust.label}</p>
-          <h2 id="trust-h" className="t-h2 mt-4">{trust.statement}</h2>
+          <h2 id="trust-h" className="t-h2 mt-4 nav:text-[2.25rem]">
+            {trust.statement.split(/(?<=\.)\s+/).map((line) => (
+              <span key={line} className="block">{line}</span>
+            ))}
+          </h2>
           <p className="t-lede measure mt-5 text-graphite">{trust.body}</p>
         </div>
-        <dl data-rise style={{ "--d": "90ms" } as React.CSSProperties} className="grid grid-cols-2 gap-x-8 border-t border-bone nav:col-span-7">
+        <dl data-rise style={{ "--d": "90ms" } as React.CSSProperties} className="grid grid-cols-2 gap-x-8 border-t border-bone nav:col-span-6">
           {trust.facts.map((f) => (
             <div key={f.title} className="border-b border-bone py-4 sm:py-5 nav:py-7">
               <dt className="t-h3 text-ink">{f.title}</dt>

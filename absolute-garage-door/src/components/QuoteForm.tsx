@@ -20,14 +20,14 @@ const noNeed = () => "";
 const label = "mb-1.5 block text-[0.9375rem] font-bold text-ink";
 const errText = "mt-1.5 text-sm font-semibold text-[#b3261e]";
 
-/* The quote form. It has two honest ways to deliver, set by
+/* The estimate request form. It has two honest ways to deliver, set by
    site.contact.formMode:
 
    "compose"   No server at all, which is what a static site on Vercel has.
                The form writes the request into the visitor's own text or
-               email app and they press send there. Alex gets it on his
-               phone like any other text. The page says plainly that
-               nothing has been sent from here.
+               email app and they press send there. The company receives
+               it like any other text or email. The page says plainly
+               that nothing has been sent from here.
 
    "endpoint"  POSTs JSON to site.contact.formEndpoint (a CRM webhook, a
    "netlify"   form service) or to Netlify Forms. "Sent" appears only after
@@ -64,7 +64,7 @@ export function QuoteForm() {
     const email = String(fd.get("email") || "").trim();
     if (name.length < 2) e.name = "Please enter your name.";
     if (needPhone ? phone.length < 10 : phone.length > 0 && phone.length < 10) e.phone = "Please enter a phone number with area code.";
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) e.email = "That email doesn't look right.";
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) e.email = "Please enter a valid email address.";
     return e;
   }
 
@@ -93,11 +93,11 @@ export function QuoteForm() {
     const message = String(fd.get("message") || "").trim();
     let url: string;
     if (kind === "text") {
-      const parts = [`Hi ${site.ownerFirst}, this is ${name}.`, service ? `I need: ${service}.` : "", message, phone ? `Best number: ${phone}.` : "", email ? `Email: ${email}.` : ""];
+      const parts = [`Hello, this is ${name}.`, service ? `Service requested: ${service}.` : "", message, phone ? `Phone: ${phone}.` : "", email ? `Email: ${email}.` : ""];
       url = sms(parts.filter(Boolean).join(" "));
     } else {
       const lines = [`Name: ${name}`, phone ? `Phone: ${phone}` : "", email ? `Email: ${email}` : "", service ? `Service: ${service}` : ""].filter(Boolean);
-      url = `mailto:${site.email}?subject=${encodeURIComponent(`Quote request${service ? `: ${service}` : ""}`)}&body=${encodeURIComponent([...lines, "", message].join("\n"))}`;
+      url = `mailto:${site.email}?subject=${encodeURIComponent(`Estimate request${service ? `: ${service}` : ""}`)}&body=${encodeURIComponent([...lines, "", message].join("\n"))}`;
     }
     setComposed({ kind, url });
     window.location.href = url;
@@ -142,17 +142,17 @@ export function QuoteForm() {
       <div ref={doneRef} tabIndex={-1} role="status" className="band-white p-6 outline-none sm:p-9">
         <p className="t-h3 flex items-center gap-3 text-2xl text-ink">
           <Nut className="text-[0.9em]" />
-          Got it.
+          Request received.
         </p>
         <p className="mt-3 text-[1.0625rem] leading-relaxed">
-          {site.ownerFirst} will call or text you back. If the door is stuck open or you can&apos;t get your car out, call{" "}
+          We will contact you to follow up. For urgent service, call{" "}
           <a className="font-bold text-ink underline underline-offset-4" href={site.phoneHref}>
             {site.phoneDisplay}
-          </a>{" "}
-          now.
+          </a>
+          .
         </p>
         <button type="button" onClick={() => setStatus("idle")} className="link-go mt-4 text-ink">
-          Send another request
+          Submit another request
         </button>
       </div>
     );
@@ -221,7 +221,7 @@ export function QuoteForm() {
         <div>
           <label htmlFor="q-service" className={label}>Service needed</label>
           <select key={`service-${need}`} id="q-service" name="service" defaultValue={seed?.service ?? ""} className="field">
-            <option value="">Choose one</option>
+            <option value="">Select a service</option>
             {contact.services.map((s) => (
               <option key={s} value={s}>{s}</option>
             ))}
@@ -229,7 +229,7 @@ export function QuoteForm() {
         </div>
 
         <div>
-          <label htmlFor="q-message" className={label}>Tell us about your door</label>
+          <label htmlFor="q-message" className={label}>Project details</label>
           <textarea
             key={`message-${need}`}
             id="q-message" name="message" rows={4} defaultValue={seed?.message ?? ""}
@@ -243,29 +243,29 @@ export function QuoteForm() {
               {site.textEnabled ? (
                 <button type="button" onClick={() => composeTo("text")} className="btn-quote sm:ml-2">
                   <MessageSquareText aria-hidden size={18} strokeWidth={2.4} />
-                  Text it to {site.ownerFirst}
+                  Send by Text
                   <Nut go />
                 </button>
               ) : null}
               <button type="button" onClick={() => composeTo("email")} className={site.textEnabled ? "btn-line" : "btn-quote sm:ml-2"}>
                 <Mail aria-hidden size={18} strokeWidth={2.4} />
-                {site.textEnabled ? "Email it instead" : `Email it to ${site.ownerFirst}`}
+                Send by Email
               </button>
             </div>
             <p className="text-sm leading-relaxed text-graphite">
-              This opens your own {site.textEnabled ? "messages or email" : "email"} app with your request written out. You press send
-              there. Free quote. See our{" "}
+              Your request opens in your own {site.textEnabled ? "messaging or email" : "email"} app, ready to review and send.
+              Estimates are free. See our{" "}
               <Link prefetch={false} href="/privacy/" className="font-semibold text-ink underline underline-offset-4">privacy policy</Link>.
             </p>
             {composed ? (
               <div ref={noteRef} tabIndex={-1} role="status" className="border-l-4 border-ink bg-paper p-4 text-ink outline-none">
                 <p className="font-bold">
-                  Your {composed.kind === "text" ? "messages" : "email"} app should be open with your request written out. Press send there.
+                  Your {composed.kind === "text" ? "messaging" : "email"} app should now be open with your request prepared. Press send there to submit it.
                 </p>
                 <p className="mt-1.5">
                   Nothing has been sent from this page.{" "}
                   <a className="font-semibold underline underline-offset-4" href={composed.url}>
-                    Didn&apos;t open? Tap here
+                    If the app did not open, select this link
                   </a>
                   , or call{" "}
                   <a className="font-semibold underline underline-offset-4" href={site.phoneHref}>{site.phoneDisplay}</a>.
@@ -280,30 +280,30 @@ export function QuoteForm() {
             <label className="flex items-start gap-3 text-sm leading-relaxed text-slate">
               <input type="checkbox" name="smsConsent" value="yes" className="mt-0.5 h-5 w-5 shrink-0 accent-[#101316]" />
               <span>
-                Text me about my quote. I agree that {site.legalEntity} may text me about this request at the number
+                Text me about my estimate request. I agree that {site.legalEntity} may text me about this request at the number
                 above. Message and data rates may apply. Reply STOP to opt out. Optional: we will still call or email you.
               </span>
             </label>
 
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
               <button type="submit" disabled={status === "sending"} className="btn-quote sm:ml-2">
-                {status === "sending" ? "Sending" : "Send my request"}
+                {status === "sending" ? "Sending" : "Submit Request"}
                 <Nut go />
               </button>
               <p className="text-sm text-graphite">
-                Free quote. See our{" "}
+                Estimates are free. See our{" "}
                 <Link prefetch={false} href="/privacy/" className="font-semibold text-ink underline underline-offset-4">privacy policy</Link>.
               </p>
             </div>
 
             {status === "failed" ? (
               <p role="alert" className="border-l-4 border-[#b3261e] bg-paper p-4 font-semibold text-ink">
-                That did not send from here. Please call{" "}
+                Your request could not be submitted from this page. Please call{" "}
                 <a className="underline underline-offset-4" href={site.phoneHref}>{site.phoneDisplay}</a>
                 {site.textEnabled ? (
                   <>
                     {" "}or{" "}
-                    <a className="underline underline-offset-4" href={sms(lastMessage || site.cta.textBody)}>text {site.ownerFirst}</a>
+                    <a className="underline underline-offset-4" href={sms(lastMessage || site.cta.textBody)}>text us</a>
                   </>
                 ) : null}
                 {" "}instead.

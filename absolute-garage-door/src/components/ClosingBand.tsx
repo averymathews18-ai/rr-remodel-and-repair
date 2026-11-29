@@ -7,7 +7,7 @@ import { QuoteButton, TextButton } from "./ui/Cta";
 /* Every route ends here: one question, the two buttons, and the phone
    number set large enough to read from across a garage.
 
-   The picture is Alex's own, looking out through an open shop door at a
+   The picture is the company's own, looking out through an open shop door at a
    Minnesota winter. Phones get it whole, as its own block, with the words
    on ink underneath. From 640px up it is one band: the picture at full
    strength and a ground poured only under the copy on the left, where the
@@ -21,7 +21,7 @@ export function ClosingBand({ headline = site.closing.headline, body = site.clos
         variant="w"
         sizes="100vw"
         alt={photo.alt}
-        className="h-44 w-full object-cover object-[50%_70%] sm:absolute sm:inset-0 sm:-z-20 sm:h-full sm:object-[50%_90%]"
+        className="h-36 w-full object-cover object-[50%_70%] sm:absolute sm:inset-0 sm:-z-20 sm:h-full sm:object-[50%_90%]"
       />
       <div aria-hidden className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-ink via-ink/88 to-ink/10 sm:block" />
       <div className="wrap grid gap-x-12 gap-y-8 py-10 sm:min-h-[27rem] sm:items-center sm:py-20 nav:grid-cols-12">
@@ -37,7 +37,7 @@ export function ClosingBand({ headline = site.closing.headline, body = site.clos
           </div>
         </div>
         <div className="nav:col-span-5 nav:justify-self-end">
-          <p className="t-label text-mist">Or call {site.ownerFirst}</p>
+          <p className="t-label text-mist">{site.cta.callLabel}</p>
           <a
             href={site.phoneHref}
             className="group mt-2 inline-flex min-h-12 items-center gap-3 font-display text-[2rem] font-[760] tracking-[-0.02em] text-white transition-colors duration-150 hover:text-green sm:text-[2.75rem]"

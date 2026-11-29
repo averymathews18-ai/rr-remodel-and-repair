@@ -8,14 +8,14 @@ import { CrumbData } from "@/components/StructuredData";
 const p = site.gallery;
 export const metadata = pageMeta({ title: p.metaTitle, description: p.metaDescription, path: "/gallery/" });
 
-/* Every frame here came off Alex's own site. Nothing generated, nothing
-   stock, natural aspect so a tall dock door stays tall. */
+/* Every frame here came off the company's own site. Nothing generated,
+   nothing stock, natural aspect so a tall dock door stays tall. */
 export default function Gallery() {
   return (
     <>
-      <PageHero title={p.title} lede={p.lede} crumb="Our work" />
+      <PageHero title={p.title} lede={p.lede} crumb={p.crumb} />
       <section className="band-ink pb-16 sm:pb-24">
-        <h2 className="sr-only">Photos of finished jobs</h2>
+        <h2 className="sr-only">{p.listLabel}</h2>
         <ul className="wrap masonry">
           {p.photos.map((ph, i) => (
             <li key={ph.base} className="group">
@@ -36,8 +36,8 @@ export default function Gallery() {
           ))}
         </ul>
       </section>
-      <ClosingBand headline="Want yours on this page?" />
-      <CrumbData name="Our work" path="/gallery/" />
+      <ClosingBand headline={p.closing.headline} body={p.closing.body} />
+      <CrumbData name={p.crumb} path="/gallery/" />
     </>
   );
 }

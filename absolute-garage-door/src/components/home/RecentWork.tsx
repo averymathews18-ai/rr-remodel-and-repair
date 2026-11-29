@@ -3,7 +3,7 @@ import { Img, type ImgVariant } from "../ui/Img";
 import { SectionHead } from "../ui/Heading";
 import { GoLink } from "../ui/Cta";
 
-/* THE WORK, large. Seven of Alex's jobs in one composed block: a tall lead,
+/* THE WORK, large. Seven completed projects in one composed block: a tall lead,
    a wide one beside it, and five more under them. On a phone the wide frame
    leads and four smaller frames follow. Every frame names what it is. */
 const cell = [
@@ -34,7 +34,7 @@ export function RecentWork() {
           <SectionHead id="work-h" title={work.headline} lede={work.lede} />
           <GoLink href={work.link.href}>{work.link.label}</GoLink>
         </div>
-        <ul data-rise className="mt-9 grid grid-cols-2 gap-2 sm:gap-3 nav:mt-12 nav:grid-cols-12 nav:grid-rows-[19rem_19rem_17rem]">
+        <ul data-rise className="mt-7 grid grid-cols-2 gap-2 sm:mt-9 sm:gap-3 nav:mt-12 nav:grid-cols-12 nav:grid-rows-[19rem_19rem_17rem]">
           {work.tiles.map((t, i) => (
             <li key={t.base} className={`group relative overflow-hidden bg-coal ${cell[i]}`}>
               <div className="zoom absolute inset-0">

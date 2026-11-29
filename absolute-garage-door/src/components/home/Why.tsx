@@ -35,8 +35,8 @@ export function Why() {
           <ol className="mt-8 grid gap-x-10 border-t border-steel sm:grid-cols-2 nav:mt-10">
             {why.reasons.map((r, i) => (
               <li key={r.title} data-rise style={{ "--d": `${(i % 2) * 90}ms` } as React.CSSProperties} className="border-b border-steel py-5 sm:py-6">
-                <p className="t-label text-green">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="t-h3 mt-2.5 text-white">{r.title}</h3>
+                <p className="t-label hidden text-green sm:block">{String(i + 1).padStart(2, "0")}</p>
+                <h3 className="t-h3 text-white sm:mt-2.5">{r.title}</h3>
                 <p className="mt-1.5 text-mist">{r.text}</p>
                 {"quote" in r ? (
                   <figure className="mt-3">

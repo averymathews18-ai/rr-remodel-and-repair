@@ -4,7 +4,7 @@ import { LegalPage, LegalSection } from "@/components/LegalPage";
 
 export const metadata = pageMeta({
   title: `Privacy Policy | ${site.shortName}`,
-  description: `What ${site.shortName} collects when you ask for a quote, how it is used and how to have it deleted. This site sets no cookies and runs no tracking.`,
+  description: `What ${site.shortName} collects when you request an estimate, how it is used and how to have it deleted. This site sets no cookies and runs no tracking.`,
   path: "/privacy/",
 });
 
@@ -26,11 +26,11 @@ export default function Privacy() {
         </p>
       </LegalSection>
 
-      <LegalSection heading="What the quote form does">
+      <LegalSection heading="What the estimate request form does">
         {site.contact.formMode === "compose" ? (
           <>
             <p>
-              The quote form on this site does not send anything to us and does not store anything. It writes your
+              The estimate request form on this site does not send anything to us and does not store anything. It writes your
               request into your own text message or email app. Nothing leaves your phone or computer until you press
               send there.
             </p>
@@ -61,7 +61,7 @@ export default function Privacy() {
 
       <LegalSection heading="How we use it, and what we never do">
         <p>
-          We use what you send to answer your request, prepare a quote and carry out work you hire us for. We do not
+          We use what you send to answer your request, prepare an estimate and carry out work you hire us for. We do not
           sell your information, rent it or share it with advertisers. We may share the part a supplier or manufacturer
           needs in order to supply your door or honor a warranty.
         </p>
@@ -82,7 +82,7 @@ export default function Privacy() {
 
       <LegalSection heading="How long we keep it">
         <p>
-          We keep quote requests for as long as we need them to do the work and to keep ordinary business records.
+          We keep estimate requests for as long as we need them to do the work and to keep ordinary business records.
           Ask and we will delete yours, unless the law requires us to keep it.
         </p>
       </LegalSection>

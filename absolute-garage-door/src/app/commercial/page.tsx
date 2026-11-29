@@ -9,13 +9,12 @@ import { CrumbData, FaqData, ServiceData } from "@/components/StructuredData";
 const p = site.commercial;
 export const metadata = pageMeta({ title: p.metaTitle, description: p.metaDescription, path: "/commercial/" });
 
-/* COMMERCIAL is built around the three kinds of door a business has, each
-   with a photograph of one he has worked on, then the plan that keeps them
-   running. */
+/* COMMERCIAL is built around three door systems, each with a photograph of
+   a completed project, then maintenance. */
 export default function Commercial() {
   return (
     <>
-      <PageHero title={p.title} lede={p.lede} plate={p.plate} crumb="Commercial" />
+      <PageHero title={p.title} lede={p.lede} plate={p.plate} crumb={p.crumb} />
 
       <section className="band-white sect">
         <div className="wrap">
@@ -41,7 +40,7 @@ export default function Commercial() {
               <dt className="t-h3 text-white">{p.safety.term}</dt>
               <dd className="mt-1.5 max-w-md leading-relaxed">{p.safety.text}</dd>
             </dl>
-            <QuoteButton label="Ask about a plan" className="mt-8 sm:ml-2" />
+            <QuoteButton label={site.cta.contact} className="mt-8 sm:ml-2" />
           </Split>
         </div>
       </section>
@@ -55,14 +54,14 @@ export default function Commercial() {
 
       <section className="band-white sect">
         <div className="wrap">
-          <Faq id="com-faq" items={p.faq} />
+          <Faq id="com-faq" heading={p.faqHeading} items={p.faq} />
         </div>
       </section>
 
       <Related exclude="commercial" />
-      <ClosingBand body="Tell Alex what the door is doing. The quote is free." />
-      <CrumbData name={p.title} path="/commercial/" />
-      <ServiceData name="Commercial overhead and rolling steel doors" description={p.metaDescription} path="/commercial/" />
+      <ClosingBand headline={p.closing.headline} body={p.closing.body} />
+      <CrumbData name={p.crumb} path="/commercial/" />
+      <ServiceData name={p.serviceName} description={p.metaDescription} path="/commercial/" />
       <FaqData items={p.faq} />
     </>
   );

@@ -204,13 +204,13 @@ export function QuoteCards({ quotes }: { quotes: readonly Quote[] }) {
   );
 }
 
-export function Faq({ items, id, heading = "Questions people ask" }: { items: readonly Qa[]; id: string; heading?: string }) {
+export function Faq({ items, id, heading = site.faqHeading }: { items: readonly Qa[]; id: string; heading?: string }) {
   return (
     <div className="grid gap-x-14 gap-y-7 nav:grid-cols-12">
       <div {...rise()} className="nav:col-span-4">
         <SectionHead id={id} title={heading} />
         <p className="mt-4 text-[color:var(--soft)]">
-          Something else? <a className="font-semibold text-[color:var(--head)] underline underline-offset-4" href={site.phoneHref}>Call {site.phoneDisplay}</a>.
+          {site.faqNote} <a className="font-semibold text-[color:var(--head)] underline underline-offset-4" href={site.phoneHref}>Call {site.phoneDisplay}</a>.
         </p>
       </div>
       <ul {...rise(90)} className="border-t border-[color:var(--rule)] nav:col-span-8">
@@ -254,11 +254,13 @@ export function Related({ exclude }: { exclude: string }) {
 
 export function BeforeAfter({
   heading,
+  body,
   before,
   after,
   id,
 }: {
   heading: string;
+  body?: string;
   id: string;
   before: Photo & { label: string; caption: string };
   after: Photo & { label: string; caption: string };
@@ -266,6 +268,7 @@ export function BeforeAfter({
   return (
     <div>
       <SectionHead id={id} title={heading} />
+      {body ? <p className="t-lede mt-5 max-w-3xl">{body}</p> : null}
       <div className="mt-8 grid gap-6">
         {[before, after].map((p, i) => (
           <figure key={p.base} {...rise(i * 90)}>

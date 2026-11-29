@@ -9,18 +9,18 @@ import { CrumbData, FaqData, ServiceData } from "@/components/StructuredData";
 const p = site.repair;
 export const metadata = pageMeta({ title: p.metaTitle, description: p.metaDescription, path: "/repair/" });
 
-/* REPAIR is for someone whose door is broken right now. So the tool comes
-   first, straight under the phone number: say what it is doing, get a plain
-   answer, text Alex. Proof and detail follow for whoever wants them. */
+/* REPAIR is for someone whose door is not working now. So the problem
+   guide comes first, straight under the phone number: select the problem,
+   see the likely cause, schedule service. Detail and proof follow. */
 export default function Repair() {
   return (
     <>
-      <PageHero title={p.title} lede={p.lede} plate={p.plate} crumb="Repairs" />
-      <Finder />
+      <PageHero title={p.title} lede={p.lede} plate={p.plate} crumb={p.crumb} />
+      <Finder page="repair" />
 
       <section className="band-ink sect">
         <div className="wrap grid gap-y-14">
-          <BeforeAfter id="rep-pair" heading={p.pair.heading} before={p.pair.before} after={p.pair.after} />
+          <BeforeAfter id="rep-pair" heading={p.pair.heading} body={p.pair.body} before={p.pair.before} after={p.pair.after} />
           <div data-rise className="border-l-4 border-green pl-5 sm:pl-7">
             <h3 className="t-h3 text-white sm:text-2xl">{p.safety.heading}</h3>
             <p className="t-lede measure mt-3">{p.safety.body}</p>
@@ -41,14 +41,14 @@ export default function Repair() {
 
       <section className="band-white sect">
         <div className="wrap">
-          <Faq id="rep-faq" items={p.faq} />
+          <Faq id="rep-faq" heading={p.faqHeading} items={p.faq} />
         </div>
       </section>
 
       <Related exclude="repair" />
-      <ClosingBand />
-      <CrumbData name={p.title} path="/repair/" />
-      <ServiceData name="Garage door repair and maintenance" description={p.metaDescription} path="/repair/" />
+      <ClosingBand headline={p.closing.headline} body={p.closing.body} />
+      <CrumbData name={p.crumb} path="/repair/" />
+      <ServiceData name={p.serviceName} description={p.metaDescription} path="/repair/" />
       <FaqData items={p.faq} />
     </>
   );

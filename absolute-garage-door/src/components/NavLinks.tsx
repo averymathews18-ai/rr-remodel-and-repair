@@ -20,7 +20,7 @@ export function NavLinks({ variant }: { variant: "bar" | "list" }) {
               aria-current={active ? "page" : undefined}
               className={
                 variant === "bar"
-                  ? `inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-semibold transition-colors duration-150 hover:text-white ${active ? "text-white" : "text-mist"}`
+                  ? `inline-flex min-h-11 items-center gap-2 whitespace-nowrap text-[0.9375rem] font-semibold transition-colors duration-150 hover:text-white ${active ? "text-white" : "text-mist"}`
                   : `flex min-h-[3.25rem] items-center gap-3 text-lg font-semibold ${active ? "text-white" : "text-mist"}`
               }
             >

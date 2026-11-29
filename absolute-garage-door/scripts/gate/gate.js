@@ -198,9 +198,9 @@ const fail = (m) => { fails.push(m); };
   page.on('dialog', d => d.dismiss().catch(() => {}));
   await page.goto(BASE + '/contact/?need=crooked', { waitUntil: 'networkidle' });
   const seeded = await page.evaluate(() => ({ s: document.querySelector('#q-service').value, m: document.querySelector('#q-message').value }));
-  if (seeded.s !== 'Repair' || !seeded.m.includes('crooked')) fail('FORM prefill ' + JSON.stringify(seeded));
-  const textBtn = page.locator('form button:has-text("Text it to")');
-  const mailBtn = page.locator('form button:has-text("Email it")');
+  if (seeded.s !== 'Garage door repair' || !seeded.m.includes('off its track')) fail('FORM prefill ' + JSON.stringify(seeded));
+  const textBtn = page.locator('form button:has-text("Send by Text")');
+  const mailBtn = page.locator('form button:has-text("Send by Email")');
   const isCompose = (await textBtn.count()) + (await mailBtn.count()) > 0;
   if (isCompose) {
     await (await textBtn.count() ? textBtn : mailBtn).first().click();
@@ -217,17 +217,17 @@ const fail = (m) => { fails.push(m); };
       await textBtn.first().click(); await page.waitForTimeout(300);
       smsHref = await page.locator('form [role=status] a[href^="sms:"]').getAttribute('href').catch(() => null);
       const body = decodeURIComponent((smsHref || '').split('body=')[1] || '');
-      if (!smsHref || !smsHref.startsWith('sms:+12188511452?&body=') || !/Pat Tester/.test(body) || !/crooked/.test(body) || !/Repair/.test(body) || !/218-555-0100/.test(body)) fail('FORM text compose ' + smsHref);
+      if (!smsHref || !smsHref.startsWith('sms:+12188511452?&body=') || !/Pat Tester/.test(body) || !/off its track/.test(body) || !/Garage door repair/.test(body) || !/218-555-0100/.test(body)) fail('FORM text compose ' + smsHref);
     }
     await mailBtn.first().click(); await page.waitForTimeout(300);
     mailHref = await page.locator('form [role=status] a[href^="mailto:"]').getAttribute('href').catch(() => null);
     const mbody = decodeURIComponent(mailHref || '');
-    if (!mailHref || !mailHref.startsWith('mailto:aggds2025@gmail.com?subject=') || !/Pat Tester/.test(mbody) || !/crooked/.test(mbody)) fail('FORM email compose ' + mailHref);
+    if (!mailHref || !mailHref.startsWith('mailto:aggds2025@gmail.com?subject=') || !/Pat Tester/.test(mbody) || !/off its track/.test(mbody)) fail('FORM email compose ' + mailHref);
     const note = await page.locator('form [role=status]').innerText();
     const claims = /\b(sent|received|got it)\b/i.test(note.replace(/Nothing has been sent from this page\./i, ''));
     if (!/Nothing has been sent from this page/.test(note) || claims) fail('FORM compose note must not claim delivery: ' + note);
     const consent = await page.locator('input[name=smsConsent]').count();
-    console.log(`form (compose): prefill ok=${seeded.s === 'Repair'} · empty name -> ${errs.length} error, focus on #${focusId} · short phone caught=${!!phoneErr} · text link carries name+service+message+phone=${!!smsHref} · email link carries them=${!!mailHref} · says nothing was sent from the page=${!claims} · consent checkbox shown=${!!consent} (not needed: the visitor texts first)`);
+    console.log(`form (compose): prefill ok=${seeded.s === 'Garage door repair'} · empty name -> ${errs.length} error, focus on #${focusId} · short phone caught=${!!phoneErr} · text link carries name+service+message+phone=${!!smsHref} · email link carries them=${!!mailHref} · says nothing was sent from the page=${!claims} · consent checkbox shown=${!!consent} (not needed: the visitor texts first)`);
   } else {
     await page.locator('button[type=submit]').click();
     const errs = await page.locator('form [role=alert]').allInnerTexts();

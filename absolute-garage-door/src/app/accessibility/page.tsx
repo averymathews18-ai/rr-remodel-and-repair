@@ -30,7 +30,7 @@ export default function Accessibility() {
         <p>
           Tell us and we will fix it, and in the meantime we will help you directly. Call{" "}
           <a href={site.phoneHref}>{site.phoneDisplay}</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.
-          You never need this website to get a quote. A phone call works just as well.
+          You do not need this website to request an estimate. A phone call works equally well.
         </p>
       </LegalSection>
 

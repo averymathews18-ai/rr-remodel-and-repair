@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { site, sms } from "@/lib/site";
+import { site } from "@/lib/site";
 import { Img } from "./ui/Img";
 
 const company = [
   { label: "About", href: "/about/" },
-  { label: "Our work", href: "/gallery/" },
+  { label: "Our Work", href: "/gallery/" },
   { label: "Contact", href: "/contact/" },
 ];
 const legal = [
@@ -16,8 +16,8 @@ const legal = [
 const colHead = "t-label text-fog";
 const item = "inline-flex min-h-10 items-center text-mist transition-colors duration-150 hover:text-white";
 
-/* The close of every page: who they are, how to reach them, where they
-   work, and every route on the site. The knight sits large and faint in the
+/* The close of every page: the company, what it does, where it works,
+   how to reach it, and every route on the site. The knight sits large and faint in the
    corner, the one place the mascot is allowed to be a watermark. */
 export function Footer() {
   return (
@@ -34,21 +34,17 @@ export function Footer() {
           <Link prefetch={false} href="/" aria-label={`${site.name}, home`} className="inline-block">
             <Img base="logo-horizontal" variant="l" sizes="252px" alt={site.name} className="h-16 w-auto sm:h-20" />
           </Link>
-          <p className="mt-5 font-display text-lg font-[690] tracking-[-0.01em] text-white">{site.tagline}</p>
-          <p className="mt-2 text-fog">Owned and operated by {site.owner}.</p>
+          <p className="mt-5 font-display text-lg font-[690] tracking-[-0.01em] text-white">{site.name}</p>
+          <p className="mt-1.5 font-semibold text-mist">{site.descriptor}</p>
+          <p className="mt-2 max-w-[19rem] leading-relaxed text-fog">{site.serviceLine}</p>
         </div>
 
         <div className="col-span-2 sm:col-span-1">
           <h2 className={colHead}>Contact</h2>
           <ul className="mt-3">
-            <li><a className={`${item} font-bold text-white`} href={site.phoneHref}>{site.phoneDisplay}</a></li>
-            {site.textEnabled ? <li><a className={item} href={sms(site.cta.textBody)}>Text {site.ownerFirst}</a></li> : null}
-            <li><a className={`${item} [overflow-wrap:anywhere]`} href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li><a className={item} href={site.phoneHref}>Phone:<span className="ml-1.5 font-bold text-white">{site.phoneDisplay}</span></a></li>
+            <li><a className={`${item} [overflow-wrap:anywhere]`} href={`mailto:${site.email}`}>Email:<span className="ml-1.5">{site.email}</span></a></li>
           </ul>
-          <h2 className={`${colHead} mt-6`}>Service area</h2>
-          <p className="mt-3 max-w-[16rem] leading-relaxed text-mist">
-            {site.town}. Serving {site.areaLong}.
-          </p>
         </div>
 
         <div>

@@ -7,10 +7,9 @@ import { RecentWork } from "@/components/home/RecentWork";
 import { Reviews } from "@/components/home/Reviews";
 import { ClosingBand } from "@/components/ClosingBand";
 
-/* Home, in the order a customer needs it: what they do and how to reach
-   them, why to believe it, the four kinds of work, why this company, the
-   tool for a door that is acting up, the work itself, what customers said,
-   and the phone number. Grounds alternate dark and light all the way down. */
+/* Home introduces the company: what it does and how to reach it, how it
+   operates, its four services, its approach, the problem guide, completed
+   projects, customer reviews, and the call to action. Grounds alternate dark and light all the way down. */
 export default function Home() {
   return (
     <>

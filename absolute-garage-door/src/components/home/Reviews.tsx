@@ -12,7 +12,7 @@ export function Reviews() {
     <section className="band-paper sect" aria-labelledby="reviews-h">
       <div className="wrap">
         <SectionHead id="reviews-h" title={reviews.headline} lede={reviews.lede} />
-        <ul data-rise className="snap-row mt-9 sm:mx-0 sm:block sm:columns-2 sm:gap-5 sm:overflow-visible sm:px-0 nav:mt-12 nav:columns-3">
+        <ul data-rise className="snap-row mt-7 sm:mx-0 sm:mt-9 sm:block sm:columns-2 sm:gap-5 sm:overflow-visible sm:px-0 nav:mt-12 nav:columns-3">
           {reviews.list.map((r) => (
             <li key={r.by} className="card flex flex-col justify-between p-6 sm:mb-5 sm:break-inside-avoid nav:p-7">
               <figure className="flex h-full flex-col justify-between gap-6">

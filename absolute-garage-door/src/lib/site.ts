@@ -2,39 +2,39 @@
    ABSOLUTE GARAGE DOOR LLC · the one content file. Nothing is hardcoded in
    a component. Change a fact here and it changes everywhere.
 
-   ONLY-THEM SHEET (every design decision cites one of these)
-   Source for all of it: their own live site, absolutegaragedoormn.com,
-   read 2026-11-28, plus the supplied rebrand package.
+   VOICE (set by the client brief of 2026-11-29)
+   Professional, confident, straightforward. The company speaks as
+   "Absolute Garage Door" and "we". Headings and calls to action are in
+   title case. No slogans, no wordplay, no exclamation marks.
 
-    1. The mark is a knight holding a WRENCH, not a sword, behind a shield
-       whose device is a sectional garage door.
-         -> the hex nut that marks headings, links and the menu.
-    2. The wordmark leans forward. Measured off the supplied lockup: 17.75°.
-         -> the one angle on the site (--lean: 18deg): the edge of the lead
-            photograph on each page and the primary button. Nowhere else.
-    3. Their line: "absolute service. absolute quality."
-    4. Alex Grondin owns it and does the work. Five of six reviews name him.
-         -> the CTA says "Text Alex", the hero says who shows up.
-    5. The word customers repeat is HONEST: "he didn't try to upsell
-       unnecessary services or parts" (Carlos Orel).
-    6. Fast: "I called him late yesterday afternoon and he was here first
-       thing this morning" (Cheryl Buchholz Shouse).
-    7. The work is steel shops, pole barns and plants as much as houses:
-       rolling steel (certified), tall dock doors, gate operators.
-    8. Their own service words: Lube & Tunes, Annual Maintenance Plan,
-       Weather Seals, Full Door Inspections.
-    9. Brands they name: Clopay, Hörmann, Garaga, LiftMaster, Chamberlain.
-       "quality, American made products".
-   10. Palette as found: logo green measured #5ef903 (knight plume, tight
-       spread), chrome silver, black outline.
+   The owner is named on the About page only. Customer reviews are quoted
+   exactly as written, names included, wherever they appear.
 
-   EVERY PHOTOGRAPH IS ALEX'S OWN, from his site's gallery. None is stock
-   and none is generated. Three Facebook-size frames were enlarged 2x with a
-   super-resolution model (scripts/upscale-photo.py): same frame, same
-   content, more pixels.
+   WHAT IS VERIFIED (source: their own live site, absolutegaragedoormn.com,
+   read 2026-11-28, plus the supplied rebrand package)
+    1. Owner-operated by Alex Grondin, Baxter MN, serving the Brainerd
+       Lakes Area and surrounding communities.
+    2. Fully insured. Free quotes. Warranties are offered; no terms are
+       published, so none are stated here.
+    3. Certified for rolling steel doors. No certifying body is named.
+    4. Their service list: installation, repairs, spring and opener
+       replacement, Lube & Tunes, Annual Maintenance Plan, Weather Seals,
+       Full Door Inspections, gate operators, safety systems.
+    5. Brands they name: Clopay, Hörmann, Garaga, LiftMaster, Chamberlain.
+       Their site says "quality, American made products". Garaga is made in
+       Canada, so the claim is carried only as "American-made options".
+    6. Six customer reviews, with the source each one carries.
 
-   ⟨verify⟩ marks anything Alex has to confirm before noindex comes off.
-   The full list is in README.md.
+   Nothing else is claimed: no years in business, no response times, no
+   guarantees, no ratings.
+
+   EVERY PHOTOGRAPH IS THE COMPANY'S OWN, from its site's gallery. None is
+   stock and none is generated. Three Facebook-size frames were enlarged 2x
+   with a super-resolution model (scripts/upscale-photo.py): same frame,
+   same content, more pixels.
+
+   ⟨verify⟩ marks anything the owner has to confirm before noindex comes
+   off. The full list is in README.md.
    ───────────────────────────────────────────────────────────────────── */
 
 const PHONE_E164 = "+12188511452";
@@ -91,15 +91,15 @@ export const site = {
   /* ⟨verify⟩ registered entity. Their site writes it both with and without
      the comma. The legal pages need the exact name on the state filing. */
   legalEntity: "Absolute Garage Door LLC",
+  /* named on the About page and in structured data, nowhere else */
   owner: "Alex Grondin",
-  ownerFirst: "Alex",
-  tagline: "Absolute service. Absolute quality.",
+  descriptor: "Garage Door Installation, Repair & Maintenance",
+  serviceLine: "Serving Baxter, the Brainerd Lakes Area, and surrounding communities.",
   url: "https://www.absolutegaragedoormn.com",
   phoneDisplay: PHONE_DISPLAY,
   phoneHref: `tel:${PHONE_E164}`,
   phoneE164: PHONE_E164,
-  /* ⟨verify⟩ that this number takes texts. Avery approved building the
-     Text button; Alex confirms before launch. */
+  /* ⟨verify⟩ that this number takes texts before launch. */
   textEnabled: true,
   email: "aggds2025@gmail.com",
   town: "Baxter, MN",
@@ -107,30 +107,37 @@ export const site = {
   areaLong: "the Brainerd Lakes Area and surrounding communities",
   state: "Minnesota",
   /* ⟨verify⟩ hours. Not on their site. Left out of the page and the schema
-     until Alex gives them. */
+     until confirmed. */
   hours: null as string | null,
   description:
-    "Garage door installation, repair and maintenance in Baxter and the Brainerd Lakes Area. Owner-operated by Alex Grondin. Fully insured. Free quotes.",
-  legal: { lastUpdated: "November 28, 2026", state: "Minnesota" },
+    "Garage door installation, repair, and maintenance for homes and businesses in Baxter, Minnesota, and the Brainerd Lakes Area. Fully insured. Free estimates.",
+  legal: { lastUpdated: "November 29, 2026", state: "Minnesota" },
 
   nav: [
     { label: "Residential", href: "/residential/" },
     { label: "Commercial", href: "/commercial/" },
-    { label: "Repairs", href: "/repair/" },
+    { label: "Repair", href: "/repair/" },
     { label: "Openers", href: "/openers/" },
-    { label: "Our work", href: "/gallery/" },
+    { label: "Our Work", href: "/gallery/" },
     { label: "About", href: "/about/" },
   ],
 
-  /* the slim line above the header on desktop. Every word is on their site. */
-  topline: { left: "Baxter, MN · Serving the Brainerd Lakes Area", right: ["Fully insured", "Free quotes"] },
+  /* the slim line above the header on desktop */
+  topline: { left: "Baxter, MN · Serving the Brainerd Lakes Area", right: ["Fully Insured", "Free Estimates"] },
 
+  /* ONE SET OF CALLS TO ACTION for the whole site */
   cta: {
-    quote: "Get a free quote",
+    quote: "Request a Free Estimate",
+    quoteShort: "Free Estimate",
     quoteHref: "/contact/",
     call: `Call ${PHONE_DISPLAY}`,
-    text: "Text Alex",
-    textBody: "Hi Alex, I'd like a quote on a garage door.",
+    callLabel: "Call Today",
+    text: "Text Us",
+    textBody: "Hello, I would like to request a free estimate for a garage door.",
+    contact: "Contact Us",
+    schedule: "Schedule Service",
+    services: "Explore Our Services",
+    projects: "View Completed Projects",
   },
 
   brands: {
@@ -139,139 +146,144 @@ export const site = {
   },
 
   hero: {
-    eyebrow: "Garage doors · Baxter & the Brainerd Lakes Area",
-    headline: "Garage door service you can",
-    headlineAccent: "count on.",
-    body: "New doors, repairs and tune-ups for homes and businesses. Alex Grondin owns the company and does the work himself.",
+    eyebrow: "Baxter, Minnesota · Brainerd Lakes Area",
+    headline: "Garage Door Installation,",
+    headlineAccent: "Repair & Service",
+    body: "Reliable garage door solutions for homes and businesses throughout the Brainerd Lakes Area.",
+    intro:
+      "From new garage door installations to repairs and ongoing maintenance, Absolute Garage Door provides dependable service, quality products, and straightforward recommendations.",
     photo: {
       base: "shop-carriage-doors-2x",
       alt: "Two woodgrain carriage-style garage doors on a navy steel garage, installed by Absolute Garage Door",
-      caption: "Carriage-style doors, installed by Alex",
-    },
-    quote: {
-      text: "I called him late yesterday afternoon and he was here first thing this morning!",
-      by: R.cheryl.by,
-      source: R.cheryl.source,
+      caption: "Completed project: carriage-style garage doors",
     },
   },
 
   /* CREDIBILITY. Four facts, each one stated on their own site, set as
      type. No icons, no invented numbers. */
   trust: {
-    label: "Owner-operated in Baxter, Minnesota",
-    statement: "You call Alex. Alex shows up.",
-    body: "Absolute Garage Door is owned and run by Alex Grondin. He does the work himself. Ask him about the warranty on your job.",
+    label: "Locally Owned and Operated",
+    statement: "Personalized Service. Professional Workmanship.",
+    body: "As a locally operated business, Absolute Garage Door provides direct, attentive service from the initial consultation through project completion. Every job receives careful attention, honest recommendations, and quality workmanship.",
     facts: [
-      { title: "Fully insured", text: "On every job, at a home or a business." },
-      { title: "Free quotes", text: "Ask and Alex will price it." },
-      { title: "American-made products", text: "Quality doors and parts, made in America." },
-      { title: "Certified for rolling steel", text: "The doors that coil up above the opening." },
+      { title: "Fully Insured", text: "Residential and commercial coverage." },
+      { title: "Free Estimates", text: "Clear and without obligation." },
+      { title: "Quality Products", text: "Established brands, with American-made options." },
+      { title: "Rolling Steel Certified", text: "For commercial rolling steel doors." },
     ],
-    brandsLabel: "Doors and openers we install",
+    brandsLabel: "Brands we install and service",
   },
 
   services: {
-    headline: "What do you need done?",
-    lede: "Four kinds of work. Pick the one that sounds like your door.",
+    headline: "Garage Door Services",
+    lede: "Complete garage door solutions for residential and commercial properties.",
     items: [
       {
         slug: "residential",
         href: "/residential/",
-        title: "Residential doors",
-        line: "A new garage door for your home, picked to fit the house and the budget.",
+        title: "Residential Garage Doors",
+        line: "New garage door installation and replacement in a range of styles, finishes, and insulation options.",
         photo: { base: "garage-two-white-doors", alt: "Two new white raised-panel garage doors on a grey garage" },
       },
       {
         slug: "repair",
         href: "/repair/",
-        title: "Repairs and tune-ups",
-        line: "Broken springs, slipped cables, doors off the track, loud doors.",
+        title: "Repair & Maintenance",
+        line: "Spring, cable, track, and opener repairs, along with routine garage door maintenance.",
         photo: { base: "spring-after", alt: "A new spring installed above a garage door" },
       },
       {
         slug: "commercial",
         href: "/commercial/",
-        title: "Commercial doors",
-        line: "Overhead and rolling steel doors for shops, farms and plants. Gate openers too.",
+        title: "Commercial Overhead Doors",
+        line: "Sectional overhead doors, rolling steel doors, and gate operators for commercial properties.",
         photo: { base: "commercial-white-door-snow", alt: "A large white commercial overhead door on a navy steel building" },
       },
       {
         slug: "openers",
         href: "/openers/",
-        title: "Openers",
-        line: "Quiet LiftMaster openers you can run from your phone. Repaired or replaced.",
+        title: "Garage Door Openers",
+        line: "LiftMaster and Chamberlain opener installation, repair, and replacement.",
         photo: { base: "garage-interior-door-and-opener", alt: "Inside a garage: a white door with its opener and light overhead" },
       },
     ],
   },
 
-  /* WHY CHOOSE. Not claims any door company could make: each reason is
-     either on their site or in a named customer's own words. */
+  /* WHY CHOOSE. Each reason is either on their site or in a named
+     customer's own words. No response time is promised: the third reason
+     shows one customer's experience and claims nothing beyond it. */
   why: {
-    headline: "Why choose Absolute Garage Door?",
-    lede: "Ask the people who already did.",
+    headline: "A Straightforward Approach to Quality Service",
+    lede: "The standards we bring to every project, and what customers have said about them.",
     photo: { base: "woodgrain-door-steel-building", alt: "A new woodgrain overhead door with a row of windows on a blue steel building" },
     reasons: [
       {
-        title: "The owner does the work",
-        text: "Alex answers the phone, quotes the job and shows up himself.",
+        title: "Direct, Personal Service",
+        text: "You work directly with a locally owned company from the first call through project completion.",
       },
       {
-        title: "He fixes what needs fixing",
-        text: "And only that.",
+        title: "Honest Recommendations",
+        text: "We recommend the repair or product your door needs, without unnecessary parts or services.",
         quote: { text: "…he didn’t try to upsell unnecessary services or parts, which is rare these days.", by: R.carlos.by },
       },
       {
-        title: "He shows up",
-        text: "Here is one customer's morning.",
+        title: "Dependable Follow-Through",
+        text: "Clear communication about scheduling and what to expect.",
         quote: { text: "I called him late yesterday afternoon and he was here first thing this morning!", by: R.cheryl.by },
       },
       {
-        title: "He helps you choose",
-        text: "The door and opener that fit the house and the budget.",
+        title: "Guidance on the Right Product",
+        text: "Help comparing doors and openers that suit your property and budget.",
         quote: { text: "…helped us figure out exactly what kind of garage door and opener to get that fit our needs and our budget.", by: R.danielle.by },
       },
     ],
-    link: { label: "More about Alex", href: "/about/" },
+    link: { label: "About Our Company", href: "/about/" },
   },
 
-  /* THE ONE THING ONLY THEY CAN SHOW.
-     Six symptoms in the words a customer uses, each answered with one plain
-     sentence and, where one exists, a photograph of Alex's own repair.
-     ⟨verify⟩ every answer with Alex. They are the usual causes, written as
-     a best guess, and the visible note under the tool says so. */
+  /* THE PROBLEM GUIDE. Six common problems, each with its likely cause and
+     a next step. On the home page it is a troubleshooting aid; on the
+     repair page it is the "Common Garage Door Problems" section.
+     ⟨verify⟩ every answer with the owner. They are the usual causes, and
+     the visible note under the guide says an inspection confirms them. */
   finder: {
-    headline: "What's your door doing?",
-    lede: "Pick what you're seeing. You get a plain answer and a fast way to reach Alex.",
-    note: "A best guess from the usual causes. Alex confirms it when he sees the door.",
+    home: {
+      headline: "Troubleshoot a Garage Door Problem",
+      lede: "Select the issue you are experiencing to see the likely cause and the recommended next step.",
+    },
+    repair: {
+      headline: "Common Garage Door Problems",
+      lede: "Select a problem to see the likely cause and how it is typically resolved.",
+    },
+    note: "This guide describes common causes only. An on-site inspection is needed to confirm the problem.",
+    textLink: "Send a text instead",
     items: [
       {
         id: "wont-open",
-        label: "It won't open",
-        answer: "That's usually a broken spring.",
-        detail: "The spring does the lifting. When one breaks, often with a loud bang, the opener can't raise the door. Leave it shut and don't force it.",
-        fix: "Spring replacement",
-        text: "Hi Alex, my garage door won't open. I think it's the spring. Can you take a look?",
-        photo: { base: "spring-after", alt: "A new garage door spring Alex installed" },
-        caption: "A new spring, fitted by Alex.",
+        label: "Garage door won't open",
+        answer: "The most likely cause is a broken spring.",
+        detail: "Springs support the weight of the door during operation. When one breaks, the opener cannot lift the door on its own. Keep the door closed and do not force it open.",
+        fix: "Spring Replacement",
+        text: "Hello, my garage door will not open and the spring may be broken. I would like to schedule service.",
+        photo: { base: "spring-after", alt: "A new garage door spring after installation" },
+        caption: "A new spring installed above the door.",
       },
       {
         id: "crooked",
-        label: "It's crooked or off the track",
-        answer: "A cable has slipped or a roller is out.",
-        detail: "Stop using it. A door hanging crooked can drop.",
-        fix: "Door repair",
-        text: "Hi Alex, my garage door is crooked or off the track. Can you come look at it?",
-        photo: { base: "door-off-track", alt: "A garage door hanging crooked inside a garage before repair" },
-        caption: "A door off its track. One of Alex's repair calls.",
+        label: "Door is uneven or off track",
+        answer: "A cable has likely slipped, or a roller has left the track.",
+        detail: "Stop using the door. An uneven door can bind or drop, and it should be inspected before it is operated again.",
+        fix: "Cable and Track Repair",
+        text: "Hello, my garage door is uneven or off its track. I would like to schedule service.",
+        photo: { base: "door-off-track", alt: "A garage door hanging unevenly inside a garage before repair" },
+        caption: "A garage door off its track, before repair.",
       },
       {
         id: "loud",
-        label: "It's loud",
-        answer: "It needs a lube and tune.",
-        detail: "Grinding, popping or a screech means dry rollers and hinges, or a part wearing out. A lube and tune usually quiets it.",
-        fix: "Lube and tune",
-        text: "Hi Alex, my garage door is really loud. Can I book a lube and tune?",
+        label: "Excessive noise during operation",
+        answer: "The door likely needs lubrication and adjustment.",
+        detail: "Grinding, popping, or squealing usually points to dry rollers and hinges or a worn component. A tune-up resolves most noise problems.",
+        fix: "Lubrication and Tune-Up",
+        text: "Hello, my garage door is very noisy when it operates. I would like to schedule a tune-up.",
         quote: {
           text: "It didn’t take him long to fix up the horrible screech when closing my garage door!",
           by: R.cheryl.by,
@@ -280,355 +292,409 @@ export const site = {
       },
       {
         id: "opener",
-        label: "The opener does nothing",
-        answer: "Start with the remote battery.",
-        detail: "If a fresh battery doesn't help, or the motor hums and the door stays put, the opener needs repair or replacing.",
-        fix: "Opener repair or replacement",
-        text: "Hi Alex, my garage door opener isn't working. Can you take a look?",
+        label: "Garage door opener is unresponsive",
+        answer: "Start by replacing the remote battery.",
+        detail: "If a new battery does not help, or the motor runs and the door does not move, the opener should be inspected for repair or replacement.",
+        fix: "Opener Repair or Replacement",
+        text: "Hello, my garage door opener is not responding. I would like to schedule service.",
         photo: { base: "garage-interior-door-and-opener", alt: "A garage door opener with its light on above a white door" },
-        caption: "The opener sits overhead and pulls the door along its rail.",
+        caption: "The opener is mounted overhead and moves the door along its rail.",
       },
       {
         id: "wont-close",
-        label: "It won't close",
-        answer: "Check the two small sensors by the floor.",
-        detail: "They watch the opening. If something blocks one or it gets bumped, the door goes back up. Clear the path and wipe the lenses. Still doing it? Call.",
-        fix: "Full door inspection",
-        text: "Hi Alex, my garage door won't close. It keeps going back up. Can you help?",
+        label: "Door won't close completely",
+        answer: "Check the safety sensors near the floor.",
+        detail: "The sensors monitor the door opening. If one is blocked or out of alignment, the door reverses. Clear the opening and clean the lenses. If the door still reverses, contact us for an inspection.",
+        fix: "Full Door Inspection",
+        text: "Hello, my garage door will not close completely. It reverses before reaching the floor. I would like to schedule service.",
         diagram: "sensors",
-        caption: "Two sensors, a few inches off the floor, one each side.",
+        caption: "Safety sensors are mounted a few inches above the floor on each side of the door.",
       },
       {
         id: "draft",
-        label: "Cold air or daylight around it",
-        answer: "The weather seal is worn.",
-        detail: "The seal along the sides and bottom keeps out wind, water and mice. Alex replaces worn seal.",
-        fix: "Weather seals",
-        text: "Hi Alex, I've got a draft around my garage door. Can you quote new weather seal?",
+        label: "Damaged or worn weather seals",
+        answer: "The weather seal should be replaced.",
+        detail: "The seal along the sides and bottom of the door keeps out wind, water, and pests. We replace worn or damaged seals.",
+        fix: "Weather Seal Replacement",
+        text: "Hello, the weather seal around my garage door is worn. I would like an estimate for replacement.",
         photo: { base: "weather-seal-corner", alt: "New brown weather seal fitted around the corner of a garage door" },
-        caption: "New weather seal on a door frame.",
+        caption: "New weather seal installed on a door frame.",
       },
     ],
   },
 
-  /* ⟨verify⟩ "Alex's own jobs": true of every frame taken from his gallery. */
   work: {
-    headline: "Recent work",
-    lede: "Alex's own jobs around the Brainerd Lakes Area. No stock photos.",
-    link: { label: "See all our work", href: "/gallery/" },
+    headline: "Recent Projects",
+    lede: "A selection of completed residential and commercial garage door projects.",
+    link: { label: "View Completed Projects", href: "/gallery/" },
     /* order is the layout: a tall lead, a wide one, then five more */
     tiles: [
-      { base: "rolling-steel-door-brick", variant: "p", alt: "A dark rolling steel door in a brick loading bay", caption: "Rolling steel" },
-      { base: "pole-barn-three-doors-2x", variant: "c43", alt: "Three dark overhead doors on a red pole barn", caption: "Pole barn, three doors" },
-      { base: "walnut-door-brick-2x", variant: "c43", alt: "A walnut woodgrain garage door with a row of windows on a brick house", caption: "Woodgrain with glass" },
-      { base: "shop-two-dark-doors", variant: "c43", alt: "Two dark overhead doors with windows on a brown steel shop", caption: "Shop doors" },
-      { base: "shop-wide-white-door", variant: "c43", alt: "A wide white overhead door on a white steel shop", caption: "Wide shop door" },
-      { base: "gate-operator", variant: "c43", alt: "A LiftMaster gate operator at a chain-link gate", caption: "Gate opener" },
-      { base: "brown-raised-panel-door", variant: "c43", alt: "A brown raised-panel double garage door", caption: "Raised-panel door" },
+      { base: "rolling-steel-door-brick", variant: "p", alt: "A dark rolling steel door in a brick loading bay", caption: "Commercial Rolling Steel Door" },
+      { base: "pole-barn-three-doors-2x", variant: "c43", alt: "Three dark overhead doors on a red pole barn", caption: "Pole Barn Overhead Doors" },
+      { base: "walnut-door-brick-2x", variant: "c43", alt: "A walnut woodgrain garage door with a row of windows on a brick house", caption: "Woodgrain Door with Windows" },
+      { base: "shop-two-dark-doors", variant: "c43", alt: "Two dark overhead doors with windows on a brown steel shop", caption: "Shop Overhead Doors" },
+      { base: "shop-wide-white-door", variant: "c43", alt: "A wide white overhead door on a white steel shop", caption: "Commercial Overhead Door" },
+      { base: "gate-operator", variant: "c43", alt: "A LiftMaster gate operator at a chain-link gate", caption: "Commercial Gate Operator" },
+      { base: "brown-raised-panel-door", variant: "c43", alt: "A brown raised-panel double garage door", caption: "Raised-Panel Garage Door" },
     ],
   },
 
   reviews: {
-    headline: "What customers say",
-    lede: "Their words, as they wrote them.",
+    headline: "Customer Reviews",
+    lede: "Unedited feedback from Absolute Garage Door customers.",
     list: [R.carlos, R.cheryl, R.jacki, R.danielle, R.teresa, R.michael],
   },
 
+  /* the band that ends every route. Each page passes its own words; these
+     are the home page's. */
   closing: {
-    headline: "Ready to get started?",
-    body: "Tell Alex about your door. The quote is free.",
+    headline: "Let's Get Your Garage Door Taken Care Of.",
+    body: "Whether you need a repair, replacement, or new installation, we're ready to help. Contact us today for a free estimate.",
     photo: { base: "view-out-open-shop-door", alt: "Looking out through an open overhead door at snow-covered fields" },
   },
+
+  faqHeading: "Frequently Asked Questions",
+  faqNote: "Have another question?",
 
   /* ───────────────────────── inner pages ───────────────────────── */
 
   residential: {
-    title: "Residential garage doors",
-    metaTitle: "Residential Garage Doors in Baxter & Brainerd Lakes",
+    crumb: "Residential",
+    title: "Residential Garage Door Installation & Replacement",
+    serviceName: "Residential garage door installation and replacement",
+    metaTitle: "Residential Garage Door Installation | Baxter, MN",
     metaDescription:
-      "New garage doors for homes around Baxter and the Brainerd Lakes Area. Clopay, Hörmann and Garaga, installed by owner Alex Grondin. Free quotes.",
-    lede: "Alex helps you pick a door that fits your home and your budget. Then he installs it himself.",
+      "Residential garage door installation and replacement in Baxter, Minnesota, and the Brainerd Lakes Area. Clopay, Hörmann, and Garaga doors. Free estimates.",
+    lede: "Upgrade your home's appearance, functionality, and security with a quality garage door. We offer a selection of styles, materials, and insulation options to complement your home and meet your needs and budget.",
     plate: { base: "garage-two-white-doors", alt: "Two new white garage doors on a grey garage with a cedar shake gable" },
     styles: {
-      heading: "Doors Alex has installed",
-      lede: "Three looks, all from his own jobs.",
+      heading: "Find the Right Door for Your Home",
+      lede: "Choose from a variety of garage door styles, finishes, and configurations. We work with established manufacturers to provide dependable products and professional installation.",
       items: [
-        { base: "shop-carriage-doors-2x", alt: "Two woodgrain carriage-style doors on a navy steel garage", caption: "Carriage-style, woodgrain steel" },
-        { base: "walnut-door-brick-2x", alt: "A walnut woodgrain door with a row of windows on a brick house", caption: "Woodgrain with a row of glass" },
-        { base: "almond-raised-panel-door", alt: "An almond raised-panel double garage door", caption: "Raised panel, double wide" },
-      ],
-    },
-    included: {
-      heading: "What we do for homes",
-      items: [
-        "New door installation",
-        "Door repairs",
-        "Spring replacements",
-        "Opener replacements",
-        "Lube and tunes",
-        "Annual maintenance plan",
-        "Weather seals",
-        "Full door inspections",
+        { base: "shop-carriage-doors-2x", alt: "Two woodgrain carriage-style doors on a navy steel garage", caption: "Carriage-Style Woodgrain Steel" },
+        { base: "walnut-door-brick-2x", alt: "A walnut woodgrain door with a row of windows on a brick house", caption: "Woodgrain with Window Panels" },
+        { base: "almond-raised-panel-door", alt: "An almond raised-panel double garage door", caption: "Raised-Panel Double Door" },
       ],
     },
     brands: {
-      heading: "Doors we install",
-      body: "We work closest with Clopay, Hörmann and Garaga. Don't see the one you want? Ask.",
+      heading: "Manufacturers",
+      body: "We install residential doors from Clopay, Hörmann, and Garaga. Ask about other manufacturers.",
     },
     know: {
-      heading: "Good to know before you pick",
+      heading: "Options to Consider",
       items: [
-        { term: "Insulated doors", text: "An insulated door keeps an attached garage warmer in winter and runs quieter." },
-        { term: "Windows", text: "A row of glass brings in daylight. You choose how much of the garage people can see." },
-        { term: "Woodgrain steel", text: "It looks like wood from the street and cleans up like steel." },
+        { term: "Insulation", text: "An insulated door helps keep an attached garage warmer in winter and operates more quietly." },
+        { term: "Windows", text: "Window panels bring natural light into the garage. Glass style and placement determine how much of the interior is visible." },
+        { term: "Woodgrain Steel", text: "Provides the look of wood with the easier upkeep of steel." },
       ],
     },
-    /* ⟨verify⟩ the steps with Alex */
-    steps: {
-      heading: "How it works",
+    included: {
+      heading: "Residential Garage Door Services",
       items: [
-        { title: "Reach out", text: "Call, text or send the form." },
-        { title: "Free quote", text: "Alex looks at the opening and prices the door." },
-        { title: "Install", text: "He installs it and tests it with you." },
+        "New garage door installation",
+        "Garage door repair",
+        "Spring replacement",
+        "Opener replacement",
+        "Lubrication and tune-ups",
+        "Annual maintenance plans",
+        "Weather seal replacement",
+        "Full door inspections",
+      ],
+    },
+    /* ⟨verify⟩ the steps with the owner */
+    steps: {
+      heading: "How It Works",
+      items: [
+        { title: "Consultation", text: "Discuss your preferences, measurements, and project requirements." },
+        { title: "Estimate", text: "Review available options and receive a clear, no-obligation estimate." },
+        { title: "Installation", text: "Professional installation with attention to fit, function, and finish." },
       ],
     },
     quote: R.jacki,
     faq: [
-      { q: "Is the quote free?", a: "Yes. Call, text or send the form and Alex will price it." },
-      { q: "Which door brands do you install?", a: "Clopay, Hörmann and Garaga are the ones we work with most. If you want another, ask." },
-      { q: "Can you fix my door instead of replacing it?", a: "Often, yes. Alex repairs doors too, and he will tell you which makes sense." },
-      { q: "Are you insured?", a: "Yes. Absolute Garage Door is fully insured." },
-      { q: "What area do you cover?", a: "The Brainerd Lakes Area and surrounding communities. Not sure about your town? Ask." },
+      { q: "Do you provide free estimates?", a: "Yes. Estimates for new garage doors are free and carry no obligation." },
+      { q: "Which garage door brands do you install?", a: "We install residential doors from Clopay, Hörmann, and Garaga. If you prefer another manufacturer, ask about availability." },
+      { q: "Can my existing door be repaired instead of replaced?", a: "In many cases, yes. We inspect the door and recommend repair when it is the practical option." },
+      { q: "Is Absolute Garage Door insured?", a: "Yes. Absolute Garage Door LLC is fully insured." },
+      { q: "What areas do you serve?", a: "We are based in Baxter, Minnesota, and serve the Brainerd Lakes Area and surrounding communities. Contact us to confirm service at your address." },
     ],
+    faqHeading: "Residential Garage Door Questions",
+    closing: {
+      headline: "Ready to Replace Your Garage Door?",
+      body: "Contact us to review door options for your home and request a free estimate.",
+    },
   },
 
   commercial: {
-    title: "Commercial garage doors",
-    metaTitle: "Commercial & Rolling Steel Doors, Brainerd Lakes Area",
+    crumb: "Commercial",
+    title: "Commercial Overhead & Rolling Steel Door Solutions",
+    serviceName: "Commercial overhead door, rolling steel door, and gate operator service",
+    metaTitle: "Commercial Overhead & Rolling Steel Doors | Baxter, MN",
     metaDescription:
-      "Overhead doors, rolling steel doors and gate openers for shops, farms and plants around Baxter and Brainerd. Certified for rolling steel. Fully insured.",
-    lede: "Overhead doors, rolling steel and gate openers for shops, farms and plants. When a door is down, work stops. Alex gets it moving again.",
+      "Commercial overhead doors, rolling steel doors, and gate operators installed, repaired, and maintained in Baxter and the Brainerd Lakes Area. Fully insured.",
+    lede: "Reliable overhead door systems are essential to keeping commercial properties and daily operations running smoothly. Absolute Garage Door provides installation, repair, and maintenance services for commercial overhead doors, rolling steel doors, and gate operators.",
     plate: { base: "commercial-white-door-snow", alt: "A large white commercial overhead door with a row of windows" },
     work: {
-      heading: "The doors we work on",
+      heading: "Commercial Door Systems & Services",
       items: [
         {
-          title: "Overhead sectional doors",
-          text: "Shop and pole barn doors, new or repaired, in the size and color the building needs.",
+          title: "Sectional Overhead Doors",
+          text: "Installation and repair of sectional overhead doors for shops, agricultural buildings, and industrial facilities, sized and finished to suit the building.",
           photo: { base: "pole-barn-three-doors-2x", alt: "Three dark overhead doors on a red pole barn" },
         },
         {
-          title: "Rolling steel doors",
-          text: "Alex is certified for rolling steel doors, the kind that coil up above the opening.",
+          title: "Rolling Steel Doors",
+          text: "Installation and service of rolling steel doors, which coil above the opening. Absolute Garage Door is certified for rolling steel doors.",
           photo: { base: "rolling-steel-door-brick", alt: "A dark rolling steel door in a brick loading bay" },
         },
         {
-          title: "Gate openers",
-          text: "Gate operators installed and serviced, with the safety systems that go with them.",
+          title: "Commercial Gate Operators",
+          text: "Gate operators installed and serviced, together with the safety systems that accompany them.",
           photo: { base: "gate-operator", alt: "A LiftMaster gate operator mounted at a chain-link gate" },
         },
       ],
     },
     included: {
-      heading: "Everything we do for businesses",
+      heading: "Commercial Services",
       items: [
-        "Overhead sectional doors",
+        "Sectional overhead doors",
         "Rolling steel doors",
-        "Gate openers",
+        "Gate operators",
         "Safety systems",
-        "Spring replacements",
-        "Opener replacements",
-        "Lube and tunes",
-        "Annual maintenance plan",
-        "Weather seals",
+        "Spring replacement",
+        "Opener replacement",
+        "Lubrication and tune-ups",
+        "Annual maintenance plans",
+        "Weather seal replacement",
         "Full door inspections",
       ],
     },
     plan: {
-      heading: "Keep them running",
-      body: "An annual maintenance plan is a yearly visit for the doors you depend on. Ask Alex what it covers for your building.",
+      heading: "Commercial Maintenance",
+      body: "Routine maintenance helps identify wear, maintain proper operation, and reduce the likelihood of unexpected equipment issues. Ask about annual maintenance options for your facility.",
       photo: { base: "tall-industrial-door", alt: "A tall sectional dock door inside a steel plant" },
     },
     safety: {
-      term: "Safety systems",
-      text: "Sensors and edges that stop a door or gate before it closes on a person or a truck.",
+      term: "Safety Systems",
+      text: "Sensors and safety edges stop a door or gate when a person or vehicle is in its path.",
     },
-    /* ⟨verify⟩ the steps with Alex */
+    /* ⟨verify⟩ the steps with the owner */
     steps: {
-      heading: "How it works",
+      heading: "Our Commercial Service Process",
       items: [
-        { title: "Tell us", text: "Call or text with what the door is doing." },
-        { title: "Quote", text: "Alex comes out, finds the cause and prices the fix." },
-        { title: "Back to work", text: "He does the job and checks the door with you." },
+        { title: "Initial Contact", text: "Describe the door system and the issue or project." },
+        { title: "Assessment", text: "We inspect the door on site and provide a clear estimate." },
+        { title: "Service", text: "The work is completed and the door is tested for proper operation." },
       ],
     },
     faq: [
-      { q: "Do you work on rolling steel doors?", a: "Yes. Alex is certified for rolling steel doors." },
-      { q: "Can you service our gate opener?", a: "Yes. Gate openers are part of our commercial work." },
-      { q: "Do you offer a maintenance plan?", a: "Yes, an annual maintenance plan. Ask Alex what it covers for your doors." },
-      { q: "Are you insured?", a: "Yes. Absolute Garage Door is fully insured." },
+      { q: "Do you service rolling steel doors?", a: "Yes. Absolute Garage Door is certified for rolling steel doors and provides installation, repair, and maintenance." },
+      { q: "Do you service commercial gate operators?", a: "Yes. Gate operator installation and service are part of our commercial work." },
+      { q: "Do you offer maintenance plans for commercial doors?", a: "Yes. Annual maintenance options are available. Contact us to discuss what is appropriate for your facility." },
+      { q: "Are estimates free for commercial projects?", a: "Yes. Contact us with the details of your project to request an estimate." },
     ],
+    faqHeading: "Commercial Door Questions",
+    closing: {
+      headline: "Commercial Door Service You Can Depend On.",
+      body: "Contact us to discuss installation, repair, or maintenance for your facility.",
+    },
   },
 
   repair: {
-    title: "Garage door repair and maintenance",
-    metaTitle: "Garage Door Repair & Spring Replacement, Baxter MN",
+    crumb: "Repair",
+    title: "Professional Garage Door Repair & Maintenance",
+    serviceName: "Garage door repair and maintenance",
+    metaTitle: "Garage Door Repair & Maintenance | Baxter, MN",
     metaDescription:
-      "Broken spring, door off the track, loud door or dead opener? Alex Grondin repairs garage doors across the Brainerd Lakes Area. Honest pricing, free quotes.",
-    lede: "Most door problems come down to a few parts. Tell Alex what it's doing and he'll tell you straight what it needs.",
-    plate: { base: "door-off-track", alt: "A garage door hanging off its track, before Alex repaired it" },
+      "Garage door repair in Baxter, Minnesota, and the Brainerd Lakes Area: spring replacement, off-track doors, opener repair, and maintenance. Free estimates.",
+    lede: "A malfunctioning garage door can disrupt your day and create potential safety concerns. We diagnose common garage door problems and provide practical repair solutions to restore safe, reliable operation.",
+    plate: { base: "door-off-track", alt: "A garage door hanging off its track before repair" },
     included: {
-      heading: "What we fix and maintain",
+      heading: "Repair & Maintenance Services",
       items: [
-        "Spring replacements",
-        "Cables, rollers and tracks",
-        "Opener repairs",
-        "Lube and tunes",
-        "Weather seals",
+        "Spring replacement",
+        "Cable, roller, and track repair",
+        "Opener repair",
+        "Lubrication and tune-ups",
+        "Weather seal replacement",
         "Full door inspections",
-        "Annual maintenance plan",
+        "Annual maintenance plans",
       ],
     },
     pair: {
-      heading: "A spring, before and after",
-      before: { base: "spring-before", alt: "A broken garage door spring with a gap in the coil", label: "Before", caption: "Broken. You can see the gap in the coil." },
-      after: { base: "spring-after", alt: "The new garage door spring after replacement", label: "After", caption: "New spring on, door back in service." },
+      heading: "Spring Replacement",
+      body: "Garage door springs support the weight of the door during operation. When a spring breaks, the door may become difficult or unsafe to operate. Spring replacement should be handled by a qualified professional due to the tension involved.",
+      before: { base: "spring-before", alt: "A broken garage door spring with a gap in the coil", label: "Before", caption: "A broken spring, with a visible gap in the coil." },
+      after: { base: "spring-after", alt: "The new garage door spring after replacement", label: "After", caption: "The replacement spring installed and the door returned to service." },
     },
     safety: {
-      heading: "Please don't adjust springs or cables yourself",
-      body: "They hold the full weight of the door and they are under heavy tension. Leave the door where it is and call.",
+      heading: "Safety Notice",
+      body: "Do not attempt to adjust or replace garage door springs or cables yourself. These components are under significant tension and can cause serious injury.",
     },
     tune: {
-      heading: "Tune-ups and weather seal",
-      body: "A lube and tune is routine care: the moving parts get lubricated and adjusted so the door runs smoother and quieter. Worn weather seal gets replaced, like the corner shown here.",
+      heading: "Garage Door Maintenance",
+      body: "Regular maintenance helps keep your garage door operating smoothly. Services include lubrication, adjustment, inspection of moving components, and replacement of worn weather seals.",
       photo: { base: "weather-seal-corner", alt: "New weather seal fitted around the corner of a garage door" },
     },
     faq: [
-      { q: "Can I use the door with a broken spring?", a: "No. Leave it closed. The opener is not built to lift the full weight of the door on its own." },
-      { q: "My door is loud. Does it need replacing?", a: "Usually not. A loud door mostly needs a lube and tune." },
-      { q: "How often should a door be serviced?", a: "Once a year is a good rule for a door you use every day. That is what the annual maintenance plan covers." },
-      { q: "Do you replace weather seal?", a: "Yes, along the sides and the bottom." },
-      { q: "Is the quote free?", a: "Yes. Call, text or send the form and Alex will quote it." },
+      { q: "Is it safe to operate a door with a broken spring?", a: "No. Keep the door closed. The opener is not designed to lift the full weight of the door without the spring." },
+      { q: "Does a noisy garage door need to be replaced?", a: "Usually not. Most noise is resolved with lubrication and adjustment." },
+      { q: "How often should a garage door be serviced?", a: "Annual service is a good guideline for a door in daily use. An annual maintenance plan covers this visit." },
+      { q: "Do you replace weather seals?", a: "Yes. We replace worn seals along the sides and bottom of the door." },
+      { q: "Is there a charge for a repair estimate?", a: "No. Repair estimates are free." },
     ],
+    faqHeading: "Garage Door Repair Questions",
     quotes: [R.carlos, R.cheryl],
+    closing: {
+      headline: "Need Garage Door Repair?",
+      body: "Call today or request service online. Repair estimates are free.",
+    },
   },
 
   openers: {
-    title: "Garage door openers",
-    metaTitle: "Garage Door Openers & LiftMaster Installs, Baxter MN",
+    crumb: "Openers",
+    title: "Garage Door Opener Installation & Repair",
+    serviceName: "Garage door opener installation, repair, and replacement",
+    metaTitle: "Garage Door Opener Installation & Repair | Baxter, MN",
     metaDescription:
-      "LiftMaster garage door openers installed, repaired and replaced around Baxter and the Brainerd Lakes Area. Quiet, safe, and you can run them from your phone.",
-    lede: "A good opener is quiet and safe. Most new ones also work from your phone. Alex installs LiftMaster and tells you which one fits your door.",
+      "Garage door opener installation, repair, and replacement in Baxter and the Brainerd Lakes Area. LiftMaster and Chamberlain opener systems. Free estimates.",
+    lede: "Improve the convenience, security, and performance of your garage with a dependable garage door opener. Absolute Garage Door installs, services, and replaces LiftMaster and Chamberlain opener systems.",
     plate: { base: "garage-interior-door-and-opener", alt: "A garage door opener with its light on, above a white door" },
     included: {
-      heading: "What we do with openers",
-      items: ["New opener installation", "Opener replacements", "Opener repairs", "Gate openers for businesses"],
+      heading: "Opener Services",
+      items: ["New opener installation", "Opener replacement", "Opener repair", "Commercial gate operators"],
     },
+    /* ⟨verify⟩ features by model with the owner. Each line is qualified so
+       it is true of the range, not of every unit. */
     know: {
-      heading: "What a new LiftMaster gives you",
+      heading: "Modern Features. Reliable Performance.",
       items: [
-        { term: "Phone control", text: "Open, close and check the door from anywhere with the myQ app." },
-        { term: "Quiet motor", text: "A strong motor that runs quiet." },
-        { term: "Auto reverse", text: "The door goes back up if something is in the way." },
+        { term: "Smartphone Access", text: "Open, close, and check your door from your phone. Requires the myQ app and a compatible LiftMaster model." },
+        { term: "Quiet Operation", text: "Quiet models are available, which helps when the garage is attached to the home." },
+        { term: "Safety and Auto-Reverse", text: "Safety sensors reverse the door when something is in its path." },
       ],
     },
     tiers: {
-      heading: "Three levels to choose from",
-      body: "LiftMaster openers come in Standard, Premium and Premium Plus. Alex walks you through what each one adds, so you pay for what you'll use.",
+      heading: "Choosing the Right Garage Door Opener",
+      body: "LiftMaster offers several opener models with different features and capabilities. We'll help you compare available options and select a system that suits your garage door, preferences, and budget.",
+      label: "LiftMaster",
       names: ["Standard", "Premium", "Premium Plus"],
+      also: "Chamberlain opener systems are also installed and serviced.",
     },
-    /* ⟨verify⟩ the steps with Alex */
+    /* ⟨verify⟩ the steps with the owner */
     steps: {
-      heading: "How it works",
+      heading: "From Review to Installation",
       items: [
-        { title: "Tell us", text: "What you have now and what it's doing." },
-        { title: "Quote", text: "A repair or a replacement, whichever makes sense." },
-        { title: "Install", text: "He fits it, sets up your remotes and shows you the app." },
+        { title: "Review", text: "Tell us about your current opener and how the door is working." },
+        { title: "Recommendation", text: "We recommend repair or replacement and provide a clear estimate." },
+        { title: "Installation & Setup", text: "We install the opener, program the remotes, and review the app with you." },
       ],
     },
     quotes: [R.danielle, R.teresa],
-    /* same claim as the commercial page, in the same words */
     gate: {
-      heading: "Gate openers too",
-      body: "Alex installs and services gate operators for businesses, with the safety systems that go with them.",
-      link: "See commercial work",
+      heading: "Gate Operators for Commercial Properties",
+      body: "Absolute Garage Door also installs and services gate operators for commercial properties, including the related safety systems.",
+      link: "Explore Commercial Services",
       photo: { base: "gate-operator-post", alt: "A LiftMaster gate operator on a post beside a chain-link gate" },
     },
     faq: [
-      { q: "Which openers do you install?", a: "LiftMaster. We also work with Chamberlain." },
-      { q: "Can I open the door from my phone?", a: "Yes, with a LiftMaster opener and the myQ app." },
-      { q: "Do you repair openers or only replace them?", a: "Both. Alex will tell you which makes sense." },
-      { q: "Do you work on gate openers?", a: "Yes, for businesses. See the commercial page." },
+      { q: "Which garage door opener brands do you install?", a: "We install, service, and replace LiftMaster and Chamberlain opener systems." },
+      { q: "Can I operate my garage door from my phone?", a: "Yes, with a compatible LiftMaster opener and the myQ app." },
+      { q: "Should my opener be repaired or replaced?", a: "It depends on the age and condition of the unit. We inspect the opener and recommend the practical option." },
+      { q: "Do you service gate operators?", a: "Yes, for commercial properties. See our commercial services for details." },
     ],
+    faqHeading: "Garage Door Opener Questions",
+    closing: {
+      headline: "Considering a New Garage Door Opener?",
+      body: "Contact us to compare opener options and request a free estimate.",
+    },
   },
 
+  /* The one page that introduces the owner. Body copy is the client's. */
   about: {
+    crumb: "About",
     title: "About Absolute Garage Door",
-    metaTitle: "About Alex Grondin & Absolute Garage Door LLC",
+    metaTitle: "About Absolute Garage Door LLC | Baxter, Minnesota",
     metaDescription:
-      "Absolute Garage Door LLC is owned and operated by Alex Grondin in Baxter, Minnesota. American-made doors, honest pricing, fully insured.",
-    lede: "Owned and operated by Alex Grondin in Baxter, Minnesota.",
+      "Absolute Garage Door LLC is a locally owned garage door company in Baxter, Minnesota, serving the Brainerd Lakes Area with installation, repair, and service.",
+    lede: "Locally Owned. Professionally Operated.",
     plate: { base: "shop-two-dark-doors", alt: "A steel shop building with two dark overhead doors, installed by Absolute Garage Door" },
-    /* Their own About page, cut to plain words. Nothing added. */
+    heading: "Our Company",
+    /* ⟨verify⟩ "Founded by": their site says owned and operated. */
     body: [
-      "Your garage door is one of the first lines keeping your family and your belongings safe. So we use quality, American-made products that stand up to whatever life throws at them.",
-      "We install, repair and maintain doors for homes and businesses. Every job gets the same attention to detail, at a fair price.",
-      "We stand behind the work with warranties, because we want customers for life.",
+      "Absolute Garage Door was established to provide homeowners and businesses throughout the Brainerd Lakes Area with dependable garage door services and quality workmanship.",
+      "Founded by Alex Grondin, the company is built around straightforward communication, honest recommendations, and attention to detail. From selecting the right garage door to completing repairs and ongoing maintenance, every project is approached with the goal of delivering reliable results and a positive customer experience.",
+      "We believe customers deserve clear answers, fair pricing, and work they can feel confident about. That commitment guides every project, regardless of size.",
     ],
-    /* ⟨verify⟩ Alex's OK to reuse this photograph. It is on his current
-       About page with this caption, word for word. */
+    /* ⟨verify⟩ the owner's OK to reuse this photograph. It is on his
+       current About page with this caption. */
     photo: { base: "alex-grondin-family", alt: "Alex Grondin with his wife and son on his shoulders, outdoors in the fall" },
     photoCaption: "Alex Grondin, owner of Absolute Garage Door, with his family.",
     commitments: {
-      heading: "What you can hold us to",
+      heading: "What Sets Us Apart",
       items: [
-        { term: "A free quote", text: "Call, text or send the form and Alex will price it." },
-        { term: "Fully insured", text: "On every job, home or business." },
-        { term: "American-made products", text: "Built to stand up to whatever life throws at them." },
-        { term: "Warranties", text: "Ask Alex what covers your job." },
-        { term: "Honest pricing", text: "We fix what needs fixing." },
+        { term: "Personalized Service", text: "Direct communication and attention throughout your project." },
+        { term: "Honest Recommendations", text: "Solutions based on your needs, without unnecessary products or services." },
+        { term: "Quality Products", text: "Established manufacturers and dependable components." },
+        { term: "Professional Workmanship", text: "Careful installation, repair, and maintenance." },
+        { term: "Customer Commitment", text: "A focus on reliable service and long-term customer relationships." },
       ],
+    },
+    /* both on their site; no warranty terms are published, so none are given */
+    quote: R.michael,
+    assurance: "Absolute Garage Door LLC is fully insured. Warranty coverage varies by product and service, so ask for details with your estimate.",
+    closing: {
+      headline: "Discuss Your Project With Us.",
+      body: "Contact us for straightforward recommendations and a free estimate.",
     },
   },
 
   gallery: {
-    title: "Our work",
-    metaTitle: "Garage Door Work Around Baxter & Brainerd Lakes",
+    crumb: "Our Work",
+    title: "Our Work",
+    metaTitle: "Completed Garage Door Projects | Absolute Garage Door",
     metaDescription:
-      "Real jobs by Absolute Garage Door LLC: new residential doors, shop and pole barn doors, rolling steel and gate openers around the Brainerd Lakes Area.",
-    lede: "Homes, shops and plants around the Brainerd Lakes Area. These are Alex's own jobs.",
+      "Completed residential and commercial garage door projects in the Brainerd Lakes Area: new door installations, overhead doors, rolling steel doors, and more.",
+    lede: "Explore completed residential and commercial garage door projects throughout the Brainerd Lakes Area.",
+    listLabel: "Completed project photographs",
     photos: [
-      { base: "shop-carriage-doors", alt: "Two woodgrain carriage-style doors on a navy steel garage", caption: "Carriage-style doors" },
-      { base: "garage-two-white-doors-tall", alt: "Two white raised-panel doors on a grey garage, Baxter", caption: "New doors, Baxter" },
-      { base: "pole-barn-three-doors", alt: "Three dark overhead doors on a red pole barn", caption: "Pole barn, three doors" },
-      { base: "walnut-door-brick", alt: "A walnut woodgrain door with windows on a brick house", caption: "Woodgrain with glass" },
-      { base: "rolling-steel-door-brick", alt: "A dark rolling steel door in a brick loading bay", caption: "Rolling steel" },
-      { base: "commercial-white-door-snow", alt: "A large white overhead door on a navy steel building", caption: "Commercial overhead door" },
-      { base: "woodgrain-door-steel-building", alt: "A woodgrain overhead door on a blue steel building", caption: "Woodgrain on steel" },
-      { base: "shop-two-dark-doors", alt: "Two dark overhead doors with windows on a brown steel shop", caption: "Shop doors" },
-      { base: "tall-industrial-door", alt: "A very tall sectional door inside a steel plant", caption: "Tall dock door" },
-      { base: "garage-two-white-doors", alt: "Two white raised-panel doors on a grey garage", caption: "Raised-panel doors" },
-      { base: "shop-wide-white-door", alt: "A wide white overhead door on a white steel shop", caption: "Wide shop door" },
-      { base: "rolling-steel-door-bollards", alt: "A rolling steel door with yellow safety bollards", caption: "Rolling steel, dock" },
-      { base: "almond-raised-panel-door", alt: "An almond raised-panel double garage door", caption: "Double door" },
-      { base: "gate-operator", alt: "A LiftMaster gate operator at a chain-link gate", caption: "Gate opener" },
-      { base: "commercial-door-four-windows", alt: "A white commercial door with four windows", caption: "Commercial door" },
-      { base: "brown-raised-panel-door", alt: "A brown raised-panel double garage door", caption: "Raised-panel door" },
-      { base: "rolling-steel-door-plant", alt: "A rolling steel door inside an industrial plant", caption: "Rolling steel, plant" },
-      { base: "commercial-dock-door", alt: "A white dock door on a navy steel building", caption: "Dock door" },
-      { base: "shop-grey-door", alt: "A grey overhead door with a row of small windows", caption: "Grey shop door" },
-      { base: "rolling-shutter", alt: "A rolling shutter on a small steel building", caption: "Rolling shutter" },
-      { base: "garage-interior-door-and-opener", alt: "A white garage door and opener seen from inside", caption: "Door and opener" },
+      { base: "shop-carriage-doors", alt: "Two woodgrain carriage-style doors on a navy steel garage", caption: "Residential Carriage-Style Doors" },
+      { base: "garage-two-white-doors-tall", alt: "Two white raised-panel doors on a grey garage, Baxter", caption: "Residential Garage Door Installation" },
+      { base: "pole-barn-three-doors", alt: "Three dark overhead doors on a red pole barn", caption: "Pole Barn Overhead Doors" },
+      { base: "walnut-door-brick", alt: "A walnut woodgrain door with windows on a brick house", caption: "Woodgrain Door with Windows" },
+      { base: "rolling-steel-door-brick", alt: "A dark rolling steel door in a brick loading bay", caption: "Commercial Rolling Steel Door" },
+      { base: "commercial-white-door-snow", alt: "A large white overhead door on a navy steel building", caption: "Commercial Overhead Door" },
+      { base: "woodgrain-door-steel-building", alt: "A woodgrain overhead door on a blue steel building", caption: "Woodgrain Overhead Door" },
+      { base: "shop-two-dark-doors", alt: "Two dark overhead doors with windows on a brown steel shop", caption: "Shop Overhead Doors" },
+      { base: "tall-industrial-door", alt: "A very tall sectional door inside a steel plant", caption: "Industrial Sectional Door" },
+      { base: "garage-two-white-doors", alt: "Two white raised-panel doors on a grey garage", caption: "Raised-Panel Garage Doors" },
+      { base: "shop-wide-white-door", alt: "A wide white overhead door on a white steel shop", caption: "Wide Commercial Overhead Door" },
+      { base: "rolling-steel-door-bollards", alt: "A rolling steel door with yellow safety bollards", caption: "Rolling Steel Dock Door" },
+      { base: "almond-raised-panel-door", alt: "An almond raised-panel double garage door", caption: "Double Garage Door Installation" },
+      { base: "gate-operator", alt: "A LiftMaster gate operator at a chain-link gate", caption: "Commercial Gate Operator" },
+      { base: "commercial-door-four-windows", alt: "A white commercial door with four windows", caption: "Commercial Door with Windows" },
+      { base: "brown-raised-panel-door", alt: "A brown raised-panel double garage door", caption: "Raised-Panel Double Door" },
+      { base: "rolling-steel-door-plant", alt: "A rolling steel door inside an industrial plant", caption: "Industrial Rolling Steel Door" },
+      { base: "commercial-dock-door", alt: "A white dock door on a navy steel building", caption: "Commercial Dock Door Installation" },
+      { base: "shop-grey-door", alt: "A grey overhead door with a row of small windows", caption: "Overhead Door with Windows" },
+      { base: "rolling-shutter", alt: "A rolling shutter on a small steel building", caption: "Rolling Shutter Door" },
+      { base: "garage-interior-door-and-opener", alt: "A white garage door and opener seen from inside", caption: "Garage Door and Opener" },
     ],
+    closing: {
+      headline: "Planning a Garage Door Project?",
+      body: "Contact us to discuss your installation, repair, or replacement needs.",
+    },
   },
 
   contact: {
-    title: "Request a free quote",
-    metaTitle: "Contact Absolute Garage Door LLC · Free Quotes",
+    crumb: "Contact",
+    title: "Request a Free Estimate",
+    metaTitle: "Contact Absolute Garage Door | Request a Free Estimate",
     metaDescription:
-      "Request a free garage door quote in Baxter and the Brainerd Lakes Area. Call or text Alex at 218-851-1452 or send the form.",
-    lede: "Tell us what you need. Alex will call or text you back.",
-    areaNote: "We serve the Brainerd Lakes Area and surrounding communities. Not sure we cover your town? Ask.",
+      "Request a free garage door estimate in Baxter, Minnesota, and the Brainerd Lakes Area. Call 218-851-1452 or send your project details online.",
+    lede: "Share a few details about your project, and we will follow up to discuss your estimate.",
+    directHeading: "Contact Us Directly",
+    areaNote: "Serving the Brainerd Lakes Area and surrounding communities. Contact us to confirm service at your address.",
     /* How the form delivers. The site is a static export on Vercel, so
        there is no server to post to.
          "compose"   writes the request into the visitor's own text or email
@@ -640,32 +706,37 @@ export const site = {
        In every mode it never claims a request was sent when it was not. */
     formMode: "compose" as "compose" | "endpoint" | "netlify",
     formEndpoint: "",
-    formName: "quote",
+    formName: "estimate",
     services: [
-      "New residential door",
-      "Repair",
-      "Opener",
-      "Commercial door",
-      "Maintenance plan",
-      "Something else",
+      "Residential garage door installation",
+      "Garage door repair",
+      "Garage door opener",
+      "Commercial door service",
+      "Maintenance",
+      "Other",
     ],
-    /* ?need=<finder id> preselects the service and seeds the message */
+    /* ?need=<problem id> preselects the service and seeds the message */
     needs: {
-      "wont-open": { service: "Repair", message: "My garage door won't open. I think it's the spring." },
-      crooked: { service: "Repair", message: "My garage door is crooked or off the track." },
-      loud: { service: "Repair", message: "My garage door is loud. I'd like a lube and tune." },
-      opener: { service: "Opener", message: "My garage door opener isn't working." },
-      "wont-close": { service: "Repair", message: "My garage door won't close. It keeps going back up." },
-      draft: { service: "Repair", message: "I have a draft around my garage door. I'd like new weather seal." },
+      "wont-open": { service: "Garage door repair", message: "My garage door will not open. The spring may be broken." },
+      crooked: { service: "Garage door repair", message: "My garage door is uneven or off its track." },
+      loud: { service: "Garage door repair", message: "My garage door is very noisy. I would like to schedule a tune-up." },
+      opener: { service: "Garage door opener", message: "My garage door opener is not responding." },
+      "wont-close": { service: "Garage door repair", message: "My garage door will not close completely. It reverses before reaching the floor." },
+      draft: { service: "Garage door repair", message: "The weather seal around my garage door is worn and needs to be replaced." },
     } as Record<string, { service: string; message: string }>,
     next: {
-      heading: "What happens next",
+      heading: "What to Expect",
       items: [
-        { title: "Alex reads it", text: "Your request goes straight to him." },
-        { title: "He gets in touch", text: "A call or a text to ask a couple of questions." },
-        { title: "You get a quote", text: "Free, before any work." },
+        { title: "Send Your Request", text: "Provide your contact information and a brief description of the project." },
+        { title: "Follow-Up", text: "We contact you to review the details and answer your questions." },
+        { title: "Free Estimate", text: "You receive a clear estimate before any work begins." },
       ],
     },
+  },
+
+  notFound: {
+    title: "Page Not Found",
+    lede: "The page you requested is not available. Use the menu to continue, or call us for assistance.",
   },
 } as const;
 

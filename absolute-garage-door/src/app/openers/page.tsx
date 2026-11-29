@@ -9,12 +9,12 @@ import { CrumbData, FaqData, ServiceData } from "@/components/StructuredData";
 const p = site.openers;
 export const metadata = pageMeta({ title: p.metaTitle, description: p.metaDescription, path: "/openers/" });
 
-/* OPENERS answers the three things people ask about a new one, then the
-   choice between levels, then two customers on how theirs turned out. */
+/* OPENERS covers what current systems offer, how to choose between
+   models, two customers on their experience, and the process. */
 export default function Openers() {
   return (
     <>
-      <PageHero title={p.title} lede={p.lede} plate={p.plate} crumb="Openers" />
+      <PageHero title={p.title} lede={p.lede} plate={p.plate} crumb={p.crumb} />
 
       <section className="band-white sect">
         <div className="wrap grid gap-y-16">
@@ -22,12 +22,12 @@ export default function Openers() {
           <div data-rise className="grid gap-x-14 gap-y-8 nav:grid-cols-12 nav:items-center">
             <div className="nav:col-span-6">
               <SectionHead id="op-tiers" title={p.tiers.heading} lede={p.tiers.body} />
-              <p className="mt-4 text-graphite">We also work with {site.brands.openers[1]}.</p>
+              <p className="mt-4 text-graphite">{p.tiers.also}</p>
             </div>
             <ol className="grid grid-cols-3 border-y border-bone nav:col-span-6">
               {p.tiers.names.map((n, i) => (
                 <li key={n} className={`py-7 text-center ${i > 0 ? "border-l border-bone" : ""}`}>
-                  <span className="t-label block text-green-ink">Level {i + 1}</span>
+                  <span className="t-label block text-green-ink">{p.tiers.label}</span>
                   <span className="mt-2 block font-display text-lg font-[720] tracking-[-0.01em] text-ink sm:text-2xl">{n}</span>
                 </li>
               ))}
@@ -56,14 +56,14 @@ export default function Openers() {
 
       <section className="band-white sect">
         <div className="wrap">
-          <Faq id="op-faq" items={p.faq} />
+          <Faq id="op-faq" heading={p.faqHeading} items={p.faq} />
         </div>
       </section>
 
       <Related exclude="openers" />
-      <ClosingBand />
-      <CrumbData name={p.title} path="/openers/" />
-      <ServiceData name="Garage door opener installation and repair" description={p.metaDescription} path="/openers/" />
+      <ClosingBand headline={p.closing.headline} body={p.closing.body} />
+      <CrumbData name={p.crumb} path="/openers/" />
+      <ServiceData name={p.serviceName} description={p.metaDescription} path="/openers/" />
       <FaqData items={p.faq} />
     </>
   );

@@ -116,7 +116,7 @@
   .band-paper { background: var(--color-paper); --nut-hole: var(--color-paper); }
   .band-white { background: #fff; --nut-hole: #fff; }
   .sect { padding-block: clamp(3.25rem, 1.75rem + 6vw, 7.5rem); }
-  @media (max-width: 39.99rem) { .sect { padding-block: 2.75rem; } }
+  @media (max-width: 39.99rem) { .sect { padding-block: 2.5rem; } }
 
   /* ── type. Named t-*, never h-*: h-1/h-2 are Tailwind height utilities ──── */
   .t-hero,

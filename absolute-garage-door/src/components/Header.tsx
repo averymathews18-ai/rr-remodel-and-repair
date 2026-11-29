@@ -57,12 +57,13 @@ export function Header() {
           <div className="flex items-center gap-1 nav:gap-6">
             <a
               href={site.phoneHref}
-              className="hidden items-center gap-2.5 text-[1.0625rem] font-bold text-white transition-colors duration-150 hover:text-green nav:inline-flex nav:min-h-11"
+              className="hidden items-center gap-2.5 whitespace-nowrap text-[1.0625rem] font-bold text-white transition-colors duration-150 hover:text-green nav:inline-flex nav:min-h-11"
             >
               <Phone aria-hidden size={17} strokeWidth={2.6} className="text-green" />
               {site.phoneDisplay}
             </a>
-            <QuoteButton className="hidden nav:inline-flex nav:min-h-[2.875rem] nav:px-6 nav:text-[0.9375rem]" />
+            <QuoteButton label={site.cta.quoteShort} className="hidden whitespace-nowrap nav:inline-flex nav:min-h-[2.875rem] nav:px-6 nav:text-[0.9375rem] xl:hidden" />
+            <QuoteButton className="hidden whitespace-nowrap xl:inline-flex xl:min-h-[2.875rem] xl:px-6 xl:text-[0.9375rem]" />
             <a
               href={site.phoneHref}
               aria-label={`Call ${site.phoneDisplay}`}

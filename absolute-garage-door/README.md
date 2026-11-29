@@ -42,10 +42,14 @@ Each of these is marked `⟨verify⟩` in `src/lib/site.ts`.
 3. **Hours.** Not on his current site, so none are shown and none are in the schema.
 4. **Reviews.** Six reviews carried over from his own home page, word for word, with their sources. Get his OK.
 5. **Family photo** on the About page, with his own caption. Get his OK.
-6. **The door guide.** Six "what's your door doing" answers written from the usual causes. He should read every one.
+6. **The problem guide.** Six common garage door problems, each with its likely cause. He should read every one.
 7. **The "how it works" steps** on each service page.
-8. **Warranties.** His site says he offers them. The site says "ask Alex what covers your job" and names no terms.
-9. **"These are Alex's own jobs."** True of every photo taken from his gallery. Confirm none were supplied by a manufacturer.
+8. **Warranties.** His site says he offers them. The About page says coverage varies by product and service and names no terms.
+9. **Completed projects.** Every photo is from his gallery and is captioned as a completed project. Confirm none were supplied by a manufacturer.
+10. **"Founded by Alex Grondin"** on the About page. His site says owned and operated.
+11. **"American-made options."** His site says "quality, American made products". Garaga is made in Canada, so the site only claims that American-made options are available.
+12. **Rolling steel certification.** Stated as on his site. No certifying body is named.
+13. **Opener features.** Phone access is stated for compatible LiftMaster models with the myQ app. Confirm the three model levels (Standard, Premium, Premium Plus).
 
 ## Photos to request (originals)
 
@@ -111,11 +115,12 @@ node scripts/gate/contrast.js /tmp/cx && python3 scripts/gate/contrast.py /tmp/c
 node scripts/gate/plain.js           # words, sentences, reading grade, phone screens
 ```
 
-Last run, 2026-11-28:
+Last run, 2026-11-29:
 
 - Zero overflow on 11 routes at 7 widths (320 to 1440). Nav present at every width, menu closed and open.
-- 576 text styles measured on the glyph pixels, lowest 5.83:1.
-- Home: 473 words, reading grade 3.2, 8.0 phone screens.
+- 575 text styles measured on the glyph pixels, lowest 5.83:1.
+- Home: 524 words, reading grade 8.7, 8.0 phone screens.
+- Reading grade is over the 9.0 standard on three pages: about 10.8, gallery 9.2, openers 9.2. That is the professional wording the client asked for, much of it supplied word for word, so it is left as written.
 - Form: written errors, a text and an email link that carry what was typed, and a note that nothing was sent from the page.
 - LCP on a throttled phone (slow 4G, 4x CPU, DPR 3, gzip): home 1.2s, worst route 2.3s (about). CLS 0 on every route.
 
@@ -129,7 +134,8 @@ Measured in headless Chromium. Not on a physical iPhone and not in Safari.
 - **Motion:** THE TORQUE: a hex nut takes a sixth of a turn and stops, from the knight's wrench. Since the second pass, sections also rise 18px into place once, photographs ease in 3% on hover, and the header tightens after the first scroll. All of it is off under reduced motion.
 - **Type:** Mona Sans (wide cut) and Hanken Grotesk.
 - **Second pass (same day):** one large lead photograph behind the lean instead of three plates, a written trust statement instead of a strip, four photo tiles in a 7/5 then 5/7 rhythm, a why-choose split carried by named customers, a seven-frame work block, review cards, FAQs and Service schema on every service page, an email field on the form. On a phone the finder's answer stays shut until a choice is tapped.
-- **Media spend:** 0 credits. Every image is Alex's photograph or the supplied logo.
+- **Voice (third pass, 2026-11-29):** rewritten to the client's brief. Professional and direct, the company speaks as "Absolute Garage Door" and "we", headings and buttons in title case. The owner is named on the About page only. Reviews are untouched. One set of calls to action: Request a Free Estimate, Call Today, Schedule Service, Contact Us, Text Us, View Completed Projects.
+- **Media spend:** 0 credits. Every image is the company's own photograph or the supplied logo.
 
 ### Ledger row (paste into the kit's `DIVERGENCE_LEDGER.md`)
 

@@ -40,7 +40,7 @@ const hanken = Hanken_Grotesk({
   display: "swap",
 });
 
-const title = `${site.shortName} | Garage Doors in ${site.town}`;
+const title = `${site.shortName} | Garage Door Service in ${site.town}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

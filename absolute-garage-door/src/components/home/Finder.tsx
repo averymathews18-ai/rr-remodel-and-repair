@@ -8,11 +8,11 @@ import { Img } from "../ui/Img";
 import { Nut } from "../ui/Nut";
 import { SectionHead } from "../ui/Heading";
 
-/* THE ONE THING ONLY THEY CAN SHOW.
-   Six things a door does, in the customer's words. Each answers with one
-   plain sentence and, where one exists, Alex's own photograph of that
-   repair. Every answer ends in a next step: a text to Alex with the
-   symptom already written.
+/* THE PROBLEM GUIDE.
+   Six common garage door problems. Each answers with its likely cause and,
+   where one exists, the company's own photograph of that repair. Every
+   answer ends in a next step: Schedule Service (the form, with the problem
+   already filled in), the phone number, or a text.
 
    It is a guide, not a diagnosis, and the visible note says so. */
 
@@ -82,8 +82,9 @@ function Media({ item }: { item: Item }) {
   );
 }
 
-export function Finder({ headingLevel = "h2" }: { headingLevel?: "h2" | "h3" }) {
+export function Finder({ headingLevel = "h2", page = "home" }: { headingLevel?: "h2" | "h3"; page?: "home" | "repair" }) {
   const { finder } = site;
+  const head = finder[page];
   const [id, setId] = useState<string>(finder.items[0].id);
   const [touched, setTouched] = useState(false);
   const phone = useSyncExternalStore(watchPhone, () => window.matchMedia(PHONE).matches, () => false);
@@ -103,7 +104,7 @@ export function Finder({ headingLevel = "h2" }: { headingLevel?: "h2" | "h3" }) 
     <section id="finder" data-touched={touched ? "" : undefined} className="band-white sect" aria-labelledby="finder-h">
       <div className="wrap grid gap-x-10 gap-y-8 nav:grid-cols-12">
         <div className="nav:col-span-5">
-          <SectionHead id="finder-h" as={headingLevel} title={finder.headline} lede={finder.lede} />
+          <SectionHead id="finder-h" as={headingLevel} title={head.headline} lede={head.lede} />
           <ul className="mt-7 grid grid-cols-1 border-t border-bone sm:grid-cols-2 nav:grid-cols-1">
             {finder.items.map((opt) => (
               <li key={opt.id} className="border-b border-bone sm:odd:border-r nav:odd:border-r-0">
@@ -130,20 +131,20 @@ export function Finder({ headingLevel = "h2" }: { headingLevel?: "h2" | "h3" }) 
               <p className="t-h3 mt-2 text-[1.375rem] text-ink sm:text-2xl">{item.answer}</p>
               <p className="mt-3 leading-relaxed">{item.detail}</p>
               <div className="mt-5 flex flex-col gap-3">
-                {site.textEnabled ? (
-                  <a href={sms(item.text)} className="btn-quote sm:ml-2 sm:self-start">
-                    Text {site.ownerFirst} this
-                    <Nut go />
-                  </a>
-                ) : null}
+                <Link prefetch={false} href={`/contact/?need=${item.id}`} className="btn-quote sm:ml-2 sm:self-start">
+                  {site.cta.schedule}
+                  <Nut go />
+                </Link>
                 <a href={site.phoneHref} className="btn-line sm:self-start">
                   <Phone aria-hidden size={18} strokeWidth={2.4} />
                   {site.cta.call}
                 </a>
-                <Link prefetch={false} href={`/contact/?need=${item.id}`} className="link-go self-start text-ink">
-                  Send the details instead
-                  <Nut go />
-                </Link>
+                {site.textEnabled ? (
+                  <a href={sms(item.text)} className="link-go self-start text-ink">
+                    {finder.textLink}
+                    <Nut go />
+                  </a>
+                ) : null}
               </div>
             </div>
           </div>

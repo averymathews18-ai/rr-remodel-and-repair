@@ -13,15 +13,15 @@ const row = "flex min-h-[3.5rem] items-center gap-4 border-b border-bone py-3 te
 export default function Contact() {
   return (
     <>
-      <PageHero title={p.title} lede={p.lede} crumb="Contact" direct />
+      <PageHero title={p.title} lede={p.lede} crumb={p.crumb} direct />
       <section className="band-paper sect">
         <div className="wrap grid gap-x-14 gap-y-10 nav:grid-cols-12">
           <div className="nav:col-span-7">
-            <h2 className="sr-only">Quote request form</h2>
+            <h2 className="sr-only">Estimate request form</h2>
             <QuoteForm />
           </div>
           <div className="nav:col-span-5">
-            <h2 className="t-h3 text-ink sm:text-2xl">Or reach {site.ownerFirst} directly</h2>
+            <h2 className="t-h3 text-ink sm:text-2xl">{p.directHeading}</h2>
             <ul className="mt-5 border-t border-bone">
               <li>
                 <a href={site.phoneHref} className={`${row} hover:text-green-ink`}>
@@ -60,7 +60,7 @@ export default function Contact() {
           <Steps id="contact-next" heading={p.next.heading} items={p.next.items} />
         </div>
       </section>
-      <CrumbData name="Contact" path="/contact/" />
+      <CrumbData name={p.crumb} path="/contact/" />
     </>
   );
 }

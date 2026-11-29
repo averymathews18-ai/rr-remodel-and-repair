@@ -21,13 +21,13 @@ export function Services() {
     <section className="band-paper sect" aria-labelledby="services-h">
       <div className="wrap">
         <SectionHead id="services-h" title={services.headline} lede={services.lede} />
-        <ul className="mt-9 grid grid-cols-2 gap-2 sm:gap-3 nav:mt-12 nav:grid-cols-12 nav:gap-4">
+        <ul className="mt-7 grid grid-cols-2 gap-2 sm:mt-9 sm:gap-3 nav:mt-12 nav:grid-cols-12 nav:gap-4">
           {services.items.map((s, i) => (
             <li key={s.href} data-rise style={{ "--d": `${(i % 2) * 90}ms` } as React.CSSProperties} className={span[i]}>
               <Link
                 prefetch={false}
                 href={s.href}
-                className="on-photo group relative block aspect-[4/5] overflow-hidden bg-ink sm:aspect-[4/3] nav:aspect-auto nav:h-[25rem]"
+                className="on-photo group relative block aspect-square overflow-hidden bg-ink sm:aspect-[4/3] nav:aspect-auto nav:h-[25rem]"
               >
                 <div className="zoom absolute inset-0">
                   <Img base={s.photo.base} variant="c43" sizes={sizes[i]} alt={s.photo.alt} className="h-full w-full object-cover" />

@@ -6,7 +6,7 @@ import { imgUrl } from "./ui/Img";
    HONESTY RULES, do not relax these:
    - No street address. Absolute is a service-area business working out of
      Baxter; the town and state are true, a street line is not ours to
-     publish. Add it only if Alex wants it shown, copied from his Google
+     publish. Add it only if the owner wants it shown, copied from the Google
      Business Profile to the character.
    - No openingHours. Not on their site, not confirmed.
    - No aggregateRating and no review markup. No rating is evidenced.
@@ -22,7 +22,6 @@ export function StructuredData() {
     telephone: site.phoneE164,
     email: site.email,
     description: site.description,
-    slogan: site.tagline,
     image: `${site.url}${imgUrl("shop-carriage-doors-2x", "h")}`,
     logo: `${site.url}${imgUrl("logo-horizontal", "l")}`,
     founder: { "@type": "Person", name: site.owner },
