@@ -51,7 +51,7 @@ Each of these is marked `⟨verify⟩` in `src/lib/site.ts`.
 11. **"American-made options."** His site says "quality, American made products". Garaga is made in Canada, so the site only claims that American-made options are available.
 12. **Rolling steel certification.** Stated as on his site. No certifying body is named.
 13. **Opener features.** Phone access is stated for compatible LiftMaster models with the myQ app. Confirm the three model levels (Standard, Premium, Premium Plus).
-14. **Home hero image.** Supplied by the agency on 2026-11-30, not taken from his gallery. It is not captioned or described as his work and appears nowhere else. If it is a real job of his, it can be captioned as one.
+14. **Home hero image.** Supplied by the agency on 2026-11-30, not taken from his gallery. It is not captioned or described as his work and appears nowhere else. Decided 2026-11-30: it stays uncaptioned.
 
 ## Photos to request (originals)
 

@@ -159,7 +159,7 @@ export const site = {
        appears nowhere but here. The logo that was composited onto it was
        removed (scripts/remove-hero-logo.py); the site's own logo sits over
        the picture in the header instead.
-       ⟨verify⟩ if it is a real job, say so and it can be captioned. */
+       DECIDED (Avery, 2026-11-30): it stays uncaptioned. Do not add one. */
     photo: {
       base: "hero-woodgrain-door",
       alt: "A woodgrain garage door with a row of windows on a brick home",
