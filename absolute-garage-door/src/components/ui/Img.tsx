@@ -9,7 +9,7 @@ import { IMG_RUNGS } from "@/lib/img-manifest";
 
    `sizes` MUST describe the real rendered width or the browser assumes
    100vw and over-downloads. */
-export type ImgVariant = "h" | "p" | "c43" | "s" | "w" | "sq" | "t" | "l";
+export type ImgVariant = "h" | "hp" | "p" | "c43" | "s" | "w" | "sq" | "t" | "l";
 
 export function Img({
   base,

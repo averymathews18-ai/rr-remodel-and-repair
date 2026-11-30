@@ -13,7 +13,7 @@ const row = "flex min-h-[3.5rem] items-center gap-4 border-b border-bone py-3 te
 export default function Contact() {
   return (
     <>
-      <PageHero title={p.title} lede={p.lede} crumb={p.crumb} direct />
+      <PageHero title={p.title} lede={p.lede} plate={p.plate} plateVariant="w" crumb={p.crumb} direct />
       <section className="band-paper sect">
         <div className="wrap grid gap-x-14 gap-y-10 nav:grid-cols-12">
           <div className="nav:col-span-7">

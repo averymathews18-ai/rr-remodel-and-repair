@@ -28,8 +28,10 @@
    Nothing else is claimed: no years in business, no response times, no
    guarantees, no ratings.
 
-   EVERY PHOTOGRAPH IS THE COMPANY'S OWN, from its site's gallery. None is
-   stock and none is generated. Three Facebook-size frames were enlarged 2x
+   EVERY PHOTOGRAPH BUT ONE IS THE COMPANY'S OWN, from its site's gallery.
+   The exception is the home hero, an image supplied by the agency; see the
+   note on it below. Nothing in the gallery or the project sections is stock
+   or generated. Three Facebook-size frames were enlarged 2x
    with a super-resolution model (scripts/upscale-photo.py): same frame,
    same content, more pixels.
 
@@ -152,10 +154,15 @@ export const site = {
     body: "Reliable garage door solutions for homes and businesses throughout the Brainerd Lakes Area.",
     intro:
       "From new garage door installations to repairs and ongoing maintenance, Absolute Garage Door provides dependable service, quality products, and straightforward recommendations.",
+    /* SUPPLIED IMAGE (Avery, 2026-11-30), not one of the company's job
+       photographs. It is not captioned or described as their work, and it
+       appears nowhere but here. The logo that was composited onto it was
+       removed (scripts/remove-hero-logo.py); the site's own logo sits over
+       the picture in the header instead.
+       ⟨verify⟩ if it is a real job, say so and it can be captioned. */
     photo: {
-      base: "shop-carriage-doors-2x",
-      alt: "Two woodgrain carriage-style garage doors on a navy steel garage, installed by Absolute Garage Door",
-      caption: "Completed project: carriage-style garage doors",
+      base: "hero-woodgrain-door",
+      alt: "A woodgrain garage door with a row of windows on a brick home",
     },
   },
 
@@ -656,6 +663,7 @@ export const site = {
     metaDescription:
       "Completed residential and commercial garage door projects in the Brainerd Lakes Area: new door installations, overhead doors, rolling steel doors, and more.",
     lede: "Explore completed residential and commercial garage door projects throughout the Brainerd Lakes Area.",
+    plate: { base: "pole-barn-three-doors-2x", alt: "Three dark overhead doors on a red pole barn" },
     listLabel: "Completed project photographs",
     photos: [
       { base: "shop-carriage-doors", alt: "Two woodgrain carriage-style doors on a navy steel garage", caption: "Residential Carriage-Style Doors" },
@@ -693,6 +701,7 @@ export const site = {
     metaDescription:
       "Request a free garage door estimate in Baxter, Minnesota, and the Brainerd Lakes Area. Call 218-851-1452 or send your project details online.",
     lede: "Share a few details about your project, and we will follow up to discuss your estimate.",
+    plate: { base: "view-out-open-shop-door", alt: "Looking out through an open overhead door at snow-covered fields" },
     directHeading: "Contact Us Directly",
     areaNote: "Serving the Brainerd Lakes Area and surrounding communities. Contact us to confirm service at your address.",
     /* How the form delivers. The site is a static export on Vercel, so

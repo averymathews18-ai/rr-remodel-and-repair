@@ -43,9 +43,9 @@ export function Header() {
             <Img
               base="logo-horizontal"
               variant="l"
-              sizes="(min-width: 72rem) 214px, 152px"
+              sizes="(min-width: 72rem) 246px, 152px"
               alt={site.name}
-              className="logo h-12 w-auto nav:h-[68px]"
+              className="logo h-12 w-auto nav:h-[64px] xl:h-[78px]"
               eager
             />
           </Link>

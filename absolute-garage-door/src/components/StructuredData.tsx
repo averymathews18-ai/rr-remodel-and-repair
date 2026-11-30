@@ -22,7 +22,7 @@ export function StructuredData() {
     telephone: site.phoneE164,
     email: site.email,
     description: site.description,
-    image: `${site.url}${imgUrl("shop-carriage-doors-2x", "h")}`,
+    image: `${site.url}${imgUrl("shop-carriage-doors-2x", "c43")}`,
     logo: `${site.url}${imgUrl("logo-horizontal", "l")}`,
     founder: { "@type": "Person", name: site.owner },
     address: { "@type": "PostalAddress", addressLocality: "Baxter", addressRegion: "MN", addressCountry: "US" },

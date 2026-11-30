@@ -203,6 +203,27 @@ export const IMG_RUNGS: Record<string, ImgEntry> = {
     "w": 1920,
     "h": 1440
   },
+  "hero-woodgrain-door--h": {
+    "rungs": [
+      640,
+      960,
+      1280,
+      1600,
+      1920,
+      2560
+    ],
+    "w": 2560,
+    "h": 1440
+  },
+  "hero-woodgrain-door--hp": {
+    "rungs": [
+      640,
+      800,
+      960
+    ],
+    "w": 960,
+    "h": 768
+  },
   "knight--l": {
     "rungs": [
       160,
@@ -328,17 +349,6 @@ export const IMG_RUNGS: Record<string, ImgEntry> = {
     ],
     "w": 1440,
     "h": 1080
-  },
-  "shop-carriage-doors-2x--h": {
-    "rungs": [
-      640,
-      960,
-      1280,
-      1600,
-      2010
-    ],
-    "w": 2010,
-    "h": 1508
   },
   "shop-grey-door--t": {
     "rungs": [

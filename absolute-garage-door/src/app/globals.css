@@ -57,7 +57,7 @@
   :root { --pad: 2rem; }
 }
 @media (min-width: 72rem) {
-  :root { --pad: 3rem; --header-h: 84px; --bar-h: 0px; }
+  :root { --pad: 3rem; --header-h: 94px; --bar-h: 0px; }
 }
 
 /* Element defaults sit in the base layer and every class below sits in the
@@ -268,18 +268,48 @@
   }
   .link-go:hover { text-decoration-color: currentColor; }
 
-  /* ── the lead photograph ────────────────────────────────────────────────
-     One leaning edge, on the wordmark's angle. The box is a size container
-     so the run of the lean is real geometry: height × tan(18°). */
-  .lead-photo { container-type: size; }
-  .lead-photo > .lean {
-    position: absolute;
-    inset: 0;
-    clip-path: polygon(calc(100cqh * var(--tan)) 0, 100% 0, 100% 100%, 0 100%);
+  /* ── heroes ───────────────────────────────────────────────────────────────
+     The photograph runs up under the header, so the band is pulled up by the
+     header's height and the header goes clear until the page moves. */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    background: var(--color-ink);
+    margin-top: calc(-1 * var(--header-h));
   }
-  /* on a phone the photograph sits whole above the words: no lean to crop it */
-  @media (max-width: 71.99rem) {
-    .lead-photo > .lean { clip-path: none; }
+  .hero-photo { overflow: hidden; }
+  .hero-top, .hero-foot, .hero-left { position: absolute; pointer-events: none; }
+  /* under the navigation, so the links read on sky or on siding. On desktop it
+     eases off at the far left, where only the logo sits, and the sky shows. */
+  .hero-top { inset: 0 0 auto 0; height: 7.5rem; background: linear-gradient(to bottom, rgb(16 19 22 / 0.86), rgb(16 19 22 / 0.6) 52%, transparent); }
+  @media (min-width: 72rem) {
+    .hero-top {
+      height: 12rem;
+      background: linear-gradient(to bottom, rgb(16 19 22 / 0.9), rgb(16 19 22 / 0.78) 40%, rgb(16 19 22 / 0.3) 72%, transparent);
+      -webkit-mask-image: linear-gradient(to right, rgb(0 0 0 / 0.3) 0, rgb(0 0 0 / 0.3) 8%, #000 30%);
+      mask-image: linear-gradient(to right, rgb(0 0 0 / 0.3) 0, rgb(0 0 0 / 0.3) 8%, #000 30%);
+    }
+  }
+  /* phones: the picture dissolves into the ground the words stand on */
+  .hero-foot { inset: auto 0 0 0; height: 52%; background: linear-gradient(to top, var(--color-ink) 10%, rgb(16 19 22 / 0.72) 46%, transparent); }
+  /* home, desktop: ground poured in from the left, gone before the door. It
+     starts under the logo, so the top corner keeps its sky. */
+  .hero-left {
+    inset: 0;
+    background: linear-gradient(97deg, rgb(16 19 22 / 0.95) 0%, rgb(16 19 22 / 0.93) 30%, rgb(16 19 22 / 0.8) 42%, rgb(16 19 22 / 0.4) 54%, transparent 68%);
+    -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.3) 0, rgb(0 0 0 / 0.3) 5.5rem, #000 13rem);
+    mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.3) 0, rgb(0 0 0 / 0.3) 5.5rem, #000 13rem);
+  }
+  /* inner pages, desktop: the photograph itself dissolves toward the words */
+  @media (min-width: 72rem) {
+    .hero-fade { -webkit-mask-image: linear-gradient(to right, transparent 16%, #000 62%); mask-image: linear-gradient(to right, transparent 16%, #000 62%); }
+  }
+  /* the short green bar over a headline: the wordmark's lean, as a mark */
+  .kicker { display: block; width: 3.5rem; height: 0.4375rem; background: var(--color-green); transform: skewX(calc(-1 * var(--lean))); }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-photo img { animation: hero-settle 2200ms var(--ease-settle) both; }
+    .hero-in > * { animation: hero-rise 760ms var(--ease-settle) both; animation-delay: calc(var(--i, 0) * 90ms + 80ms); }
   }
 
   /* a surface that sits a step above its ground */
@@ -308,6 +338,10 @@
     -webkit-backdrop-filter: saturate(140%) blur(14px);
     backdrop-filter: saturate(140%) blur(14px);
     box-shadow: 0 1px 0 0 var(--color-steel), 0 18px 30px -24px rgba(0, 0, 0, 0.7);
+  }
+  html:not([data-scrolled]) body:has(#main > .hero:first-child) .site-header:not(:has(details.menu[open])) {
+    background: transparent;
+    box-shadow: none;
   }
   @media (min-width: 72rem) {
     [data-scrolled] .site-header .bar { height: 68px; }
@@ -395,3 +429,6 @@
     .group:hover .zoom > img { transform: none; }
   }
 }
+
+@keyframes hero-settle { from { transform: scale(1.07); } to { transform: none; } }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }

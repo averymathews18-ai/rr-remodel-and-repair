@@ -12,51 +12,67 @@ import { QuoteButton, CallButton, TextButton } from "./ui/Cta";
 
 const rise = (ms = 0) => ({ "data-rise": "", style: { "--d": `${ms}ms` } as React.CSSProperties });
 
+/* THE PAGE HERO. The page's own photograph fills the right of the band
+   and dissolves into ink toward the words, with the header on top of it.
+   The words sit low, the way a caption sits under a picture: where you
+   are, a short green bar on the wordmark's lean, the headline, one
+   paragraph and the two ways to get in touch.
+
+   On a phone the photograph comes first and dissolves downward, and the
+   words start on the dissolve. */
+const step = (i: number) => ({ style: { "--i": i } as React.CSSProperties });
+
 export function PageHero({
   title,
   lede,
   plate,
+  plateVariant = "c43",
   crumb,
   direct = false,
 }: {
   title: string;
   lede: string;
   plate?: Photo;
+  plateVariant?: "c43" | "w";
   crumb: string;
   /** on the contact page the form is right below, so the hero offers the phone instead */
   direct?: boolean;
 }) {
   return (
-    <section className="band-ink relative overflow-clip">
+    <section className="hero on-photo">
       {plate ? (
-        <div className="lead-photo relative h-[54vw] max-h-[21rem] min-h-[13rem] nav:absolute nav:inset-y-0 nav:right-0 nav:h-auto nav:max-h-none nav:w-[52%]">
-          <div className="lean">
-            <Img
-              base={plate.base}
-              variant="c43"
-              sizes="(min-width: 72rem) 52vw, (max-width: 40rem) 92vw, 100vw"
-              alt={plate.alt}
-              className="h-full w-full object-cover"
-              priority
-            />
-            <span aria-hidden className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-ink to-transparent nav:hidden" />
-          </div>
+        <div className="hero-photo relative h-[62vw] max-h-[25rem] nav:absolute nav:inset-y-0 nav:right-0 nav:h-auto nav:max-h-none nav:w-[66%]">
+          <Img
+            base={plate.base}
+            variant={plateVariant}
+            sizes="(min-width: 72rem) 66vw, (max-width: 40rem) 92vw, 100vw"
+            alt={plate.alt}
+            className="hero-fade h-full w-full object-cover"
+            priority
+          />
+          <span aria-hidden className="hero-top" />
+          <span aria-hidden className="hero-foot nav:hidden" />
         </div>
       ) : null}
       <div className="wrap relative">
-        <div className={plate ? "pb-10 pt-5 sm:pt-7 nav:flex nav:min-h-[31rem] nav:w-[51%] nav:flex-col nav:justify-center nav:py-16" : "max-w-3xl pb-12 pt-7 nav:py-20"}>
-          <nav aria-label="Breadcrumb" className="text-sm text-fog">
+        <div
+          className={`hero-in pb-10 nav:flex nav:max-w-[38rem] nav:flex-col nav:justify-end nav:pb-16 nav:pt-[calc(var(--header-h)+3.5rem)] ${
+            plate ? "-mt-14 sm:-mt-20 nav:mt-0 nav:min-h-[36rem]" : "pt-[calc(var(--header-h)+1.75rem)] nav:min-h-[26rem]"
+          }`}
+        >
+          <nav {...step(0)} aria-label="Breadcrumb" className="text-sm text-mist">
             <ol className="flex flex-wrap items-center gap-x-2">
               <li>
                 <Link prefetch={false} href="/" className="inline-flex min-h-10 items-center underline-offset-4 hover:text-white hover:underline">Home</Link>
               </li>
               <li aria-hidden>/</li>
-              <li aria-current="page" className="text-mist">{crumb}</li>
+              <li aria-current="page" className="font-semibold text-white">{crumb}</li>
             </ol>
           </nav>
-          <h1 className="t-hero mt-2 text-white nav:text-[3.5rem]">{title}</h1>
-          <p className="t-lede mt-5 max-w-[32rem] text-mist">{lede}</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+          <span {...step(1)} aria-hidden className="kicker mt-3" />
+          <h1 {...step(2)} className="t-hero mt-5 text-white nav:text-[clamp(2.75rem,3.9vw,3.75rem)]">{title}</h1>
+          <p {...step(3)} className="t-lede mt-5 max-w-[32rem] text-mist">{lede}</p>
+          <div {...step(4)} className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
             {direct ? null : <QuoteButton className="sm:ml-2" />}
             <CallButton />
             {direct ? <TextButton /> : null}

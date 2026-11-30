@@ -13,7 +13,7 @@ export const metadata = pageMeta({ title: p.metaTitle, description: p.metaDescri
 export default function Gallery() {
   return (
     <>
-      <PageHero title={p.title} lede={p.lede} crumb={p.crumb} />
+      <PageHero title={p.title} lede={p.lede} plate={p.plate} crumb={p.crumb} />
       <section className="band-ink pb-16 sm:pb-24">
         <h2 className="sr-only">{p.listLabel}</h2>
         <ul className="wrap masonry">

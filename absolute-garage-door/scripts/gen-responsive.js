@@ -24,8 +24,11 @@ const TILE = [400, 640, 900, 1280];            // gallery, natural aspect
 
 const JOBS = [
   // ── the home hero: the lead photograph, and the phone LCP ────────────────
-  // (2x super-resolved master, see scripts/upscale-photo.py)
-  P('shop-carriage-doors-2x', 'h', 4 / 3, [640, 960, 1280, 1600, 2010], 66, [0.5, 0.5]),
+  // The supplied image, logo removed (scripts/remove-hero-logo.py) and enlarged 2x
+  // (scripts/upscale-photo.py). It runs edge to edge, so the rungs go wide.
+  P('hero-woodgrain-door', 'h', 16 / 9, [640, 960, 1280, 1600, 1920, 2560], 60, [0.5, 0.5]),
+  // phones show it in a 5:4 box: its own crop, so no pixel is downloaded and then cut off
+  P('hero-woodgrain-door', 'hp', 5 / 4, [640, 800, 960], 52, [0.56, 0.5]),
 
   // ── portrait plates (3:4) ─────────────────────────────────────────────────
   P('woodgrain-door-steel-building', 'p', 3 / 4, PLATE, 76, [0.5, 0.5]),
@@ -36,7 +39,7 @@ const JOBS = [
   P('commercial-white-door-snow', 'c43', 4 / 3, C43X, 72),
   P('garage-interior-door-and-opener', 'c43', 4 / 3, C43X, 72),
   P('door-off-track', 'c43', 4 / 3, C43X, 70),
-  P('spring-after', 'c43', 4 / 3, C43, 72, [0.45, 0.62]),
+  P('spring-after', 'c43', 4 / 3, C43, 62, [0.45, 0.62]),
   P('weather-seal-corner', 'c43', 4 / 3, C43X, 66, [0.5, 0.36]),
   P('shop-carriage-doors-2x', 'c43', 4 / 3, C43, 76),
   P('pole-barn-three-doors-2x', 'c43', 4 / 3, C43X, 76),

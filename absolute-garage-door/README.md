@@ -32,6 +32,7 @@ Next.js 16 (static export) · React 19 · Tailwind v4 · no runtime dependencies
 | Favicons and share card | `scripts/make-brand-assets.py` |
 | Display font (Mona Sans, cut to one width and weights 600 to 800, 35KB) | `scripts/make-display-font.py` → `src/fonts` |
 | 2x enlargement of a small photo (same frame, more pixels) | `scripts/upscale-photo.py` |
+| Home hero image as supplied, and the script that took the logo off it | `masters/supplied`, `scripts/remove-hero-logo.py` |
 
 ## Before launch: confirm with Alex
 
@@ -50,6 +51,7 @@ Each of these is marked `⟨verify⟩` in `src/lib/site.ts`.
 11. **"American-made options."** His site says "quality, American made products". Garaga is made in Canada, so the site only claims that American-made options are available.
 12. **Rolling steel certification.** Stated as on his site. No certifying body is named.
 13. **Opener features.** Phone access is stated for compatible LiftMaster models with the myQ app. Confirm the three model levels (Standard, Premium, Premium Plus).
+14. **Home hero image.** Supplied by the agency on 2026-11-30, not taken from his gallery. It is not captioned or described as his work and appears nowhere else. If it is a real job of his, it can be captioned as one.
 
 ## Photos to request (originals)
 
@@ -57,7 +59,7 @@ These masters are Facebook-size. Three of them (navy shop, red pole barn, walnut
 
 | Photo | Have | Used at |
 |---|---|---|
-| Navy shop, two carriage doors | 1170 px | home hero, residential, gallery |
+| Navy shop, two carriage doors | 1170 px | residential, gallery |
 | Red pole barn, three doors | 1170 px | recent work, commercial, gallery |
 | Walnut door with glass, brick | 1170 px | recent work, residential, gallery |
 | Almond double door · grey shop door · four-window commercial door | 1170 px | gallery |
@@ -115,14 +117,14 @@ node scripts/gate/contrast.js /tmp/cx && python3 scripts/gate/contrast.py /tmp/c
 node scripts/gate/plain.js           # words, sentences, reading grade, phone screens
 ```
 
-Last run, 2026-11-29:
+Last run, 2026-11-30:
 
 - Zero overflow on 11 routes at 7 widths (320 to 1440). Nav present at every width, menu closed and open.
-- 575 text styles measured on the glyph pixels, lowest 5.83:1.
-- Home: 524 words, reading grade 8.7, 8.0 phone screens.
+- 589 text styles measured on the glyph pixels, lowest 5.83:1. That includes the headlines and navigation that now sit over photographs.
+- Home: 519 words, reading grade 8.7, 7.9 phone screens.
 - Reading grade is over the 9.0 standard on three pages: about 10.8, gallery 9.2, openers 9.2. That is the professional wording the client asked for, much of it supplied word for word, so it is left as written.
 - Form: written errors, a text and an email link that carry what was typed, and a note that nothing was sent from the page.
-- LCP on a throttled phone (slow 4G, 4x CPU, DPR 3, gzip): home 1.2s, worst route 2.3s (about). CLS 0 on every route.
+- LCP on a throttled phone (slow 4G, 4x CPU, DPR 3, gzip): home 1.6s, worst route 2.3s (about). CLS 0 on every route.
 
 Measured in headless Chromium. Not on a physical iPhone and not in Safari.
 
@@ -135,7 +137,8 @@ Measured in headless Chromium. Not on a physical iPhone and not in Safari.
 - **Type:** Mona Sans (wide cut) and Hanken Grotesk.
 - **Second pass (same day):** one large lead photograph behind the lean instead of three plates, a written trust statement instead of a strip, four photo tiles in a 7/5 then 5/7 rhythm, a why-choose split carried by named customers, a seven-frame work block, review cards, FAQs and Service schema on every service page, an email field on the form. On a phone the finder's answer stays shut until a choice is tapped.
 - **Voice (third pass, 2026-11-29):** rewritten to the client's brief. Professional and direct, the company speaks as "Absolute Garage Door" and "we", headings and buttons in title case. The owner is named on the About page only. Reviews are untouched. One set of calls to action: Request a Free Estimate, Call Today, Schedule Service, Contact Us, Text Us, View Completed Projects.
-- **Media spend:** 0 credits. Every image is the company's own photograph or the supplied logo.
+- **Heroes (fourth pass, 2026-11-30):** the photograph now runs up under the header on every page, and the header is clear until the page moves, so the logo sits on the picture. Home is one image edge to edge with a ground poured in from the left and four facts in a bar along its foot. Inner pages put their own photograph on the right, dissolving into ink toward the words, which sit low under a short green bar on the wordmark's lean. Phones get the picture first, dissolving into the headline.
+- **Media spend:** 0 credits. Every image is the company's own photograph or the supplied logo, except the home hero, which the agency supplied. Its composited logo was removed and it was enlarged 2x.
 
 ### Ledger row (paste into the kit's `DIVERGENCE_LEDGER.md`)
 
