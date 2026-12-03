@@ -13,7 +13,7 @@ export const metadata = pageMeta({ title: p.metaTitle, description: p.metaDescri
 export default function Residential() {
   return (
     <>
-      <PageHero title={p.title} lede={p.lede} plate={p.plate} crumb={p.crumb} />
+      <PageHero title={p.title} lede={p.lede} eyebrow={p.eyebrow} plate={p.plate} crumb={p.crumb} />
 
       <section className="band-white sect">
         <div className="wrap">

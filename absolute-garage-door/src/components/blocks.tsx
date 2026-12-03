@@ -4,7 +4,7 @@ import type { Photo, Quote, Qa } from "@/lib/site";
 import { Img } from "./ui/Img";
 import { Nut } from "./ui/Nut";
 import { SectionHead } from "./ui/Heading";
-import { QuoteButton, CallButton, TextButton } from "./ui/Cta";
+import { QuoteButton, CallButton, TextButton, EmailButton } from "./ui/Cta";
 
 /* The parts the inner pages are made from. Each service page puts them in
    its own order around its own facts and photographs, so no two pages are
@@ -15,37 +15,47 @@ const rise = (ms = 0) => ({ "data-rise": "", style: { "--d": `${ms}ms` } as Reac
 /* THE PAGE HERO. The page's own photograph fills the right of the band
    and dissolves into ink toward the words, with the header on top of it.
    The words sit low, the way a caption sits under a picture: where you
-   are, a short green bar on the wordmark's lean, the headline, one
-   paragraph and the two ways to get in touch.
+   are, a short green bar on the wordmark's lean, what the page is about,
+   the headline, one paragraph and the two ways to get in touch.
 
-   On a phone the photograph comes first and dissolves downward, and the
-   words start on the dissolve. */
+   About swaps the plate for a framed photograph of the owner and his
+   family, shown whole. On a phone a plate comes first and dissolves
+   downward, and the words start on the dissolve. */
 const step = (i: number) => ({ style: { "--i": i } as React.CSSProperties });
 
 export function PageHero({
   title,
   lede,
+  eyebrow,
   plate,
   plateVariant = "c43",
+  portrait,
   crumb,
+  cta,
   direct = false,
 }: {
   title: string;
   lede: string;
+  /** what the page is about, in the words people search for */
+  eyebrow?: string;
   plate?: Photo;
   plateVariant?: "c43" | "w";
+  /** a framed photograph shown whole, instead of a plate */
+  portrait?: { photo: Photo; caption: string };
   crumb: string;
-  /** on the contact page the form is right below, so the hero offers the phone instead */
+  /** the page's own wording of the primary action */
+  cta?: { label: string; href: string };
+  /** on the contact page the form is right below, so the hero offers call, text and email instead */
   direct?: boolean;
 }) {
   return (
     <section className="hero on-photo">
       {plate ? (
-        <div className="hero-photo relative h-[62vw] max-h-[25rem] nav:absolute nav:inset-y-0 nav:right-0 nav:h-auto nav:max-h-none nav:w-[66%]">
+        <div className="hero-photo relative h-[62vw] max-h-[25rem] nav:absolute nav:inset-y-0 nav:right-0 nav:h-auto nav:max-h-none nav:w-[64%]">
           <Img
             base={plate.base}
             variant={plateVariant}
-            sizes="(min-width: 72rem) 66vw, (max-width: 40rem) 92vw, 100vw"
+            sizes="(min-width: 72rem) 64vw, (max-width: 40rem) 92vw, 100vw"
             alt={plate.alt}
             className="hero-fade h-full w-full object-cover"
             priority
@@ -54,11 +64,11 @@ export function PageHero({
           <span aria-hidden className="hero-foot nav:hidden" />
         </div>
       ) : null}
-      <div className="wrap relative">
+      <div className={`wrap relative ${portrait ? "nav:grid nav:grid-cols-12 nav:items-end nav:gap-x-14" : ""}`}>
         <div
-          className={`hero-in pb-10 nav:flex nav:max-w-[38rem] nav:flex-col nav:justify-end nav:pb-16 nav:pt-[calc(var(--header-h)+3.5rem)] ${
-            plate ? "-mt-14 sm:-mt-20 nav:mt-0 nav:min-h-[36rem]" : "pt-[calc(var(--header-h)+1.75rem)] nav:min-h-[26rem]"
-          }`}
+          className={`hero-in pb-10 nav:flex nav:flex-col nav:justify-end nav:pb-16 nav:pt-[calc(var(--header-h)+3rem)] ${
+            plate ? "-mt-14 sm:-mt-20 nav:mt-0 nav:min-h-[35rem] nav:max-w-[40rem]" : "pt-[calc(var(--header-h)+1.75rem)]"
+          } ${portrait ? "nav:col-span-7 nav:min-h-[35rem]" : ""} ${!plate && !portrait ? "nav:min-h-[24rem] nav:max-w-[44rem]" : ""}`}
         >
           <nav {...step(0)} aria-label="Breadcrumb" className="text-sm text-mist">
             <ol className="flex flex-wrap items-center gap-x-2">
@@ -70,14 +80,32 @@ export function PageHero({
             </ol>
           </nav>
           <span {...step(1)} aria-hidden className="kicker mt-3" />
-          <h1 {...step(2)} className="t-hero mt-5 text-white nav:text-[clamp(2.75rem,3.9vw,3.75rem)]">{title}</h1>
-          <p {...step(3)} className="t-lede mt-5 max-w-[32rem] text-mist">{lede}</p>
+          {eyebrow ? <p {...step(1)} className="t-label mt-4 text-mist">{eyebrow}</p> : null}
+          <h1 {...step(2)} className={`t-hero text-white nav:text-[clamp(2.5rem,3.5vw,3.25rem)] ${eyebrow ? "mt-3" : "mt-5"}`}>{title}</h1>
+          <p {...step(3)} className="t-lede mt-5 max-w-[34rem] text-mist">{lede}</p>
           <div {...step(4)} className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-            {direct ? null : <QuoteButton className="sm:ml-2" />}
+            {direct ? null : <QuoteButton label={cta?.label} href={cta?.href} className="sm:ml-2" />}
             <CallButton />
             {direct ? <TextButton /> : null}
+            {direct ? <EmailButton /> : null}
           </div>
         </div>
+        {portrait ? (
+          <figure {...step(3)} className="hero-in pb-10 nav:col-span-5 nav:pb-16">
+            <div className="relative mx-auto max-w-[26rem] nav:mx-0 nav:ml-auto">
+              <span aria-hidden className="absolute -left-3 -top-3 h-16 w-16 border-l-4 border-t-4 border-green" />
+              <Img
+                base={portrait.photo.base}
+                variant="sq"
+                sizes="(min-width: 40rem) 416px, 50vw"
+                alt={portrait.photo.alt}
+                className="relative aspect-square w-full object-cover"
+                priority
+              />
+            </div>
+            <figcaption className="mx-auto mt-3 max-w-[26rem] text-[0.9375rem] text-mist nav:mx-0 nav:ml-auto">{portrait.caption}</figcaption>
+          </figure>
+        ) : null}
       </div>
     </section>
   );
@@ -124,7 +152,7 @@ export function Steps({ heading, items, id }: { heading: string; items: readonly
       <ol className="mt-8 grid gap-x-10 gap-y-7 sm:grid-cols-3">
         {items.map((it, i) => (
           <li key={it.title} className="flex gap-5 sm:block">
-            <span className="font-display text-[2.75rem] font-[760] leading-none tracking-[-0.03em] text-[color:var(--nut)] sm:text-[3.5rem]">{i + 1}</span>
+            <span className="font-display text-[2.25rem] font-extrabold leading-none tracking-[-0.03em] text-[color:var(--nut)] sm:text-[2.75rem]">{String(i + 1).padStart(2, "0")}</span>
             <div className="sm:mt-4 sm:border-t sm:border-[color:var(--rule)] sm:pt-4">
               <h3 className="t-h3 text-[color:var(--head)]">{it.title}</h3>
               <p className="mt-1.5 leading-relaxed">{it.text}</p>

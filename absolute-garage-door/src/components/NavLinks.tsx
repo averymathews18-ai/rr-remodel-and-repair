@@ -10,7 +10,7 @@ import { Nut } from "./ui/Nut";
 export function NavLinks({ variant }: { variant: "bar" | "list" }) {
   const pathname = usePathname() || "/";
   return (
-    <ul className={variant === "bar" ? "flex items-center gap-x-5 xl:gap-x-7" : "flex flex-col"}>
+    <ul className={variant === "bar" ? "flex items-center gap-x-5 min-[90rem]:gap-x-7" : "flex flex-col"}>
       {site.nav.map((item) => {
         const active = pathname === item.href || pathname.startsWith(item.href);
         return (

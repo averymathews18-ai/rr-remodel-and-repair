@@ -15,15 +15,16 @@ export const metadata = pageMeta({ title: p.metaTitle, description: p.metaDescri
 export default function Repair() {
   return (
     <>
-      <PageHero title={p.title} lede={p.lede} plate={p.plate} crumb={p.crumb} />
+      <PageHero title={p.title} lede={p.lede} eyebrow={p.eyebrow} plate={p.plate} crumb={p.crumb} cta={site.cta.service} />
       <Finder page="repair" />
 
       <section className="band-ink sect">
         <div className="wrap grid gap-y-14">
           <BeforeAfter id="rep-pair" heading={p.pair.heading} body={p.pair.body} before={p.pair.before} after={p.pair.after} />
-          <div data-rise className="border-l-4 border-green pl-5 sm:pl-7">
-            <h3 className="t-h3 text-white sm:text-2xl">{p.safety.heading}</h3>
-            <p className="t-lede measure mt-3">{p.safety.body}</p>
+          <div data-rise role="note" className="border-2 border-green/70 p-6 sm:p-8">
+            <p className="t-label text-green">{p.safety.label}</p>
+            <h3 className="mt-3 font-display text-xl font-extrabold leading-snug tracking-[-0.02em] text-white sm:text-2xl">{p.safety.heading}</h3>
+            <p className="t-lede mt-3 max-w-3xl">{p.safety.body}</p>
           </div>
         </div>
       </section>
@@ -46,7 +47,7 @@ export default function Repair() {
       </section>
 
       <Related exclude="repair" />
-      <ClosingBand headline={p.closing.headline} body={p.closing.body} />
+      <ClosingBand headline={p.closing.headline} body={p.closing.body} primary={site.cta.service} text />
       <CrumbData name={p.crumb} path="/repair/" />
       <ServiceData name={p.serviceName} description={p.metaDescription} path="/repair/" />
       <FaqData items={p.faq} />

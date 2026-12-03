@@ -5,13 +5,13 @@ import { GoLink } from "../ui/Cta";
 
 /* THE WORK, large. Seven completed projects in one composed block: a tall lead,
    a wide one beside it, and five more under them. On a phone the wide frame
-   leads and four smaller frames follow. Every frame names what it is. */
+   leads and two smaller frames follow. Every frame names what it is. */
 const cell = [
   "order-2 aspect-[4/3] sm:aspect-square nav:order-none nav:col-span-4 nav:row-span-2 nav:aspect-auto",
   "order-1 col-span-2 aspect-[16/10] nav:order-none nav:col-span-8 nav:aspect-auto",
   "order-3 aspect-[4/3] sm:aspect-square nav:order-none nav:col-span-4 nav:aspect-auto",
-  "order-4 aspect-[4/3] sm:aspect-square nav:order-none nav:col-span-4 nav:aspect-auto",
-  "order-5 aspect-[4/3] sm:aspect-square nav:order-none nav:col-span-4 nav:aspect-auto",
+  "order-4 max-sm:hidden sm:aspect-square nav:order-none nav:col-span-4 nav:aspect-auto",
+  "order-5 max-sm:hidden sm:aspect-square nav:order-none nav:col-span-4 nav:aspect-auto",
   "order-6 hidden nav:order-none nav:col-span-4 nav:block",
   "order-7 hidden nav:order-none nav:col-span-4 nav:block",
 ];

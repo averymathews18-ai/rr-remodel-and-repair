@@ -43,9 +43,9 @@ export function Header() {
             <Img
               base="logo-horizontal"
               variant="l"
-              sizes="(min-width: 72rem) 246px, 152px"
+              sizes="(min-width: 72rem) 221px, 152px"
               alt={site.name}
-              className="logo h-12 w-auto nav:h-[64px] xl:h-[78px]"
+              className="logo h-12 w-auto nav:h-[60px] xl:h-[70px]"
               eager
             />
           </Link>
@@ -54,16 +54,17 @@ export function Header() {
             <NavLinks variant="bar" />
           </nav>
 
-          <div className="flex items-center gap-1 nav:gap-6">
+          <div className="flex items-center gap-1 nav:gap-5">
             <a
               href={site.phoneHref}
-              className="hidden items-center gap-2.5 whitespace-nowrap text-[1.0625rem] font-bold text-white transition-colors duration-150 hover:text-green nav:inline-flex nav:min-h-11"
+              className="hidden items-center gap-2 whitespace-nowrap text-base font-bold text-white transition-colors duration-150 hover:text-green nav:inline-flex nav:min-h-11"
             >
               <Phone aria-hidden size={17} strokeWidth={2.6} className="text-green" />
               {site.phoneDisplay}
             </a>
-            <QuoteButton label={site.cta.quoteShort} className="hidden whitespace-nowrap nav:inline-flex nav:min-h-[2.875rem] nav:px-6 nav:text-[0.9375rem] xl:hidden" />
-            <QuoteButton className="hidden whitespace-nowrap xl:inline-flex xl:min-h-[2.875rem] xl:px-6 xl:text-[0.9375rem]" />
+            {/* the full label needs 1360px beside six links and the phone number; below that it shortens */}
+            <QuoteButton label={site.cta.quoteShort} className="hidden whitespace-nowrap nav:inline-flex nav:min-h-[2.875rem] nav:px-5 nav:text-[0.8125rem] min-[85rem]:hidden" />
+            <QuoteButton className="hidden whitespace-nowrap min-[85rem]:inline-flex min-[85rem]:min-h-[2.875rem] min-[85rem]:px-5 min-[85rem]:text-[0.8125rem]" />
             <a
               href={site.phoneHref}
               aria-label={`Call ${site.phoneDisplay}`}

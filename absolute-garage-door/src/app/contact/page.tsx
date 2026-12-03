@@ -46,7 +46,7 @@ export default function Contact() {
               <li className={`${row} items-start font-normal`}>
                 <MapPin aria-hidden size={20} className="mt-1 shrink-0 text-green-ink" />
                 <span>
-                  <span className="font-semibold">{site.town}</span>
+                  <span className="font-semibold">{p.location}</span>
                   <br />
                   <span className="text-slate">{p.areaNote}</span>
                 </span>

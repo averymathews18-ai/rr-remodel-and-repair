@@ -3,11 +3,10 @@ import { Img } from "../ui/Img";
 import { SectionHead } from "../ui/Heading";
 import { GoLink } from "../ui/Cta";
 
-/* WHY CHOOSE. A split: one tall photograph of his work with the knight
-   seated on its corner, and four reasons. A phone gets the reasons alone:
-   it has just scrolled four photographs and five more follow. Three of the four are carried by
-   a named customer's own words, so none of it is a claim any door company
-   could print. */
+/* THE APPROACH. A split: one tall photograph of a completed door with the
+   knight seated on its corner, the four principles set as a ruled list,
+   and one customer's review quoted in full. A phone gets the words alone:
+   it has just scrolled four photographs and more follow. */
 export function Why() {
   const { why } = site;
   return (
@@ -32,22 +31,25 @@ export function Why() {
 
         <div className="nav:col-span-7">
           <SectionHead id="why-h" title={why.headline} lede={why.lede} />
-          <ol className="mt-8 grid gap-x-10 border-t border-steel sm:grid-cols-2 nav:mt-10">
+          <ol className="mt-7 grid gap-x-10 border-t border-steel sm:grid-cols-2 nav:mt-9">
             {why.reasons.map((r, i) => (
-              <li key={r.title} data-rise style={{ "--d": `${(i % 2) * 90}ms` } as React.CSSProperties} className="border-b border-steel py-5 sm:py-6">
-                <p className="t-label hidden text-green sm:block">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="t-h3 text-white sm:mt-2.5">{r.title}</h3>
-                <p className="mt-1.5 text-mist">{r.text}</p>
-                {"quote" in r ? (
-                  <figure className="mt-3">
-                    <blockquote className="text-[0.9375rem] leading-snug text-white">“{r.quote.text}”</blockquote>
-                    <figcaption className="mt-1.5 text-sm text-fog">{r.quote.by}</figcaption>
-                  </figure>
-                ) : null}
+              <li key={r.title} data-rise style={{ "--d": `${(i % 2) * 90}ms` } as React.CSSProperties} className="flex gap-4 border-b border-steel py-4 sm:py-5">
+                <span aria-hidden className="font-display text-sm font-extrabold tracking-[0.06em] text-green">{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3 className="t-h3 text-white">{r.title}</h3>
+                  <p className="mt-1.5 leading-relaxed text-mist">{r.text}</p>
+                </div>
               </li>
             ))}
           </ol>
-          <GoLink href={why.link.href} className="mt-7">{why.link.label}</GoLink>
+          <figure data-rise className="mt-8 border-l-4 border-green pl-5 sm:pl-7">
+            <blockquote className="text-[1.0625rem] leading-relaxed text-white sm:text-lg sm:leading-relaxed">“{why.quote.text}”</blockquote>
+            <figcaption className="mt-3 text-[0.9375rem]">
+              <span className="font-bold text-white">{why.quote.by}</span>
+              <span className="text-fog"> · {why.quote.source}</span>
+            </figcaption>
+          </figure>
+          <GoLink href={why.link.href} className="mt-6">{why.link.label}</GoLink>
         </div>
       </div>
     </section>

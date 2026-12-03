@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk } from "next/font/google";
-import localFont from "next/font/local";
+import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { INDEXABLE } from "@/lib/meta";
@@ -17,26 +16,21 @@ import { StructuredData } from "@/components/StructuredData";
    painted (859KB of images, LCP 2.9s on slow 4G). Off, a page loads only
    what it shows, and a tap still navigates client-side.
 
-   Display: Mona Sans, set wide. A calm, confident grotesk with the same
-   broad stance as the wordmark, so the headlines sit beside the logo
-   without competing with it. Mixed case, never italic: the logo stays the
-   one loud thing on the page.
-
-   Served from a local file cut to exactly what the site sets: width pinned
-   at 118, weights 600 to 800. The full variable font is 96KB; this slice
-   is 35KB. Rebuild it with scripts/make-display-font.py. */
-const display = localFont({
-  src: "../fonts/mona-wide.woff2",
-  weight: "600 800",
-  style: "normal",
+   Type: Manrope for headings and Inter for body, both from Google Fonts
+   through next/font, so they are self-hosted at build and preloaded.
+   Display headlines and buttons are set in capitals in the stylesheet; the
+   words themselves are stored in ordinary case so they read correctly to
+   screen readers and search engines. */
+const display = Manrope({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
   variable: "--font-display-face",
   display: "swap",
-  adjustFontFallback: "Arial",
 });
 
-const hanken = Hanken_Grotesk({
+const body = Inter({
   subsets: ["latin"],
-  variable: "--font-hanken",
+  variable: "--font-body",
   display: "swap",
 });
 
@@ -74,7 +68,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     /* data-scroll-behavior: the page scrolls smoothly to an anchor, but a
        route change still lands at the top at once (Next 16 needs to be told) */
-    <html lang="en" data-scroll-behavior="smooth" className={`${display.variable} ${hanken.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${display.variable} ${body.variable}`}>
       <head>
         {/* Runs before first paint: proves JS is alive, which is the only
             thing that arms the arrival motion. With no JS nothing waits. */}

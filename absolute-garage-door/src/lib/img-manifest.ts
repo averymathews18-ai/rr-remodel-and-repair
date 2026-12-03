@@ -6,6 +6,7 @@ export const IMG_RUNGS: Record<string, ImgEntry> = {
     "rungs": [
       320,
       480,
+      600,
       720,
       953
     ],
@@ -203,6 +204,16 @@ export const IMG_RUNGS: Record<string, ImgEntry> = {
     "w": 1920,
     "h": 1440
   },
+  "gate-operator-post--t": {
+    "rungs": [
+      400,
+      640,
+      900,
+      1280
+    ],
+    "w": 1280,
+    "h": 1706
+  },
   "hero-woodgrain-door--h": {
     "rungs": [
       640,
@@ -277,6 +288,16 @@ export const IMG_RUNGS: Record<string, ImgEntry> = {
     "w": 1280,
     "h": 960
   },
+  "rolling-steel-door-bollards--c43": {
+    "rungs": [
+      480,
+      768,
+      1080,
+      1440
+    ],
+    "w": 1440,
+    "h": 1080
+  },
   "rolling-steel-door-bollards--t": {
     "rungs": [
       400,
@@ -319,6 +340,18 @@ export const IMG_RUNGS: Record<string, ImgEntry> = {
     ],
     "w": 1280,
     "h": 1706
+  },
+  "rolling-steel-door-plant--c43": {
+    "rungs": [
+      480,
+      768,
+      1080,
+      1200,
+      1440,
+      1920
+    ],
+    "w": 1920,
+    "h": 1440
   },
   "rolling-steel-door-plant--t": {
     "rungs": [

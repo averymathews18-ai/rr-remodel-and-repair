@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { Img } from "../ui/Img";
-import { Nut } from "../ui/Nut";
+import { ArrowRight } from "lucide-react";
 import { SectionHead } from "../ui/Heading";
 
 /* Four kinds of work as four photographs, not four matching cards. The
@@ -32,13 +32,17 @@ export function Services() {
                 <div className="zoom absolute inset-0">
                   <Img base={s.photo.base} variant="c43" sizes={sizes[i]} alt={s.photo.alt} className="h-full w-full object-cover" />
                 </div>
-                <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-transparent" />
+                <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-3 sm:p-6 nav:p-8">
                   <div>
-                    <h3 className="t-h3 text-white max-sm:text-[clamp(0.9375rem,4.7vw,1.25rem)] nav:text-[1.625rem]">{s.title}</h3>
+                    <h3 className="t-h3 text-white max-sm:text-[clamp(0.9375rem,4.6vw,1.1875rem)] nav:text-[1.5rem]">{s.title}</h3>
                     <p className="mt-2 hidden max-w-md leading-snug text-mist sm:block">{s.line}</p>
+                    <span className="mt-2 inline-flex items-center gap-2 font-display text-[0.75rem] font-extrabold uppercase tracking-[0.06em] text-white sm:mt-4 sm:text-[0.8125rem]">
+                      <span className="sm:hidden">Explore</span>
+                      <span className="hidden sm:inline">{s.go}</span>
+                      <ArrowRight aria-hidden size={16} strokeWidth={2.8} className="text-green transition-transform duration-200 group-hover:translate-x-1" />
+                    </span>
                   </div>
-                  <Nut go className="mb-1 shrink-0 text-xl max-sm:hidden nav:text-2xl" />
                 </div>
               </Link>
             </li>

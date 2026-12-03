@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Phone, MessageSquareText } from "lucide-react";
+import { Phone, MessageSquareText, Mail } from "lucide-react";
 import { site, sms } from "@/lib/site";
 import { Nut } from "./Nut";
 
@@ -41,6 +41,15 @@ export function TextPrimary({ body, label = site.cta.text }: { body: string; lab
     <a href={sms(body)} className="btn-quote">
       {label}
       <Nut go />
+    </a>
+  );
+}
+
+export function EmailButton({ className = "" }: { className?: string }) {
+  return (
+    <a href={`mailto:${site.email}`} className={`btn-line ${className}`}>
+      <Mail aria-hidden size={18} strokeWidth={2.4} />
+      {site.cta.email}
     </a>
   );
 }

@@ -51,6 +51,8 @@ const JOBS = [
   P('shop-two-dark-doors', 'c43', 4 / 3, C43X, 60),
   P('gate-operator', 'c43', 4 / 3, C43X, 64, [0.5, 0.5]),
   P('gate-operator-post', 'c43', 4 / 3, C43X, 60, [0.5, 0.5]),
+  P('rolling-steel-door-bollards', 'c43', 4 / 3, C43, 72, [0.5, 0.55]),
+  P('rolling-steel-door-plant', 'c43', 4 / 3, C43X, 70, [0.5, 0.5]),
   P('tall-industrial-door', 'c43', 4 / 3, C43X, 74, [0.5, 0.62]),
 
   // ── before / after strips (10:3) ─────────────────────────────────────────
@@ -61,7 +63,7 @@ const JOBS = [
   P('view-out-open-shop-door', 'w', 16 / 9, [768, 1280, 1920, 2500], 70),
 
   // ── owner ────────────────────────────────────────────────────────────────
-  P('alex-grondin-family', 'sq', 1, [320, 480, 720, 953], 60, [0.5, 0.45]),
+  P('alex-grondin-family', 'sq', 1, [320, 480, 600, 720, 953], 54, [0.5, 0.45]),
 
   // ── gallery tiles, natural aspect ────────────────────────────────────────
   ...[
@@ -71,7 +73,7 @@ const JOBS = [
     'shop-wide-white-door', 'shop-grey-door', 'commercial-white-door-snow',
     'commercial-door-four-windows', 'commercial-dock-door', 'tall-industrial-door',
     'rolling-steel-door-brick', 'rolling-steel-door-bollards', 'rolling-steel-door-plant',
-    'rolling-shutter', 'gate-operator', 'door-off-track', 'garage-interior-door-and-opener',
+    'rolling-shutter', 'gate-operator', 'gate-operator-post', 'door-off-track', 'garage-interior-door-and-opener',
   ].map(n => P(n, 't', null, TILE, 78)),
 
   // ── brand (alpha) ────────────────────────────────────────────────────────
