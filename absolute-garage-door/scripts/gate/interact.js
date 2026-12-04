@@ -1,7 +1,7 @@
 // Every interaction on the site, exercised in a real browser. Reports what it did and what it saw.
 const { chromium } = require('playwright');
 const BASE = process.argv[2] || 'http://127.0.0.1:4310';
-const ROUTES = ['/', '/residential/', '/commercial/', '/repair/', '/openers/', '/gallery/', '/about/', '/contact/', '/privacy/', '/terms/', '/accessibility/'];
+const ROUTES = ['/', '/residential/', '/commercial/', '/repair/', '/openers/', '/gallery/', '/about/', '/service-area/', '/contact/', '/privacy/', '/terms/', '/accessibility/'];
 const out = []; let fails = 0;
 const ok = (name, cond, detail = '') => { if (!cond) fails++; out.push(`${cond ? 'ok  ' : 'FAIL'} ${name}${detail ? '  ' + detail : ''}`); };
 (async () => {

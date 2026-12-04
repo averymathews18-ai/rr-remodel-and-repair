@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Phone, MessageSquareText, Mail, MapPin } from "lucide-react";
 import { site, sms } from "@/lib/site";
 import { pageMeta } from "@/lib/meta";
@@ -49,6 +50,8 @@ export default function Contact() {
                   <span className="font-semibold">{p.location}</span>
                   <br />
                   <span className="text-slate">{p.areaNote}</span>
+                  <br />
+                  <Link prefetch={false} href={p.areaLink.href} className="mt-1 inline-flex min-h-10 items-center font-semibold text-ink underline underline-offset-4 hover:text-green-ink">{p.areaLink.label}</Link>
                 </span>
               </li>
             </ul>

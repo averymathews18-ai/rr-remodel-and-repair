@@ -6,7 +6,7 @@
    and never edited to pass. */
 const { chromium } = require('playwright');
 const BASE = process.argv[2] || 'http://127.0.0.1:4310';
-const ROUTES = ['/', '/residential/', '/commercial/', '/repair/', '/openers/', '/gallery/', '/about/', '/contact/'];
+const ROUTES = ['/', '/residential/', '/commercial/', '/repair/', '/openers/', '/gallery/', '/about/', '/service-area/', '/contact/'];
 const syl = (w) => { w = w.toLowerCase().replace(/[^a-z]/g, ''); if (!w) return 0; if (w.length <= 3) return 1; w = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, ''); const m = w.match(/[aeiouy]{1,2}/g); return m ? m.length : 1; };
 (async () => {
   const b = await chromium.launch(); let bad = 0;

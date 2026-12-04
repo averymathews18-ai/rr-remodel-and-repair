@@ -751,6 +751,7 @@ export const site = {
     directHeading: "Contact Us Directly",
     location: "Baxter, Minnesota",
     areaNote: "Serving the Brainerd Lakes Area and surrounding communities. Contact us to confirm service at your address.",
+    areaLink: { label: "View Our Service Area", href: "/service-area/" },
     /* How the form delivers. The site is a static export on Vercel, so
        there is no server to post to.
          "compose"   writes the request into the visitor's own text or email
@@ -792,6 +793,60 @@ export const site = {
         { title: "Follow-Up", text: "We contact you to review the details and answer your questions." },
         { title: "Free Estimate", text: "You receive a clear estimate before any work begins." },
       ],
+    },
+  },
+
+  /* SERVICE AREA. One page for the whole area, on purpose: no per-town
+     pages. Their site says "the Brainerd Lakes Area and surrounding
+     communities" and names no towns; Baxter is where the company is, and
+     one gallery photograph is labelled Baxter.
+     The list below is the communities that make up the Brainerd Lakes
+     Area. It is shown as the region the company says it serves, and the
+     page says service is confirmed for each address.
+     ⟨verify⟩ the list with the owner. Add or remove a town here and
+     nowhere else. None of these is in the structured data until he has. */
+  serviceArea: {
+    crumb: "Service Area",
+    eyebrow: "Garage Door Service Area",
+    title: "Serving Baxter and the Brainerd Lakes Area.",
+    metaTitle: "Garage Door Service Area | Baxter & Brainerd Lakes, MN",
+    metaDescription:
+      "Absolute Garage Door LLC is based in Baxter, Minnesota, and provides garage door installation, repair, and maintenance throughout the Brainerd Lakes Area.",
+    lede: "Absolute Garage Door is based in Baxter, Minnesota, and works with homeowners and businesses throughout the Brainerd Lakes Area and surrounding communities.",
+    plate: { base: "shop-wide-white-door", alt: "A wide white overhead door on a white steel shop building" },
+    base: {
+      heading: "Based in Baxter, Minnesota",
+      body: [
+        "Absolute Garage Door is locally owned and operated. Working from Baxter keeps the company close to the homes and businesses it serves across the Brainerd Lakes Area.",
+        "Residential and commercial customers receive the same direct, attentive service wherever they are in the area. Estimates are free, and the company is fully insured.",
+      ],
+      photo: {
+        base: "garage-two-white-doors-tall",
+        alt: "Two new white raised-panel garage doors on a grey garage in Baxter",
+        caption: "Residential garage door installation in Baxter.",
+      },
+    },
+    towns: {
+      heading: "Communities in Our Service Area",
+      lede: "The Brainerd Lakes Area includes the communities below. Service is confirmed for each address when you contact us.",
+      home: "Baxter",
+      homeLabel: "Based here",
+      list: ["Baxter", "Brainerd", "Nisswa", "Pequot Lakes", "Breezy Point", "Crosslake", "Merrifield", "Lake Shore", "East Gull Lake", "Pillager", "Crosby", "Deerwood"],
+      note: "Don't see your community? We also work in surrounding communities. Contact us to confirm service at your address.",
+    },
+    services: {
+      heading: "Services Available Throughout the Area",
+      lede: "Installation, repair, and maintenance for residential and commercial customers across our service area.",
+    },
+    faqHeading: "Service Area Questions",
+    faq: [
+      { q: "What areas does Absolute Garage Door serve?", a: "We are based in Baxter, Minnesota, and serve the Brainerd Lakes Area and surrounding communities." },
+      { q: "My community is not listed. Can you still help?", a: "Possibly. Contact us with your address and we will confirm whether we serve your location." },
+      { q: "Do you work with both homes and businesses across the area?", a: "Yes. Residential garage doors, commercial overhead doors, rolling steel doors, and gate operators are all part of our work in the Brainerd Lakes Area." },
+    ],
+    closing: {
+      headline: "Not Sure If We Serve Your Area?",
+      body: "Call or send us your address. We'll confirm service and discuss your free estimate.",
     },
   },
 

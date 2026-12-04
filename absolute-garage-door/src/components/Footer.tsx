@@ -5,6 +5,7 @@ import { Img } from "./ui/Img";
 const company = [
   { label: "About", href: "/about/" },
   { label: "Our Work", href: "/gallery/" },
+  { label: "Service Area", href: "/service-area/" },
   { label: "Contact", href: "/contact/" },
 ];
 const legal = [

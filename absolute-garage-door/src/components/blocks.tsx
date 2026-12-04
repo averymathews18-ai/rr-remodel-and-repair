@@ -212,6 +212,7 @@ export function Split({
             className={`${variant === "p" ? "aspect-[4/5]" : "aspect-[4/3]"} w-full object-cover`}
           />
         </div>
+        {photo.caption ? <figcaption className="mt-3 text-[0.9375rem] text-[color:var(--soft)]">{photo.caption}</figcaption> : null}
       </figure>
       <div {...rise(90)} className="nav:col-span-6">{children}</div>
     </div>

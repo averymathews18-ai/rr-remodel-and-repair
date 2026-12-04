@@ -52,6 +52,7 @@ Each of these is marked `⟨verify⟩` in `src/lib/site.ts`.
 12. **Rolling steel certification.** Stated as on his site. No certifying body is named.
 13. **Opener features.** Phone access is stated for compatible LiftMaster models with the myQ app. Confirm the three model levels (Standard, Premium, Premium Plus).
 14. **Home hero image.** Supplied by the agency on 2026-11-30, not taken from his gallery. It is not captioned or described as his work and appears nowhere else. Decided 2026-11-30: it stays uncaptioned.
+15. **Service area towns.** `/service-area/` lists twelve Brainerd Lakes Area communities (Baxter, Brainerd, Nisswa, Pequot Lakes, Breezy Point, Crosslake, Merrifield, Lake Shore, East Gull Lake, Pillager, Crosby, Deerwood). His site names only "the Brainerd Lakes Area and surrounding communities", so the list is the region's towns, not a list he gave. The page says service is confirmed for each address. He should add or remove towns in `serviceArea.towns.list` in `src/lib/site.ts`. They are not in the structured data.
 
 ## Photos to request (originals)
 
@@ -118,11 +119,11 @@ node scripts/gate/plain.js           # words, sentences, reading grade, phone sc
 node scripts/gate/interact.js        # every interaction: nav, estimate buttons, FAQs, guide, gallery filters and lightbox, phone menu and bar, console
 ```
 
-Last run, 2026-12-03:
+Last run, 2026-12-04:
 
-- Zero overflow on 11 routes at 8 widths (320, 375, 390, 414, 768, 1024, 1280, 1440). Nav present at every width, menu closed and open.
-- 597 text styles measured on the glyph pixels, lowest 5.44:1. That includes the headlines and navigation that sit over photographs.
-- 36 interaction checks pass, with no console or network errors on any route.
+- Zero overflow on 12 routes at 8 widths (320, 375, 390, 414, 768, 1024, 1280, 1440). Nav present at every width, menu closed and open.
+- 662 text styles measured on the glyph pixels, lowest 5.44:1. That includes the headlines and navigation that sit over photographs.
+- 37 interaction checks pass, with no console or network errors on any route.
 - Home: 534 words, reading grade 8.9, 8.0 phone screens.
 - The copy gate flags five pages. Four carry one sentence over 25 words each (home, commercial, repair, openers): those are the hero paragraphs the client supplied word for word. About reads at grade 10.8, also client wording. Commercial runs 8.9 phone screens. All left as written.
 - Form: written errors, a text and an email link that carry what was typed, and a note that nothing was sent from the page.

@@ -160,6 +160,18 @@ export const IMG_RUNGS: Record<string, ImgEntry> = {
     "w": 1280,
     "h": 854
   },
+  "garage-two-white-doors-tall--c43": {
+    "rungs": [
+      480,
+      768,
+      1080,
+      1200,
+      1440,
+      1920
+    ],
+    "w": 1920,
+    "h": 1440
+  },
   "garage-two-white-doors-tall--t": {
     "rungs": [
       400,
@@ -420,10 +432,12 @@ export const IMG_RUNGS: Record<string, ImgEntry> = {
       480,
       768,
       1080,
-      1440
+      1200,
+      1440,
+      1920
     ],
-    "w": 1440,
-    "h": 1080
+    "w": 1920,
+    "h": 1440
   },
   "shop-wide-white-door--t": {
     "rungs": [

@@ -12,7 +12,7 @@ const fs = require('fs');
 const path = require('path');
 const OUT = process.argv[2];
 const BASE = process.argv[3] || 'http://127.0.0.1:4310';
-const ROUTES = ['/', '/residential/', '/commercial/', '/repair/', '/openers/', '/gallery/', '/about/', '/contact/', '/privacy/'];
+const ROUTES = ['/', '/residential/', '/commercial/', '/repair/', '/openers/', '/gallery/', '/about/', '/service-area/', '/contact/', '/privacy/'];
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch();
