@@ -4,7 +4,7 @@ import type { Photo, Quote, Qa } from "@/lib/site";
 import { Img } from "./ui/Img";
 import { Nut } from "./ui/Nut";
 import { SectionHead } from "./ui/Heading";
-import { QuoteButton, CallButton, TextButton, EmailButton } from "./ui/Cta";
+import { QuoteButton, CallButton, TextButton, EmailButton, GoLink } from "./ui/Cta";
 
 /* The parts the inner pages are made from. Each service page puts them in
    its own order around its own facts and photographs, so no two pages are
@@ -80,8 +80,19 @@ export function PageHero({
             </ol>
           </nav>
           <span {...step(1)} aria-hidden className="kicker mt-3" />
-          {eyebrow ? <p {...step(1)} className="t-label mt-4 text-mist">{eyebrow}</p> : null}
-          <h1 {...step(2)} className={`t-hero text-white nav:text-[clamp(2.5rem,3.5vw,3.25rem)] ${eyebrow ? "mt-3" : "mt-5"}`}>{title}</h1>
+          {/* ONE <h1> holding two lines: the label, which says what the page
+              is about in the words people search for, and the headline. They
+              look exactly as they did as two elements; a search engine and a
+              screen reader now read them as the page's one heading. */}
+          <h1 className={eyebrow ? "mt-4" : "mt-5"}>
+            {eyebrow ? (
+              <span {...step(1)} className="t-label block text-mist">
+                {eyebrow}
+                <span className="sr-only">: </span>
+              </span>
+            ) : null}
+            <span {...step(2)} className={`t-hero block text-white nav:text-[clamp(2.5rem,3.5vw,3.25rem)] ${eyebrow ? "mt-3" : ""}`}>{title}</span>
+          </h1>
           <p {...step(3)} className="t-lede mt-5 max-w-[34rem] text-mist">{lede}</p>
           <div {...step(4)} className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
             {direct ? null : <QuoteButton label={cta?.label} href={cta?.href} className="sm:ml-2" />}
@@ -249,7 +260,18 @@ export function QuoteCards({ quotes }: { quotes: readonly Quote[] }) {
   );
 }
 
-export function Faq({ items, id, heading = site.faqHeading }: { items: readonly Qa[]; id: string; heading?: string }) {
+export function Faq({
+  items,
+  id,
+  heading = site.faqHeading,
+  area = true,
+}: {
+  items: readonly Qa[];
+  id: string;
+  heading?: string;
+  /** also point to the service area page; off on that page itself */
+  area?: boolean;
+}) {
   return (
     <div className="grid gap-x-14 gap-y-7 nav:grid-cols-12">
       <div {...rise()} className="nav:col-span-4">
@@ -257,6 +279,12 @@ export function Faq({ items, id, heading = site.faqHeading }: { items: readonly 
         <p className="mt-4 text-[color:var(--soft)]">
           {site.faqNote} <a className="font-semibold text-[color:var(--head)] underline underline-offset-4" href={site.phoneHref}>Call {site.phoneDisplay}</a>.
         </p>
+        {area ? (
+          <p className="mt-4 text-[color:var(--soft)]">
+            {site.areaLine}
+            <GoLink href={site.areaLink.href} className="flex w-fit">{site.areaLink.label}</GoLink>
+          </p>
+        ) : null}
       </div>
       <ul {...rise(90)} className="border-t border-[color:var(--rule)] nav:col-span-8">
         {items.map((f) => (

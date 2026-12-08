@@ -55,7 +55,9 @@ const fail = (m) => { fails.push(m); };
           if (inlineInProse(e)) return false;           // WCAG exempts links inline in a sentence
           if (vw >= 1024) return false;                 // the standard is a thumb rule: mobile widths
           const chrome = !!e.closest('header, details.menu, .fixed');   // nav and the call bar: 44
-          return b.height < (chrome ? 44 : 40) || b.width < 24;
+          // 0.01 of slack: an element still in the tail of its arrival animation (translateY 0.01px)
+          // measures 39.99999 high. That is float noise on a 40px target, not a small one.
+          return b.height < (chrome ? 44 : 40) - 0.01 || b.width < 24;
         }).slice(0, 5).map(e => (e.innerText || e.name || e.tagName).trim().slice(0, 22) + ' ' + Math.round(e.getBoundingClientRect().width) + 'x' + Math.round(e.getBoundingClientRect().height));
         const barLinks = [...document.querySelectorAll('header nav[aria-label="Main"] a')].filter(a => a.getBoundingClientRect().width > 0).length;
         const menu = document.querySelector('details.menu > summary');

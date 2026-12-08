@@ -3,6 +3,7 @@ import { site } from "@/lib/site";
 import { Img } from "../ui/Img";
 import { ArrowRight } from "lucide-react";
 import { SectionHead } from "../ui/Heading";
+import { GoLink } from "../ui/Cta";
 
 /* Four kinds of work as four photographs, not four matching cards. The
    tiles run 7 and 5, then 5 and 7, so the block has a rhythm, and each one
@@ -48,6 +49,10 @@ export function Services() {
             </li>
           ))}
         </ul>
+        <p className="mt-6 flex flex-wrap items-center gap-x-4 text-graphite sm:mt-8">
+          {site.areaLine}
+          <GoLink href={site.areaLink.href}>{site.areaLink.label}</GoLink>
+        </p>
       </div>
     </section>
   );

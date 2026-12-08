@@ -128,9 +128,19 @@ export const site = {
     { label: "Our Work", href: "/gallery/" },
     { label: "About", href: "/about/" },
   ],
+  /* The phone menu lists these after the six above. The desktop bar has no
+     room for a seventh link at 1152px, so there the slim line above the
+     header is the link to the service area instead. */
+  navMore: [{ label: "Service Area", href: "/service-area/" }],
 
-  /* the slim line above the header on desktop */
-  topline: { left: "Baxter, MN · Serving the Brainerd Lakes Area", right: ["Fully Insured", "Free Estimates"] },
+  /* the slim line above the header on desktop; the left part links to the
+     service area page */
+  topline: { left: "Baxter, MN · Serving the Brainerd Lakes Area", leftHref: "/service-area/", right: ["Fully Insured", "Free Estimates"] },
+
+  /* one sentence and one link to the service area page, used under the
+     services on Home and beside the questions on each service page */
+  areaLine: "Serving Baxter and the Brainerd Lakes Area.",
+  areaLink: { label: "View Our Service Area", href: "/service-area/" },
 
   /* ONE SET OF CALLS TO ACTION for the whole site */
   cta: {
@@ -381,7 +391,7 @@ export const site = {
     eyebrow: "Residential Garage Door Installation & Replacement",
     title: "A Garage Door That Fits Your Home. And Your Budget.",
     serviceName: "Residential garage door installation and replacement",
-    metaTitle: "Residential Garage Door Installation | Baxter, MN",
+    metaTitle: "Residential Garage Door Installation | Baxter & Brainerd, MN",
     metaDescription:
       "Residential garage door installation and replacement in Baxter, Minnesota, and the Brainerd Lakes Area. Clopay, Hörmann, and Garaga doors. Free estimates.",
     /* the client's copy; the one place outside About that names the owner */
@@ -450,7 +460,7 @@ export const site = {
     eyebrow: "Commercial Overhead & Rolling Steel Doors",
     title: "Commercial Overhead Doors Built Around Your Operation.",
     serviceName: "Commercial overhead door, rolling steel door, and gate operator service",
-    metaTitle: "Commercial Overhead & Rolling Steel Doors | Baxter, MN",
+    metaTitle: "Commercial Overhead & Rolling Steel Doors | Brainerd Lakes, MN",
     metaDescription:
       "Commercial overhead doors, rolling steel doors, and gate operators installed, repaired, and maintained in Baxter and the Brainerd Lakes Area. Fully insured.",
     lede: "From sectional overhead doors to rolling steel systems and commercial gate operators, Absolute Garage Door helps businesses throughout the Brainerd Lakes Area keep their properties operating safely and reliably.",
@@ -535,7 +545,7 @@ export const site = {
     eyebrow: "Garage Door Repair & Maintenance",
     title: "Garage Door Trouble? Let's Find the Problem.",
     serviceName: "Garage door repair and maintenance",
-    metaTitle: "Garage Door Repair & Maintenance | Baxter, MN",
+    metaTitle: "Garage Door Repair & Springs | Baxter & Brainerd, MN",
     metaDescription:
       "Garage door repair in Baxter, Minnesota, and the Brainerd Lakes Area: spring replacement, off-track doors, opener repair, and maintenance. Free estimates.",
     lede: "From broken springs and damaged cables to noisy operation and doors that won't close, Absolute Garage Door provides straightforward repair and maintenance service throughout the Brainerd Lakes Area.",
@@ -588,7 +598,7 @@ export const site = {
     eyebrow: "Garage Door Opener Installation & Repair",
     title: "Quieter Operation. Smarter Control. Better Convenience.",
     serviceName: "Garage door opener installation, repair, and replacement",
-    metaTitle: "Garage Door Opener Installation & Repair | Baxter, MN",
+    metaTitle: "Garage Door Opener Installation & Repair | Brainerd Lakes, MN",
     metaDescription:
       "Garage door opener installation, repair, and replacement in Baxter and the Brainerd Lakes Area. LiftMaster and Chamberlain opener systems. Free estimates.",
     lede: "Whether you need a new opener, a replacement, or help with the one you already have, Absolute Garage Door works with LiftMaster and Chamberlain systems to help find the right solution for your door.",
@@ -694,8 +704,9 @@ export const site = {
 
   gallery: {
     crumb: "Our Work",
+    eyebrow: "Completed Garage Door Projects",
     title: "Our Work",
-    metaTitle: "Completed Garage Door Projects | Absolute Garage Door",
+    metaTitle: "Garage Door Project Photos | Baxter & Brainerd Lakes, MN",
     metaDescription:
       "Completed residential and commercial garage door projects in the Brainerd Lakes Area: new door installations, overhead doors, rolling steel doors, and more.",
     lede: "From residential garage door installations to commercial overhead and rolling steel systems, explore completed projects by Absolute Garage Door throughout the Brainerd Lakes Area.",
@@ -742,8 +753,9 @@ export const site = {
 
   contact: {
     crumb: "Contact",
+    eyebrow: "Contact Absolute Garage Door",
     title: "Request a Free Estimate",
-    metaTitle: "Contact Absolute Garage Door | Request a Free Estimate",
+    metaTitle: "Contact Absolute Garage Door | Free Estimates in Baxter, MN",
     metaDescription:
       "Request a free garage door estimate in Baxter, Minnesota, and the Brainerd Lakes Area. Call 218-851-1452 or send your project details online.",
     lede: "Share a few details about your project, and we'll follow up to discuss your estimate.",
@@ -820,6 +832,7 @@ export const site = {
         "Absolute Garage Door is locally owned and operated. Working from Baxter keeps the company close to the homes and businesses it serves across the Brainerd Lakes Area.",
         "Residential and commercial customers receive the same direct, attentive service wherever they are in the area. Estimates are free, and the company is fully insured.",
       ],
+      link: { label: "About Our Company", href: "/about/" },
       photo: {
         base: "garage-two-white-doors-tall",
         alt: "Two new white raised-panel garage doors on a grey garage in Baxter",
@@ -828,21 +841,41 @@ export const site = {
     },
     towns: {
       heading: "Communities in Our Service Area",
-      lede: "The Brainerd Lakes Area includes the communities below. Service is confirmed for each address when you contact us.",
+      /* The county line is geography, not a promise: every town listed is in
+         Crow Wing County except Lake Shore, East Gull Lake and Pillager,
+         which are in Cass County. */
+      lede: "The Brainerd Lakes Area includes the communities below, in Crow Wing County and neighboring Cass County. Service is confirmed for each address when you contact us.",
       home: "Baxter",
       homeLabel: "Based here",
       list: ["Baxter", "Brainerd", "Nisswa", "Pequot Lakes", "Breezy Point", "Crosslake", "Merrifield", "Lake Shore", "East Gull Lake", "Pillager", "Crosby", "Deerwood"],
       note: "Don't see your community? We also work in surrounding communities. Contact us to confirm service at your address.",
     },
     services: {
-      heading: "Services Available Throughout the Area",
+      heading: "Garage Door Services Throughout the Brainerd Lakes Area",
       lede: "Installation, repair, and maintenance for residential and commercial customers across our service area.",
+    },
+    /* three of the company's own gallery photographs, and the way into the
+       rest. The gallery already describes its projects as completed
+       throughout the Brainerd Lakes Area; no photograph is given a town it
+       does not carry. */
+    projects: {
+      heading: "Completed Projects in the Brainerd Lakes Area",
+      lede: "Residential and commercial garage door work by Absolute Garage Door.",
+      items: [
+        { base: "pole-barn-three-doors-2x", alt: "Three dark overhead doors on a red pole barn", caption: "Pole Barn Overhead Doors" },
+        { base: "walnut-door-brick-2x", alt: "A walnut woodgrain garage door with a row of windows on a brick house", caption: "Woodgrain Door with Windows" },
+        { base: "rolling-steel-door-brick", alt: "A dark rolling steel door in a brick loading bay", caption: "Commercial Rolling Steel Door" },
+      ],
+      link: { label: "View Completed Projects", href: "/gallery/" },
     },
     faqHeading: "Service Area Questions",
     faq: [
       { q: "What areas does Absolute Garage Door serve?", a: "We are based in Baxter, Minnesota, and serve the Brainerd Lakes Area and surrounding communities." },
+      { q: "Where is Absolute Garage Door located?", a: "Absolute Garage Door is based in Baxter, Minnesota. We travel to homes and businesses throughout the Brainerd Lakes Area." },
       { q: "My community is not listed. Can you still help?", a: "Possibly. Contact us with your address and we will confirm whether we serve your location." },
+      { q: "How do I confirm that you serve my address?", a: `Call ${PHONE_DISPLAY} or include your address with an estimate request, and we will confirm whether we serve your location.` },
       { q: "Do you work with both homes and businesses across the area?", a: "Yes. Residential garage doors, commercial overhead doors, rolling steel doors, and gate operators are all part of our work in the Brainerd Lakes Area." },
+      { q: "Are estimates free throughout the service area?", a: "Yes. Estimates are free for residential and commercial customers." },
     ],
     closing: {
       headline: "Not Sure If We Serve Your Area?",

@@ -17,7 +17,11 @@ export function Header() {
     <>
       <div className="hidden bg-pitch text-[0.8125rem] text-fog nav:block">
         <div className="wrap flex h-9 items-center justify-between">
-          <p>{topline.left}</p>
+          <p>
+            <Link prefetch={false} href={topline.leftHref} className="underline-offset-4 transition-colors duration-150 hover:text-white hover:underline">
+              {topline.left}
+            </Link>
+          </p>
           <ul className="flex items-center gap-6">
             {topline.right.map((t) => (
               <li key={t}>{t}</li>

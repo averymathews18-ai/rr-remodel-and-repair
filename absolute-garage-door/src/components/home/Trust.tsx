@@ -21,7 +21,7 @@ export function Trust() {
           <p className="t-label text-green-ink">{trust.label}</p>
           <h2 id="trust-h" className="t-h2 mt-4">
             {trust.statement.split(/(?<=\.)\s+/).map((line) => (
-              <span key={line} className="block">{line}</span>
+              <span key={line} className="block">{line} </span>
             ))}
           </h2>
           <p className="t-lede measure mt-5 text-graphite">{trust.body}</p>

@@ -34,7 +34,9 @@ const body = Inter({
   display: "swap",
 });
 
-const title = `${site.shortName} | Garage Door Service in ${site.town}`;
+/* Baxter is where the company is; Brainerd is the name the area is searched
+   by, and it is in the area the company names. */
+const title = `${site.shortName} | Garage Doors in Baxter & Brainerd, MN`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -42,7 +44,7 @@ export const metadata: Metadata = {
   description: site.description,
   alternates: { canonical: "/" },
   robots: INDEXABLE
-    ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } }
+    ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } }
     : { index: false, follow: false, googleBot: { index: false, follow: false } },
   openGraph: {
     title,

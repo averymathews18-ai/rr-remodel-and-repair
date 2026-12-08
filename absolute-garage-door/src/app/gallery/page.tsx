@@ -13,7 +13,7 @@ export const metadata = pageMeta({ title: p.metaTitle, description: p.metaDescri
 export default function Gallery() {
   return (
     <>
-      <PageHero title={p.title} lede={p.lede} plate={p.plate} crumb={p.crumb} />
+      <PageHero title={p.title} lede={p.lede} eyebrow={p.eyebrow} plate={p.plate} crumb={p.crumb} />
       <section className="band-ink pb-16 pt-2 sm:pb-24 sm:pt-4">
         <h2 className="sr-only">{p.listLabel}</h2>
         <GalleryGrid />

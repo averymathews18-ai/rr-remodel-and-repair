@@ -51,11 +51,16 @@ export function Hero() {
         <div className="hero-in -mt-16 pb-7 sm:-mt-24 sm:pb-9 nav:mt-0 nav:flex nav:min-h-[clamp(38rem,calc(100svh-2.25rem),47rem)] nav:max-w-[43rem] nav:flex-col nav:justify-center nav:pb-[8.75rem] nav:pt-[calc(var(--header-h)+1.5rem)]">
           <div {...step(0)}>
             <span aria-hidden className="kicker" />
-            <p className="t-label mt-4 text-white">{hero.eyebrow}</p>
           </div>
-          <h1 {...step(1)} className="t-hero mt-4 text-white">
-            <span className="block">{hero.headline}</span>
-            <span className="block text-green">{hero.headlineAccent}</span>
+          {/* ONE <h1>: where the company is, then the headline. The place line
+              looks as it did; it now counts as part of the page's heading. */}
+          <h1 className="mt-4">
+            <span {...step(0)} className="t-label block text-white">
+              {hero.eyebrow}
+              <span className="sr-only">: </span>
+            </span>
+            <span {...step(1)} className="t-hero mt-4 block text-white">{hero.headline} </span>
+            <span {...step(1)} className="t-hero block text-green">{hero.headlineAccent}</span>
           </h1>
           <p {...step(2)} className="mt-5 max-w-[35rem] text-[1.0625rem] leading-relaxed text-white/90 nav:text-lg nav:leading-relaxed">{hero.body}</p>
           <div {...step(3)} className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">

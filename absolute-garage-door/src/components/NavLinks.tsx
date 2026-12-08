@@ -9,9 +9,12 @@ import { Nut } from "./ui/Nut";
    else in the bar changes: no underline, no pill, no colour block. */
 export function NavLinks({ variant }: { variant: "bar" | "list" }) {
   const pathname = usePathname() || "/";
+  /* the bar holds the six main routes; the list (the phone menu) has room
+     for the service area as well */
+  const items = variant === "list" ? [...site.nav, ...site.navMore] : site.nav;
   return (
     <ul className={variant === "bar" ? "flex items-center gap-x-5 min-[90rem]:gap-x-7" : "flex flex-col"}>
-      {site.nav.map((item) => {
+      {items.map((item) => {
         const active = pathname === item.href || pathname.startsWith(item.href);
         return (
           <li key={item.href} className={variant === "list" ? "border-b border-steel" : ""}>

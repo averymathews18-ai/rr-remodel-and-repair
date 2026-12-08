@@ -40,7 +40,24 @@ export function StructuredData() {
       })),
     },
   };
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+  /* The site itself, named, and tied to the business above. This is what a
+     search engine uses for the site name it shows beside a result. */
+  const website = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${site.url}/#website`,
+    name: site.shortName,
+    alternateName: site.name,
+    url: `${site.url}/`,
+    inLanguage: "en-US",
+    publisher: { "@id": `${site.url}/#business` },
+  };
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }} />
+    </>
+  );
 }
 
 export function FaqData({ items }: { items: readonly { q: string; a: string }[] }) {

@@ -2,7 +2,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { site } from "@/lib/site";
 import { pageMeta } from "@/lib/meta";
-import { PageHero, Split, Faq } from "@/components/blocks";
+import { PageHero, Split, Faq, PhotoTrio } from "@/components/blocks";
+import { GoLink } from "@/components/ui/Cta";
 import { Nut } from "@/components/ui/Nut";
 import { SectionHead } from "@/components/ui/Heading";
 import { ClosingBand } from "@/components/ClosingBand";
@@ -13,8 +14,9 @@ export const metadata = pageMeta({ title: p.metaTitle, description: p.metaDescri
 
 /* SERVICE AREA. One page for the whole area. Where the company is based,
    with the one photograph that is labelled with a place; the communities
-   that make up the region it serves; the four services, each a link; and
-   the questions someone outside Baxter asks. Nothing here promises a town
+   that make up the region it serves; the four services, each a link; three
+   of the company's own project photographs with the way into the gallery;
+   and the questions someone outside Baxter asks. Nothing here promises a town
    the company has not named: the page says service is confirmed for each
    address. */
 export default function ServiceArea() {
@@ -32,6 +34,7 @@ export default function ServiceArea() {
                 <p key={para} className="t-lede measure text-graphite">{para}</p>
               ))}
             </div>
+            <GoLink href={p.base.link.href} className="mt-6">{p.base.link.label}</GoLink>
           </Split>
         </div>
       </section>
@@ -79,7 +82,17 @@ export default function ServiceArea() {
 
       <section className="band-white sect">
         <div className="wrap">
-          <Faq id="area-faq" heading={p.faqHeading} items={p.faq} />
+          <SectionHead id="area-projects" title={p.projects.heading} lede={p.projects.lede} />
+          <div className="mt-10">
+            <PhotoTrio photos={p.projects.items} />
+          </div>
+          <GoLink href={p.projects.link.href} className="mt-8">{p.projects.link.label}</GoLink>
+        </div>
+      </section>
+
+      <section className="band-paper sect">
+        <div className="wrap">
+          <Faq id="area-faq" heading={p.faqHeading} items={p.faq} area={false} />
         </div>
       </section>
 

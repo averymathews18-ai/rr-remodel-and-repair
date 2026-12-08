@@ -325,6 +325,10 @@
   @media (prefers-reduced-motion: no-preference) {
     .hero-photo img { animation: hero-settle 2200ms var(--ease-settle) both; }
     .hero-in > * { animation: hero-rise 760ms var(--ease-settle) both; animation-delay: calc(var(--i, 0) * 90ms + 80ms); }
+    /* the page headline is one <h1> holding the label line and the headline;
+       each line keeps its own beat */
+    .hero-in > h1 { animation: none; }
+    .hero-in > h1 > span { animation: hero-rise 760ms var(--ease-settle) both; animation-delay: calc(var(--i, 0) * 90ms + 80ms); }
   }
 
   /* the gallery's larger view: the whole screen, on ink */

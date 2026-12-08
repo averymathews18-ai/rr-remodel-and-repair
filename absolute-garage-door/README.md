@@ -6,13 +6,13 @@ absolutegaragedoormn.com.
 
 **Status: built, gated, Vercel-ready, NOT launched. Ships `noindex` until Alex signs off.**
 
-This folder is a self-contained Next.js app parked inside the R&R Remodel repo until it gets a
-repo of its own. Nothing here touches the R&R site.
+**Repo (since 2026-12-08):** `averymathews18-ai/absolute-garage-door`, branch `main`, the app at the
+repo root. It was split out of the R&R Remodel repo with its history. The Vercel project still builds
+from the old place (branch `agd-site` of `rr-remodel-and-repair`) until it is re-pointed; see Deploy.
 
 ## Run it
 
 ```bash
-cd absolute-garage-door
 npm install
 npm run dev            # http://localhost:3000
 npm run build          # static export to out/
@@ -52,7 +52,9 @@ Each of these is marked `⟨verify⟩` in `src/lib/site.ts`.
 12. **Rolling steel certification.** Stated as on his site. No certifying body is named.
 13. **Opener features.** Phone access is stated for compatible LiftMaster models with the myQ app. Confirm the three model levels (Standard, Premium, Premium Plus).
 14. **Home hero image.** Supplied by the agency on 2026-11-30, not taken from his gallery. It is not captioned or described as his work and appears nowhere else. Decided 2026-11-30: it stays uncaptioned.
-15. **Service area towns.** `/service-area/` lists twelve Brainerd Lakes Area communities (Baxter, Brainerd, Nisswa, Pequot Lakes, Breezy Point, Crosslake, Merrifield, Lake Shore, East Gull Lake, Pillager, Crosby, Deerwood). His site names only "the Brainerd Lakes Area and surrounding communities", so the list is the region's towns, not a list he gave. The page says service is confirmed for each address. He should add or remove towns in `serviceArea.towns.list` in `src/lib/site.ts`. They are not in the structured data.
+15. **Service area towns.** `/service-area/` lists twelve Brainerd Lakes Area communities (Baxter, Brainerd, Nisswa, Pequot Lakes, Breezy Point, Crosslake, Merrifield, Lake Shore, East Gull Lake, Pillager, Crosby, Deerwood). His site names only "the Brainerd Lakes Area and surrounding communities", so the list is the region's towns, not a list he gave. The page says service is confirmed for each address. He should add or remove towns in `serviceArea.towns.list` in `src/lib/site.ts`. They are not in the structured data. The page also says the area sits "in Crow Wing County and neighboring Cass County": that is where those twelve towns are, so it changes if the list does.
+16. **"Baxter & Brainerd" in page titles.** The browser titles of Home, Residential and Repair name Brainerd beside Baxter, and Commercial, Openers and Our Work say "Brainerd Lakes". His site names the Brainerd Lakes Area, not the city of Brainerd by itself. Confirm he takes work in Brainerd.
+17. **Facebook page and Google Business Profile links.** Neither is linked from his current site, so neither is in the structured data (`sameAs`). Add the exact URLs to `StructuredData.tsx` once he supplies them.
 
 ## Photos to request (originals)
 
@@ -103,7 +105,8 @@ The project sits on a Hobby team. Vercel's Hobby plan is for personal, non-comme
 
 1. In Vercel: Settings → Environment Variables → `NEXT_PUBLIC_INDEXABLE` = `true`, Production only. Redeploy.
 2. Point `absolutegaragedoormn.com` and `www` at the Vercel project (Settings → Domains). It is on Squarespace today.
-3. Check the live domain: `noindex` gone, `/robots.txt` open, `/sitemap.xml` listing 11 routes.
+3. Check the live domain: `noindex` gone, `/robots.txt` open, `/sitemap.xml` listing 12 routes.
+4. Check the two old Squarespace addresses that have no twin here, `/home` and `/productsservices`: each must answer with a permanent redirect to `/`. They are in `vercel.json`. `/about`, `/contact` and `/gallery` already exist here. If the site launches on Netlify instead, copy the same redirects into a `_redirects` file first; `vercel.json` does nothing there.
 
 Schema is `HomeAndConstructionBusiness` with town and state only. Add a street address only if Alex
 wants it public, copied from his Google Business Profile to the character. No Google Business
@@ -119,15 +122,17 @@ node scripts/gate/plain.js           # words, sentences, reading grade, phone sc
 node scripts/gate/interact.js        # every interaction: nav, estimate buttons, FAQs, guide, gallery filters and lightbox, phone menu and bar, console
 ```
 
-Last run, 2026-12-04:
+Last run, 2026-12-08, after the search pass:
 
 - Zero overflow on 12 routes at 8 widths (320, 375, 390, 414, 768, 1024, 1280, 1440). Nav present at every width, menu closed and open.
-- 662 text styles measured on the glyph pixels, lowest 5.44:1. That includes the headlines and navigation that sit over photographs.
+- 665 text styles measured on the glyph pixels, lowest 5.44:1. That includes the headlines and navigation that sit over photographs.
 - 37 interaction checks pass, with no console or network errors on any route.
-- Home: 534 words, reading grade 8.9, 8.0 phone screens.
+- Home: 545 words, reading grade 8.9, 8.1 phone screens.
 - The copy gate flags five pages. Four carry one sentence over 25 words each (home, commercial, repair, openers): those are the hero paragraphs the client supplied word for word. About reads at grade 10.8, also client wording. Commercial runs 8.9 phone screens. All left as written.
 - Form: written errors, a text and an email link that carry what was typed, and a note that nothing was sent from the page.
-- LCP on a throttled phone (slow 4G, 4x CPU, DPR 3, gzip): home 1.6s, worst route 2.1s (contact and repair). CLS 0 on every route.
+- LCP on a throttled phone (slow 4G, 4x CPU, DPR 3, gzip): home 1.6s, worst route 2.1s (contact and repair). CLS 0 on every route. These are the 2026-12-04 figures: the search pass added no images above the fold and LCP was not measured again.
+- Search basics on all 12 routes (`out/` parsed): one `<h1>`, no skipped heading levels, a unique title of 35 to 62 characters, a unique description, a self-referencing canonical, Open Graph and Twitter tags, alt and dimensions on every image, no broken internal links. Built once with `NEXT_PUBLIC_INDEXABLE=true`: robots opens, names the sitemap, and the sitemap lists 12 routes.
+- The tap-target check in `gate.js` now allows 0.01px: a 40px breadcrumb link measured in the last instant of its arrival animation read 39.99999 and failed at random.
 
 Measured in headless Chromium. Not on a physical iPhone and not in Safari.
 
@@ -142,6 +147,7 @@ Measured in headless Chromium. Not on a physical iPhone and not in Safari.
 - **Voice (third pass, 2026-11-29):** rewritten to the client's brief. Professional and direct, the company speaks as "Absolute Garage Door" and "we", headings and buttons in title case. The owner is named on the About page only. Reviews are untouched. One set of calls to action: Request a Free Estimate, Call Today, Schedule Service, Contact Us, Text Us, View Completed Projects.
 - **Heroes (fourth pass, 2026-11-30):** the photograph now runs up under the header on every page, and the header is clear until the page moves, so the logo sits on the picture. Home is one image edge to edge with a ground poured in from the left and four facts in a bar along its foot. Inner pages put their own photograph on the right, dissolving into ink toward the words, which sit low under a short green bar on the wordmark's lean. Phones get the picture first, dissolving into the headline.
 - **Fifth pass (2026-12-03), the client's full redesign brief:** new type system; client headlines and supporting copy on every page; page-specific estimate buttons that open the form with the service selected; a rolling steel feature on Home and Commercial; one featured review with the rest beside it; gallery filters and a keyboard-operable larger view; the family photograph as the About hero; opener levels shown side by side with no specifications invented; home openers and commercial gate operators listed apart.
+- **Sixth pass (2026-12-08), search basics:** each page's label line and headline are now one `<h1>`, so the heading says what the page is about; they look as they did. Page titles name Brainerd as well as Baxter. The service area page gained a projects strip, three more questions, the county line and a link to About, and it is now linked from the line above the header, the phone menu, the Home services section and the questions block on every service page. A `WebSite` node sits beside the business in the structured data. Old Squarespace addresses redirect. Our Work and Contact gained a label line.
 - **Media spend:** 0 credits. Every image is the company's own photograph or the supplied logo, except the home hero, which the agency supplied. Its composited logo was removed and it was enlarged 2x.
 
 ### Ledger row (paste into the kit's `DIVERGENCE_LEDGER.md`)
